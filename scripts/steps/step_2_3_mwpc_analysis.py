@@ -192,11 +192,12 @@ def find_local_slrf2020_sinex(project_root: Path) -> Optional[Path]:
     resource_dir = project_root / "data" / "slr" / "products" / "resource"
     if not resource_dir.exists():
         return None
-    candidates = sorted(list(resource_dir.glob("*slrf2020*.snx")) + list(resource_dir.glob("*slrf2020*.snx.gz")))
-    if candidates:
-        return candidates[-1]
-    candidates = sorted(list(resource_dir.glob("*.snx")) + list(resource_dir.glob("*.snx.gz")))
-    return candidates[-1] if candidates else None
+    all_snx = sorted([p for p in resource_dir.iterdir() if p.is_file() and p.name.lower().endswith((".snx", ".snx.gz"))])
+    slrf = [p for p in all_snx if "slrf2020" in p.name.lower()]
+    if slrf:
+        return slrf[-1]
+    non_ecc = [p for p in all_snx if "ecc" not in p.name.lower()]
+    return non_ecc[-1] if non_ecc else (all_snx[-1] if all_snx else None)
 
 
 def haversine_distance_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:

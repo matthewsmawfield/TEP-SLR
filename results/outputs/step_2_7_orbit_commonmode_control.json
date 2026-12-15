@@ -1,6 +1,6 @@
 {
   "step": "step_2_7_orbit_commonmode_control",
-  "analysis_timestamp": "2026-09-27T21:37:07.008947+00:00",
+  "analysis_timestamp": "2026-12-11T13:52:16.735109+00:00",
   "purpose": "Confound controls for the pass-bin inter-station correlation: (A) cross-satellite contemporaneous pairing removes the shared orbit-error channel by construction; (B) per-day network common-mode subtraction; (C) per-satellite daily aggregation tests orbit-solution dependence.",
   "parameters": {
     "residual_threshold_m": 0.5,
@@ -25,79 +25,79 @@
     "n_permutations": 2000,
     "top_stations": 20
   },
-  "n_cell_records": 58578,
+  "n_cell_records": 415053,
   "control_A_cross_satellite_pairing": {
-    "n_bin_records_same": 7711,
-    "n_bin_records_cross": 2408,
-    "n_station_pairs_same": 262,
-    "n_station_pairs_cross": 244,
+    "n_bin_records_same": 203636,
+    "n_bin_records_cross": 166058,
+    "n_station_pairs_same": 594,
+    "n_station_pairs_cross": 887,
     "same_satellite": {
       "distance_binned": {
         "0-500km": {
           "n_pairs": 16,
-          "mean_correlation": -0.004954624227735006,
-          "median_correlation": -0.030058013143708914,
-          "std_correlation": 0.1527884317531764
+          "mean_correlation": 0.41343918867774165,
+          "median_correlation": 0.440414912440828,
+          "std_correlation": 0.3024251579234742
         },
         "500-1000km": {
-          "n_pairs": 39,
-          "mean_correlation": 0.0375620881621476,
-          "median_correlation": -0.0013970612656228035,
-          "std_correlation": 0.25108947824491507
+          "n_pairs": 43,
+          "mean_correlation": 0.3770621020720617,
+          "median_correlation": 0.32778343738584714,
+          "std_correlation": 0.2545411817130779
         },
         "1000-2000km": {
-          "n_pairs": 92,
-          "mean_correlation": 0.03659106340952317,
-          "median_correlation": 0.04625413484156633,
-          "std_correlation": 0.3087092972851169
+          "n_pairs": 100,
+          "mean_correlation": 0.22922101835002923,
+          "median_correlation": 0.20275200711729996,
+          "std_correlation": 0.2492029940783918
         },
         "2000-3000km": {
-          "n_pairs": 58,
-          "mean_correlation": 0.07275788251865264,
-          "median_correlation": 0.06605826423905742,
-          "std_correlation": 0.37105742648368084
+          "n_pairs": 79,
+          "mean_correlation": 0.10724917180639199,
+          "median_correlation": 0.13114228110224901,
+          "std_correlation": 0.24365296404142442
         },
         "3000-5000km": {
-          "n_pairs": 33,
-          "mean_correlation": 0.026197278315564607,
-          "median_correlation": -0.028682517156439113,
-          "std_correlation": 0.47370071586569185
+          "n_pairs": 87,
+          "mean_correlation": 0.07378131326881575,
+          "median_correlation": 0.07611090068766012,
+          "std_correlation": 0.2388376718911178
         },
         "5000-7500km": {
-          "n_pairs": 18,
-          "mean_correlation": -0.08622453633911675,
-          "median_correlation": -0.037279795880818055,
-          "std_correlation": 0.5908833653338893
+          "n_pairs": 114,
+          "mean_correlation": -0.04372254502322923,
+          "median_correlation": -0.014697331101190318,
+          "std_correlation": 0.3014074836270665
         },
         "7500-10000km": {
-          "n_pairs": 6,
-          "mean_correlation": -0.13281205885116146,
-          "median_correlation": -0.27203526018276064,
-          "std_correlation": 0.6123004529434417
+          "n_pairs": 154,
+          "mean_correlation": -0.06850634143008903,
+          "median_correlation": -0.08180522189072878,
+          "std_correlation": 0.4138707373428799
         }
       },
       "null_tests": {
         "method": "min_mean_over_bins_fwer_circular_shift",
         "n_permutations": 2000,
         "observed_bin_means": {
-          "0-500km": -0.004954624227735006,
-          "500-1000km": 0.0375620881621476,
-          "1000-2000km": 0.03659106340952317,
-          "2000-3000km": 0.07275788251865264,
-          "3000-5000km": 0.026197278315564607,
-          "5000-7500km": -0.08622453633911675,
-          "7500-10000km": -0.13281205885116146
+          "0-500km": 0.41343918867774165,
+          "500-1000km": 0.3770621020720617,
+          "1000-2000km": 0.22922101835002923,
+          "2000-3000km": 0.10724917180639199,
+          "3000-5000km": 0.07378131326881575,
+          "5000-7500km": -0.04372254502322923,
+          "7500-10000km": -0.06850634143008903
         },
-        "observed_min_bin": -0.13281205885116146,
-        "p_fwer_min_bin": 0.34382808595702147,
+        "observed_min_bin": -0.06850634143008903,
+        "p_fwer_min_bin": 0.0034982508745627187,
         "p_values_one_sided_le_by_bin": {
-          "0-500km": 0.43728135932033985,
-          "500-1000km": 0.8530734632683659,
-          "1000-2000km": 0.9080459770114943,
-          "2000-3000km": 0.9850074962518741,
-          "3000-5000km": 0.6591704147926037,
-          "5000-7500km": 0.24887556221889057,
-          "7500-10000km": 0.1634182908545727
+          "0-500km": 1.0,
+          "500-1000km": 1.0,
+          "1000-2000km": 1.0,
+          "2000-3000km": 1.0,
+          "3000-5000km": 1.0,
+          "5000-7500km": 0.012993503248375811,
+          "7500-10000km": 0.0024987506246876563
         }
       },
       "label_swap_null": {
@@ -105,157 +105,186 @@
         "description": "Within each 15-minute bin the observed bin-mean residuals are permuted across the (station, satellite) cells present in that bin, preserving epoch marginals, within-bin common modes, and the pairing geometry; only the residual-to-location assignment is destroyed. Prices the distance-localisation claim directly.",
         "n_permutations": 2000,
         "observed_bin_means": {
-          "0-500km": -0.004954624227734996,
-          "500-1000km": 0.03756208816214762,
-          "1000-2000km": 0.03659106340952317,
-          "2000-3000km": 0.07275788251865266,
-          "3000-5000km": 0.026197278315564586,
-          "5000-7500km": -0.0862245363391168,
-          "7500-10000km": -0.13281205885116146
+          "0-500km": 0.413439188677742,
+          "500-1000km": 0.3770621020720616,
+          "1000-2000km": 0.22922101835002912,
+          "2000-3000km": 0.10724917180639199,
+          "3000-5000km": 0.07378131326881573,
+          "5000-7500km": -0.043722545023229205,
+          "7500-10000km": -0.06850634143008917
         },
         "null_bin_means": {
-          "0-500km": 0.0009595312741831388,
-          "500-1000km": 0.013000543283024094,
-          "1000-2000km": 0.044920317588263495,
-          "2000-3000km": -0.012481828301434818,
-          "3000-5000km": 0.031820433815562585,
-          "5000-7500km": -0.14387771605717847,
-          "7500-10000km": -0.1667290465344313
+          "0-500km": 0.19195898390609292,
+          "500-1000km": 0.126826084904146,
+          "1000-2000km": 0.10535687733237807,
+          "2000-3000km": 0.0711552215651569,
+          "3000-5000km": 0.06248324222509163,
+          "5000-7500km": -0.006810442518906595,
+          "7500-10000km": -0.04938023432857513
         },
         "null_bin_stds": {
-          "0-500km": 0.01918824195985973,
-          "500-1000km": 0.02489278171765534,
-          "1000-2000km": 0.01956068687840149,
-          "2000-3000km": 0.03007341312661944,
-          "3000-5000km": 0.053810981168458005,
-          "5000-7500km": 0.08622256790550681,
-          "7500-10000km": 0.0829287506042775
+          "0-500km": 0.009805685900800217,
+          "500-1000km": 0.013236131567588426,
+          "1000-2000km": 0.00916163394866651,
+          "2000-3000km": 0.01368371966683738,
+          "3000-5000km": 0.018107057858762918,
+          "5000-7500km": 0.022533003545423702,
+          "7500-10000km": 0.024631937827809494
         },
         "p_values_one_sided_le_by_bin": {
-          "0-500km": 0.37881059470264866,
-          "500-1000km": 0.8340829585207397,
-          "1000-2000km": 0.3458270864567716,
-          "2000-3000km": 0.9985007496251874,
-          "3000-5000km": 0.4672663668165917,
-          "5000-7500km": 0.7421289355322339,
-          "7500-10000km": 0.6756621689155422
+          "0-500km": 1.0,
+          "500-1000km": 1.0,
+          "1000-2000km": 1.0,
+          "2000-3000km": 0.9965017491254373,
+          "3000-5000km": 0.7221389305347327,
+          "5000-7500km": 0.04997501249375312,
+          "7500-10000km": 0.21639180409795103
         }
       },
       "turnover_bin_station_bootstrap": {
-        "n_bootstrap_used": 1929,
+        "n_bootstrap_used": 2000,
         "ci95": [
-          -0.4647862999090514,
-          0.18909396121319602
+          -0.1431251482944694,
+          0.052312341194638415
         ],
-        "fraction_below_zero": 0.7164333851736651
+        "fraction_below_zero": 0.838
       }
     },
     "cross_satellite": {
       "distance_binned": {
         "0-500km": {
-          "n_pairs": 6,
-          "mean_correlation": -0.0015082255146323016,
-          "median_correlation": 0.1666726033235415,
-          "std_correlation": 0.566484530048998
+          "n_pairs": 16,
+          "mean_correlation": 0.04121384354820318,
+          "median_correlation": 0.02790678748909687,
+          "std_correlation": 0.09358518068888183
         },
         "500-1000km": {
-          "n_pairs": 13,
-          "mean_correlation": -0.07393492595500348,
-          "median_correlation": -0.11256117543663756,
-          "std_correlation": 0.4687469821294851
+          "n_pairs": 42,
+          "mean_correlation": 0.07489758553979242,
+          "median_correlation": 0.032941054770597215,
+          "std_correlation": 0.24988480851625716
         },
         "1000-2000km": {
-          "n_pairs": 10,
-          "mean_correlation": 0.08698622575368602,
-          "median_correlation": 0.05024893817042441,
-          "std_correlation": 0.5237564744149424
+          "n_pairs": 97,
+          "mean_correlation": 0.06508369450954857,
+          "median_correlation": 0.034364974829996564,
+          "std_correlation": 0.2098019088152195
         },
         "2000-3000km": {
-          "n_pairs": 3,
-          "mean_correlation": -0.08007803118453927,
-          "median_correlation": 0.2371974702261083,
-          "std_correlation": 0.7793888259309538
+          "n_pairs": 76,
+          "mean_correlation": 0.08135231274993912,
+          "median_correlation": 0.05129274684305089,
+          "std_correlation": 0.26516558743843227
         },
         "3000-5000km": {
-          "n_pairs": 8,
-          "mean_correlation": 0.18932457896167737,
-          "median_correlation": 0.07403699673967636,
-          "std_correlation": 0.5065251026757469
+          "n_pairs": 82,
+          "mean_correlation": 0.08226526272673233,
+          "median_correlation": 0.05633523533003285,
+          "std_correlation": 0.29903100031466034
         },
         "5000-7500km": {
-          "n_pairs": 32,
-          "mean_correlation": -0.2275062670570105,
-          "median_correlation": -0.2666946238948469,
-          "std_correlation": 0.45677471230184763
+          "n_pairs": 118,
+          "mean_correlation": 0.00725678154746666,
+          "median_correlation": -0.010368223874460045,
+          "std_correlation": 0.24087042614159448
         },
         "7500-10000km": {
-          "n_pairs": 83,
-          "mean_correlation": -0.011957111218799344,
-          "median_correlation": 0.04745067325914978,
-          "std_correlation": 0.583800624708076
+          "n_pairs": 238,
+          "mean_correlation": -0.015553023242372064,
+          "median_correlation": -0.014484261780840424,
+          "std_correlation": 0.23566987778916024
         },
         "10000-15000km": {
-          "n_pairs": 65,
-          "mean_correlation": -0.010269569313323304,
-          "median_correlation": 0.024484176661194196,
-          "std_correlation": 0.5564907058355444
+          "n_pairs": 161,
+          "mean_correlation": -0.019023191968948,
+          "median_correlation": -0.016997991383093745,
+          "std_correlation": 0.2688349922062281
         }
       },
       "turnover_bin_channel_composition": {
-        "lageos1|lageos2": 32,
-        "lageos2|lares": 2,
-        "lageos1|lares": 1,
-        "etalon1|lageos1": 1
+        "etalon1|lageos1": 91,
+        "etalon2|lageos1": 94,
+        "etalon2|lageos2": 92,
+        "lageos1|lageos2": 118,
+        "lageos1|lares": 87,
+        "lageos2|lares": 88,
+        "etalon1|lageos2": 88,
+        "etalon1|lares": 44,
+        "etalon2|lares": 42,
+        "etalon1|etalon2": 36
       },
       "turnover_bin_station_participation": {
         "7105": 15,
-        "7090": 6,
-        "7810": 5,
-        "1891": 4,
+        "1891": 11,
+        "7249": 10,
+        "1868": 10,
+        "1890": 10,
+        "7821": 9,
+        "7819": 9,
+        "7396": 9,
+        "7237": 9,
+        "1889": 8,
+        "1874": 8,
+        "1886": 7,
+        "1888": 7,
+        "1893": 7,
+        "7090": 7,
+        "1873": 7,
+        "1884": 6,
+        "7841": 6,
+        "7811": 6,
+        "7941": 5,
+        "1824": 5,
+        "7119": 5,
+        "7810": 4,
         "7840": 4,
-        "7845": 3,
-        "7941": 3,
-        "7821": 2,
-        "7827": 2,
-        "7839": 2,
-        "7838": 2,
-        "8834": 2,
-        "1890": 2,
-        "7501": 2,
-        "7841": 2,
-        "7237": 1,
-        "7811": 1,
-        "1889": 1,
-        "7819": 1,
+        "7394": 4,
+        "1879": 4,
+        "1887": 4,
+        "7845": 4,
+        "7838": 4,
+        "7839": 3,
+        "7827": 3,
+        "7329": 3,
+        "7701": 3,
+        "8834": 3,
+        "7110": 2,
+        "7824": 2,
+        "7817": 2,
+        "7124": 2,
+        "7403": 2,
+        "7407": 1,
+        "7306": 1,
         "7503": 1,
-        "7396": 1,
-        "7110": 1,
-        "7403": 1
+        "7358": 1,
+        "7501": 1,
+        "7080": 1,
+        "7825": 1
       },
       "null_tests": {
         "method": "min_mean_over_bins_fwer_circular_shift",
         "n_permutations": 2000,
         "observed_bin_means": {
-          "0-500km": -0.0015082255146323016,
-          "500-1000km": -0.07393492595500348,
-          "1000-2000km": 0.08698622575368602,
-          "2000-3000km": -0.08007803118453927,
-          "3000-5000km": 0.18932457896167737,
-          "5000-7500km": -0.2275062670570105,
-          "7500-10000km": -0.011957111218799344,
-          "10000-15000km": -0.010269569313323304
+          "0-500km": 0.04121384354820318,
+          "500-1000km": 0.07489758553979242,
+          "1000-2000km": 0.06508369450954857,
+          "2000-3000km": 0.08135231274993912,
+          "3000-5000km": 0.08226526272673233,
+          "5000-7500km": 0.00725678154746666,
+          "7500-10000km": -0.015553023242372064,
+          "10000-15000km": -0.019023191968948
         },
-        "observed_min_bin": -0.2275062670570105,
-        "p_fwer_min_bin": 0.5517241379310345,
+        "observed_min_bin": -0.019023191968948,
+        "p_fwer_min_bin": 0.9465267366316842,
         "p_values_one_sided_le_by_bin": {
-          "0-500km": 0.3888055972013993,
-          "500-1000km": 0.2433783108445777,
-          "1000-2000km": 0.7466266866566716,
-          "2000-3000km": 0.41679160419790107,
-          "3000-5000km": 0.9550224887556222,
-          "5000-7500km": 0.0004997501249375312,
-          "7500-10000km": 0.4642678660669665,
-          "10000-15000km": 0.5087456271864068
+          "0-500km": 0.9495252373813093,
+          "500-1000km": 0.999000499750125,
+          "1000-2000km": 1.0,
+          "2000-3000km": 1.0,
+          "3000-5000km": 0.999000499750125,
+          "5000-7500km": 0.6551724137931034,
+          "7500-10000km": 0.17641179410294852,
+          "10000-15000km": 0.14842578710644677
         }
       },
       "label_swap_null": {
@@ -263,129 +292,130 @@
         "description": "Within each 15-minute bin the observed bin-mean residuals are permuted across the (station, satellite) cells present in that bin, preserving epoch marginals, within-bin common modes, and the pairing geometry; only the residual-to-location assignment is destroyed. Prices the distance-localisation claim directly.",
         "n_permutations": 2000,
         "observed_bin_means": {
-          "0-500km": -0.0015082255146323293,
-          "500-1000km": -0.07393492595500353,
-          "1000-2000km": 0.086986225753686,
-          "2000-3000km": -0.08007803118453909,
-          "3000-5000km": 0.18932457896167734,
-          "5000-7500km": -0.22750626705701094,
-          "7500-10000km": -0.011957111218799377,
-          "10000-15000km": -0.010269569313323287
+          "0-500km": 0.041213843548203115,
+          "500-1000km": 0.07489758553979241,
+          "1000-2000km": 0.0650836945095485,
+          "2000-3000km": 0.0813523127499391,
+          "3000-5000km": 0.08226526272673232,
+          "5000-7500km": 0.007256781547466673,
+          "7500-10000km": -0.015553023242372045,
+          "10000-15000km": -0.019023191968948
         },
         "null_bin_means": {
-          "0-500km": 0.13104556440485987,
-          "500-1000km": -0.012140359547709634,
-          "1000-2000km": 0.042962126757493724,
-          "2000-3000km": -0.09560910845592545,
-          "3000-5000km": 0.08006231159447623,
-          "5000-7500km": -0.12189164190736022,
-          "7500-10000km": -0.0004870636424408583,
-          "10000-15000km": -0.06978625904999512
+          "0-500km": 0.10636178693662279,
+          "500-1000km": 0.1143177735123856,
+          "1000-2000km": 0.1044876453264755,
+          "2000-3000km": 0.09753162255249541,
+          "3000-5000km": 0.05680588982626254,
+          "5000-7500km": 0.05500534285410235,
+          "7500-10000km": 0.04675612032379795,
+          "10000-15000km": 0.029589574703421672
         },
         "null_bin_stds": {
-          "0-500km": 0.17412154011364395,
-          "500-1000km": 0.09962359506399239,
-          "1000-2000km": 0.1278107760645737,
-          "2000-3000km": 0.24024131143875324,
-          "3000-5000km": 0.09758748438212297,
-          "5000-7500km": 0.06229887500550129,
-          "7500-10000km": 0.03866860941386592,
-          "10000-15000km": 0.04107085140673949
+          "0-500km": 0.033280417403237235,
+          "500-1000km": 0.03196790467823497,
+          "1000-2000km": 0.018071320404740774,
+          "2000-3000km": 0.02783744741093935,
+          "3000-5000km": 0.02964266618927594,
+          "5000-7500km": 0.01985483423195388,
+          "7500-10000km": 0.012785185987982723,
+          "10000-15000km": 0.017543138205889222
         },
         "p_values_one_sided_le_by_bin": {
-          "0-500km": 0.25037481259370314,
-          "500-1000km": 0.26286856571714146,
-          "1000-2000km": 0.6486756621689156,
-          "2000-3000km": 0.5227386306846576,
-          "3000-5000km": 0.8740629685157422,
-          "5000-7500km": 0.04547726136931534,
-          "7500-10000km": 0.37831084457771114,
-          "10000-15000km": 0.9270364817591205
+          "0-500km": 0.02848575712143928,
+          "500-1000km": 0.10594702648675662,
+          "1000-2000km": 0.012993503248375811,
+          "2000-3000km": 0.28235882058970513,
+          "3000-5000km": 0.8010994502748626,
+          "5000-7500km": 0.0074962518740629685,
+          "7500-10000km": 0.0004997501249375312,
+          "10000-15000km": 0.0024987506246876563
         }
       },
       "turnover_bin_station_bootstrap": {
-        "n_bootstrap_used": 1966,
+        "n_bootstrap_used": 2000,
         "ci95": [
-          -0.43413799190357993,
-          -0.05883637025682781
+          -0.06971635215439884,
+          0.07396800739730049
         ],
-        "fraction_below_zero": 0.9923702950152594
+        "fraction_below_zero": 0.3875
       },
       "turnover_bin_diagnostics": {
-        "n_pairs": 32,
-        "mean_correlation": -0.2275062670570105,
-        "record_weighted_mean_r": -0.16201613665501863,
+        "n_pairs": 118,
+        "mean_correlation": 0.00725678154746666,
+        "record_weighted_mean_r": -0.0046086562743453885,
         "mean_r_by_pair_record_count": {
           "n_3_4": {
-            "n_pairs": 13,
-            "mean_r": -0.4812758850972951
+            "n_pairs": 5,
+            "mean_r": -0.018153885126881892
           },
           "n_5_8": {
-            "n_pairs": 10,
-            "mean_r": 0.014546407113861964
+            "n_pairs": 13,
+            "mean_r": -0.08035806804073155
           },
           "n_9_16": {
             "n_pairs": 9,
-            "mean_r": -0.1298975678553466
+            "mean_r": 0.008374641531445466
           },
           "n_17_plus": {
-            "n_pairs": 0,
-            "mean_r": null
+            "n_pairs": 91,
+            "mean_r": 0.021058821527274466
           }
         },
         "per_year_mean_product_mm2": {
-          "2016": 0.008232309740595098,
-          "2017": -0.0020915272896312232,
-          "2018": -0.022882701901674605,
-          "2019": 0.03340935575944323,
-          "2020": -0.06655386737843727,
-          "2021": -0.009660559951289517,
-          "2022": -0.009070307259181013,
-          "2023": 0.009750319943857628,
-          "2024": -0.020805777436761225,
-          "2025": 0.0008392806640778387
+          "2015": -0.00044214826464455763,
+          "2016": -2.933465104845108e-05,
+          "2017": -9.80849449009118e-05,
+          "2018": 0.00015395245063902737,
+          "2019": -6.244527863478086e-05,
+          "2020": -2.021989022840912e-05,
+          "2021": 1.0429189520165056e-05,
+          "2022": -8.593631924757174e-08,
+          "2023": -0.00011639825933721169,
+          "2024": 0.00012690359804689398,
+          "2025": 9.608224049474787e-05
         }
       },
       "configuration_sensitivity": {
         "thr0.3_bin10min": {
-          "n_pairs": 5,
-          "mean_r": -0.17013540096277155
+          "n_pairs": 117,
+          "mean_r": -0.03158788721406064
         },
         "thr0.3_bin15min": {
-          "n_pairs": 13,
-          "mean_r": -0.04207386281763959
+          "n_pairs": 116,
+          "mean_r": -0.006516506302837642
         },
         "thr0.3_bin30min": {
-          "n_pairs": 28,
-          "mean_r": -0.08834791021300321
+          "n_pairs": 120,
+          "mean_r": -0.015760282361750182
         },
         "thr0.5_bin10min": {
-          "n_pairs": 31,
-          "mean_r": -0.05150944825966699
+          "n_pairs": 118,
+          "mean_r": -0.0006742223997935893
         },
         "thr0.5_bin15min": {
-          "n_pairs": 32,
-          "mean_r": -0.2275062670570105
+          "n_pairs": 118,
+          "mean_r": 0.00725678154746666
         },
         "thr0.5_bin30min": {
-          "n_pairs": 52,
-          "mean_r": -0.007622130413671289
+          "n_pairs": 121,
+          "mean_r": -0.008339547201781263
         },
         "thr1.0_bin10min": {
-          "n_pairs": 62,
-          "mean_r": 0.06255027235423688
+          "n_pairs": 118,
+          "mean_r": 0.006137612977426187
         },
         "thr1.0_bin15min": {
-          "n_pairs": 77,
-          "mean_r": 0.020881530141034728
+          "n_pairs": 118,
+          "mean_r": 0.021270397322355417
         },
         "thr1.0_bin30min": {
-          "n_pairs": 108,
-          "mean_r": 0.0466437419805331
+          "n_pairs": 121,
+          "mean_r": 0.0029561925857899173
         },
         "baseline_minpass5": {
-          "n_pairs": 19,
-          "mean_r": -0.053874423134710525
+          "n_pairs": 113,
+          "mean_r": 0.00838114732951749
         }
       }
     }
@@ -395,52 +425,52 @@
       "n_pairs": 190,
       "distance_binned": {
         "0-500km": {
-          "n_pairs": 11,
-          "mean_correlation": 0.008345224995893045,
-          "median_correlation": -0.016616324577782227,
-          "std_correlation": 0.06944484627784019
+          "n_pairs": 8,
+          "mean_correlation": 0.06927565688571538,
+          "median_correlation": 0.0650530726306129,
+          "std_correlation": 0.0330058631553832
         },
         "500-1000km": {
-          "n_pairs": 18,
-          "mean_correlation": -0.008145377142910883,
-          "median_correlation": 0.0004031605669226777,
-          "std_correlation": 0.06032322580603546
+          "n_pairs": 16,
+          "mean_correlation": 0.08781240559710596,
+          "median_correlation": 0.07554561298137868,
+          "std_correlation": 0.0550250446083826
         },
         "1000-2000km": {
-          "n_pairs": 17,
-          "mean_correlation": 0.01735774669274605,
-          "median_correlation": -0.006362533580963391,
-          "std_correlation": 0.06751780329889863
+          "n_pairs": 12,
+          "mean_correlation": 0.047733178058124826,
+          "median_correlation": 0.06126582677091427,
+          "std_correlation": 0.09322625957710462
         },
         "2000-3000km": {
-          "n_pairs": 11,
-          "mean_correlation": -0.016103599383170727,
-          "median_correlation": -0.009315521066514402,
-          "std_correlation": 0.05678470511773372
+          "n_pairs": 5,
+          "mean_correlation": 0.10133218845059597,
+          "median_correlation": 0.09091084269408145,
+          "std_correlation": 0.0537581432208271
         },
         "3000-5000km": {
-          "n_pairs": 4,
-          "mean_correlation": -0.07399481670890068,
-          "median_correlation": -0.062259346011873745,
-          "std_correlation": 0.06564031497885822
+          "n_pairs": 5,
+          "mean_correlation": 0.12145766864014988,
+          "median_correlation": 0.10801333655828255,
+          "std_correlation": 0.05805608133759579
         },
         "5000-7500km": {
-          "n_pairs": 17,
-          "mean_correlation": 0.005870146829818096,
-          "median_correlation": 0.018054809701956952,
-          "std_correlation": 0.06482299461694174
+          "n_pairs": 21,
+          "mean_correlation": -0.007745492587911815,
+          "median_correlation": -0.028206159205634934,
+          "std_correlation": 0.06061973468316595
         },
         "7500-10000km": {
-          "n_pairs": 60,
-          "mean_correlation": -0.0019945520536135404,
-          "median_correlation": -0.007335674819585747,
-          "std_correlation": 0.07419267501657008
+          "n_pairs": 74,
+          "mean_correlation": 0.009015952941708141,
+          "median_correlation": 0.005040735592037011,
+          "std_correlation": 0.07592630678537897
         },
         "10000-15000km": {
-          "n_pairs": 38,
-          "mean_correlation": 0.0010647586868005588,
-          "median_correlation": 0.015512850362374967,
-          "std_correlation": 0.07664654075013645
+          "n_pairs": 36,
+          "mean_correlation": -0.013229166253900177,
+          "median_correlation": -0.02378834831352523,
+          "std_correlation": 0.07052960591450826
         }
       }
     },
@@ -448,52 +478,52 @@
       "n_pairs": 190,
       "distance_binned": {
         "0-500km": {
-          "n_pairs": 11,
-          "mean_correlation": -0.10436954101147979,
-          "median_correlation": -0.09030116236176311,
-          "std_correlation": 0.08468323229635114
+          "n_pairs": 8,
+          "mean_correlation": -0.043785849666820344,
+          "median_correlation": -0.03391171544117936,
+          "std_correlation": 0.11173416322696335
         },
         "500-1000km": {
-          "n_pairs": 18,
-          "mean_correlation": -0.11636825992635573,
-          "median_correlation": -0.11046328118978602,
-          "std_correlation": 0.06862826118704156
+          "n_pairs": 16,
+          "mean_correlation": 0.023093213492072683,
+          "median_correlation": 0.05378570972635481,
+          "std_correlation": 0.11020272948057705
         },
         "1000-2000km": {
-          "n_pairs": 17,
-          "mean_correlation": -0.0861939742445963,
-          "median_correlation": -0.10640702795754396,
-          "std_correlation": 0.07659660730529715
+          "n_pairs": 12,
+          "mean_correlation": -0.004512627496294969,
+          "median_correlation": 0.025574191965417197,
+          "std_correlation": 0.1112599740762603
         },
         "2000-3000km": {
-          "n_pairs": 11,
-          "mean_correlation": -0.11513519485028684,
-          "median_correlation": -0.10491129195341438,
-          "std_correlation": 0.056436377138726804
+          "n_pairs": 5,
+          "mean_correlation": 0.06847436251372635,
+          "median_correlation": 0.08169951177519132,
+          "std_correlation": 0.09471909231804095
         },
         "3000-5000km": {
-          "n_pairs": 4,
-          "mean_correlation": -0.19127818983235276,
-          "median_correlation": -0.18875052775147666,
-          "std_correlation": 0.058985377525523464
+          "n_pairs": 5,
+          "mean_correlation": 0.08228943780448744,
+          "median_correlation": 0.09501456549450243,
+          "std_correlation": 0.1087497766360245
         },
         "5000-7500km": {
-          "n_pairs": 17,
-          "mean_correlation": -0.10327511267720609,
-          "median_correlation": -0.09642228558632297,
-          "std_correlation": 0.057033600239330275
+          "n_pairs": 21,
+          "mean_correlation": -0.06406810403617953,
+          "median_correlation": -0.052747928369509645,
+          "std_correlation": 0.08668351052057584
         },
         "7500-10000km": {
-          "n_pairs": 60,
-          "mean_correlation": -0.10134397639653908,
-          "median_correlation": -0.11031028753150274,
-          "std_correlation": 0.07761473671009442
+          "n_pairs": 74,
+          "mean_correlation": -0.034334126257016574,
+          "median_correlation": -0.03658036148296525,
+          "std_correlation": 0.09031279790007424
         },
         "10000-15000km": {
-          "n_pairs": 38,
-          "mean_correlation": -0.10504943236658644,
-          "median_correlation": -0.11384229576835247,
-          "std_correlation": 0.062130357135928446
+          "n_pairs": 36,
+          "mean_correlation": -0.05393186410166219,
+          "median_correlation": -0.04723011815541118,
+          "std_correlation": 0.08010414730477565
         }
       },
       "mechanical_bias_note": "Removing the per-day network mean over N stations induces a mechanical pairwise bias ~ -1/(N-1) = -0.053; read bin means relative to that floor, not zero.",
@@ -501,63 +531,143 @@
     },
     "per_satellite": {
       "etalon1": {
-        "n_pairs": 0,
-        "distance_binned": {}
+        "n_pairs": 132,
+        "distance_binned": {
+          "0-500km": {
+            "n_pairs": 8,
+            "mean_correlation": 0.093343009753746,
+            "median_correlation": 0.1050108479951033,
+            "std_correlation": 0.2677211008968368
+          },
+          "500-1000km": {
+            "n_pairs": 16,
+            "mean_correlation": 0.2981299199771157,
+            "median_correlation": 0.29412247650961754,
+            "std_correlation": 0.2509124862102218
+          },
+          "1000-2000km": {
+            "n_pairs": 10,
+            "mean_correlation": 0.314406389164088,
+            "median_correlation": 0.3668043523239638,
+            "std_correlation": 0.3589713988917263
+          },
+          "5000-7500km": {
+            "n_pairs": 13,
+            "mean_correlation": 0.08736630086523164,
+            "median_correlation": 0.03317749286312291,
+            "std_correlation": 0.2268264792215212
+          },
+          "7500-10000km": {
+            "n_pairs": 54,
+            "mean_correlation": -0.013515200909342936,
+            "median_correlation": 0.008411228036692961,
+            "std_correlation": 0.25024675189141404
+          },
+          "10000-15000km": {
+            "n_pairs": 17,
+            "mean_correlation": -0.029639380033238263,
+            "median_correlation": 0.05415597492679982,
+            "std_correlation": 0.3704169964968913
+          }
+        }
       },
       "etalon2": {
-        "n_pairs": 0,
-        "distance_binned": {}
+        "n_pairs": 139,
+        "distance_binned": {
+          "0-500km": {
+            "n_pairs": 8,
+            "mean_correlation": 0.11742101362432457,
+            "median_correlation": 0.10719869337518206,
+            "std_correlation": 0.28182939094197695
+          },
+          "500-1000km": {
+            "n_pairs": 16,
+            "mean_correlation": 0.34498390196231543,
+            "median_correlation": 0.3759049909080833,
+            "std_correlation": 0.37464021881257603
+          },
+          "1000-2000km": {
+            "n_pairs": 11,
+            "mean_correlation": 0.36299531204532853,
+            "median_correlation": 0.5727568378922452,
+            "std_correlation": 0.39966385459396114
+          },
+          "3000-5000km": {
+            "n_pairs": 3,
+            "mean_correlation": 0.37009414692686865,
+            "median_correlation": 0.4139843692858009,
+            "std_correlation": 0.29959670169107644
+          },
+          "5000-7500km": {
+            "n_pairs": 16,
+            "mean_correlation": 0.019527542457466074,
+            "median_correlation": 0.18732858320088247,
+            "std_correlation": 0.4571890664791174
+          },
+          "7500-10000km": {
+            "n_pairs": 54,
+            "mean_correlation": -0.005808397650217158,
+            "median_correlation": 0.004300677547153056,
+            "std_correlation": 0.3595542718623162
+          },
+          "10000-15000km": {
+            "n_pairs": 19,
+            "mean_correlation": 0.058780338931541706,
+            "median_correlation": 0.07973396065763957,
+            "std_correlation": 0.3578479577691237
+          }
+        }
       },
       "lageos1": {
         "n_pairs": 190,
         "distance_binned": {
           "0-500km": {
-            "n_pairs": 11,
-            "mean_correlation": -0.01528855714005894,
-            "median_correlation": -0.017756321963425834,
-            "std_correlation": 0.08234869430690893
+            "n_pairs": 8,
+            "mean_correlation": 0.05290126828622478,
+            "median_correlation": 0.053085344226988074,
+            "std_correlation": 0.09991749520807792
           },
           "500-1000km": {
-            "n_pairs": 18,
-            "mean_correlation": 0.00989463117686731,
-            "median_correlation": -0.0024914762054053276,
-            "std_correlation": 0.10012127184959531
+            "n_pairs": 16,
+            "mean_correlation": 0.14785482952212145,
+            "median_correlation": 0.15630067671178,
+            "std_correlation": 0.1080237522663061
           },
           "1000-2000km": {
-            "n_pairs": 17,
-            "mean_correlation": 0.04130924088231634,
-            "median_correlation": 0.018632067764615897,
-            "std_correlation": 0.10035947411183267
+            "n_pairs": 12,
+            "mean_correlation": 0.18693910376502065,
+            "median_correlation": 0.15173937104880075,
+            "std_correlation": 0.12521689308067366
           },
           "2000-3000km": {
-            "n_pairs": 11,
-            "mean_correlation": -0.006929413374259538,
-            "median_correlation": -0.034692630905078466,
-            "std_correlation": 0.09316058938147684
+            "n_pairs": 5,
+            "mean_correlation": 0.1506622369161708,
+            "median_correlation": 0.15713772056062678,
+            "std_correlation": 0.11628448747082362
           },
           "3000-5000km": {
-            "n_pairs": 4,
-            "mean_correlation": 0.11010518985559996,
-            "median_correlation": 0.040345216187535046,
-            "std_correlation": 0.17894150871335612
+            "n_pairs": 5,
+            "mean_correlation": 0.18940490929262727,
+            "median_correlation": 0.19680087691288198,
+            "std_correlation": 0.11730305246459428
           },
           "5000-7500km": {
-            "n_pairs": 17,
-            "mean_correlation": 0.05194209657959915,
-            "median_correlation": 0.05607347898270246,
-            "std_correlation": 0.1445443274937548
+            "n_pairs": 21,
+            "mean_correlation": -0.013681751383971028,
+            "median_correlation": -0.013583615405886738,
+            "std_correlation": 0.05631256666812954
           },
           "7500-10000km": {
-            "n_pairs": 60,
-            "mean_correlation": -0.025949470865277383,
-            "median_correlation": -0.01647642687331656,
-            "std_correlation": 0.14368766210263967
+            "n_pairs": 74,
+            "mean_correlation": -0.004247559833127714,
+            "median_correlation": -0.018774026134071607,
+            "std_correlation": 0.12151606721220916
           },
           "10000-15000km": {
-            "n_pairs": 38,
-            "mean_correlation": -0.0025699792564759186,
-            "median_correlation": 0.008568641235455712,
-            "std_correlation": 0.16390577147525487
+            "n_pairs": 36,
+            "mean_correlation": -0.023898512198690214,
+            "median_correlation": -0.03795691210391765,
+            "std_correlation": 0.09279325877310252
           }
         }
       },
@@ -565,58 +675,107 @@
         "n_pairs": 190,
         "distance_binned": {
           "0-500km": {
-            "n_pairs": 11,
-            "mean_correlation": 0.008432579222737217,
-            "median_correlation": 0.034743809109424206,
-            "std_correlation": 0.08541738209890531
+            "n_pairs": 8,
+            "mean_correlation": 0.05420284911984123,
+            "median_correlation": 0.0655574018943557,
+            "std_correlation": 0.08746771786927901
           },
           "500-1000km": {
-            "n_pairs": 18,
-            "mean_correlation": -0.020579878803455617,
-            "median_correlation": -0.011715761919041064,
-            "std_correlation": 0.08996997361968692
+            "n_pairs": 16,
+            "mean_correlation": 0.14219681484845736,
+            "median_correlation": 0.13642674948015582,
+            "std_correlation": 0.07914584222475625
           },
           "1000-2000km": {
-            "n_pairs": 17,
-            "mean_correlation": -0.007591622671607497,
-            "median_correlation": -0.009748092090244737,
-            "std_correlation": 0.12178769036058847
+            "n_pairs": 12,
+            "mean_correlation": 0.14314846036726764,
+            "median_correlation": 0.14274793438875533,
+            "std_correlation": 0.09563901435027883
           },
           "2000-3000km": {
-            "n_pairs": 11,
-            "mean_correlation": 0.03155212908074759,
-            "median_correlation": 0.02168074610181981,
-            "std_correlation": 0.1580464862678475
+            "n_pairs": 5,
+            "mean_correlation": 0.09067374078844226,
+            "median_correlation": 0.12297884307157265,
+            "std_correlation": 0.11708610537123111
           },
           "3000-5000km": {
-            "n_pairs": 4,
-            "mean_correlation": -0.08148802158666905,
-            "median_correlation": -0.07416660781369981,
-            "std_correlation": 0.0400932102532427
+            "n_pairs": 5,
+            "mean_correlation": 0.15452729843175375,
+            "median_correlation": 0.14125906126081791,
+            "std_correlation": 0.15106308152410405
           },
           "5000-7500km": {
-            "n_pairs": 17,
-            "mean_correlation": -0.017638448640898495,
-            "median_correlation": -0.005606295040879121,
-            "std_correlation": 0.15253934445008147
+            "n_pairs": 21,
+            "mean_correlation": 0.035728534860872956,
+            "median_correlation": 0.03892492433676407,
+            "std_correlation": 0.07538381762741726
           },
           "7500-10000km": {
-            "n_pairs": 60,
-            "mean_correlation": -0.003407772788891094,
-            "median_correlation": -0.004773029707215667,
-            "std_correlation": 0.13616525410687816
+            "n_pairs": 74,
+            "mean_correlation": 0.012160998614649846,
+            "median_correlation": 0.018883118944017344,
+            "std_correlation": 0.10392367066872298
           },
           "10000-15000km": {
-            "n_pairs": 38,
-            "mean_correlation": -0.014366415753515193,
-            "median_correlation": 0.0020756776127942578,
-            "std_correlation": 0.11871219463811387
+            "n_pairs": 36,
+            "mean_correlation": -0.01239614990566386,
+            "median_correlation": -0.03387276791751269,
+            "std_correlation": 0.10811393520999171
           }
         }
       },
       "lares": {
-        "n_pairs": 0,
-        "distance_binned": {}
+        "n_pairs": 190,
+        "distance_binned": {
+          "0-500km": {
+            "n_pairs": 8,
+            "mean_correlation": 0.22927430709117458,
+            "median_correlation": 0.2412671405826092,
+            "std_correlation": 0.14945472691444733
+          },
+          "500-1000km": {
+            "n_pairs": 16,
+            "mean_correlation": 0.14019726665394242,
+            "median_correlation": 0.17471556262692645,
+            "std_correlation": 0.13776884674533582
+          },
+          "1000-2000km": {
+            "n_pairs": 12,
+            "mean_correlation": 0.09893055450836413,
+            "median_correlation": 0.08513333382002344,
+            "std_correlation": 0.11273174588627717
+          },
+          "2000-3000km": {
+            "n_pairs": 5,
+            "mean_correlation": 0.09683818235961042,
+            "median_correlation": 0.1542896371449256,
+            "std_correlation": 0.14878728193699287
+          },
+          "3000-5000km": {
+            "n_pairs": 5,
+            "mean_correlation": 0.09124785041037493,
+            "median_correlation": 0.1266828243390252,
+            "std_correlation": 0.06420350152248443
+          },
+          "5000-7500km": {
+            "n_pairs": 21,
+            "mean_correlation": 0.012615111156103824,
+            "median_correlation": 0.004654243012308075,
+            "std_correlation": 0.11644399960397857
+          },
+          "7500-10000km": {
+            "n_pairs": 74,
+            "mean_correlation": 0.050790306837180214,
+            "median_correlation": 0.0655060980911339,
+            "std_correlation": 0.16478311445146365
+          },
+          "10000-15000km": {
+            "n_pairs": 36,
+            "mean_correlation": -0.029311138127665188,
+            "median_correlation": -0.05314486137940075,
+            "std_correlation": 0.09444244492177181
+          }
+        }
       }
     }
   },

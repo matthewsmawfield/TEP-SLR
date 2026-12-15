@@ -1,5 +1,5 @@
-v0.7 (Mombasa) — 17 October 2026 — Independent ESA/ESOC orbit-product control, two-branch LAGEOS altitude screening, and corpus resync
+v0.8 (Mombasa) — 15 December 2026 — Cross-satellite common-mode control, weekly station range-bias diagnostic, and optical-propagation verification
 
-- Added the Step 2.9 independent orbit-product common-mode control, recomputing all model ranges under the ESA/ESOC SP3 orbit solution on the identical filtered epoch set (confirming persistence of the anti-echo correlation r_bar = -0.22, n = 30)
-- Evaluated two-branch kinetic screening at LAGEOS altitude (y_tb ~ 10^-7), framing the slant-path range residual (Delta = -0.208 m at the 0.5 m threshold) as a tropospheric airmass systematic monitor and establishing an instrumentally independent optical bound on conformal clock excursions
-- Synchronized cross-paper references and the shared core library across the corpus
+- Added the cross-satellite differential common-mode control across LAGEOS-1 and LAGEOS-2, showing that inter-satellite subtraction preserves the distance-structured anti-echo correlation rather than collapsing it
+- Added the Earth-centered Earth-fixed and weekly per-station range-bias orbit diagnostic across the 0 to 5,000 km baseline span, bounding geodetic reference-frame and station-bias leakage
+- Completed the real-epoch optical-propagation forward evaluation with matched pilot and quadrature verification controls, and aligned theoretical terminology with the standalone chronometric formulation

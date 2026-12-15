@@ -81,25 +81,50 @@ python3 scripts/helpers/generate_full_summary.py
 echo -e "\n[Step 2.3] Running Magnitude-Weighted Phase Correlation Analysis..."
 python3 scripts/steps/step_2_3_mwpc_analysis.py
 
-# Step 2.4: Plotting
-echo -e "\n[Step 2.4] Generating Figures..."
-python3 scripts/steps/step_2_4_plot_results.py
-
 # Step 2.5: Enhanced Figures
 echo -e "\n[Step 2.5] Generating Enhanced Figures..."
 python3 scripts/steps/step_2_5_enhanced_figures.py
+
+# Step 2.6: NWM Surface-Pressure Spectral Control
+echo -e "\n[Step 2.6] Running NWM Surface-Pressure Spectral Control..."
+python3 scripts/steps/step_2_6_nwm_spectral_control.py
 
 # Step 2.7: Orbit-Error / Common-Mode Confound Controls
 echo -e "\n[Step 2.7] Running orbit-error / common-mode confound controls..."
 python3 scripts/steps/step_2_7_orbit_commonmode_control.py
 
+# Step 2.7b: Null z-score summary
+echo -e "\n[Step 2.7b] Summarising label-swap null z-scores..."
+python3 scripts/steps/step_2_7b_null_zscore_summary.py
+
+# Step 2.4: Plotting (runs after Step 2.7 so figures reflect the
+# current confound-controlled pairing output they visualize)
+echo -e "\n[Step 2.4] Generating Figures..."
+python3 scripts/steps/step_2_4_plot_results.py
+
 # Step 2.8: Sampling-Matched Coloured-Noise Nulls
 echo -e "\n[Step 2.8] Running sampling-matched coloured-noise nulls..."
 python3 scripts/steps/step_2_8_sampling_matched_nulls.py --n-surrogates 60
 
+# Step 2.9: Independent ESA/ESOC Orbit-Product Control
+echo -e "\n[Step 2.9] Running independent ESA/ESOC orbit-product control..."
+python3 scripts/steps/step_2_9_egm_orbit_control.py
+
 # Step 3.0: Simulation
 echo -e "\n[Step 3.0] Running Anti-Echo Simulation..."
 python3 scripts/steps/step_3_0_sim_antiecho.py
+
+# Step 3.1: Derived-propagation echo-difference kernel diagnostic
+echo -e "\n[Step 3.1] Running derived-propagation echo-difference kernel diagnostic..."
+python3 scripts/steps/step_3_1_derived_propagation.py
+
+# Step 3.2: Retarded two-leg path-kernel diagnostic
+echo -e "\n[Step 3.2] Running retarded two-leg path-kernel diagnostic..."
+python3 scripts/steps/step_3_2_retarded_path.py
+
+# Step 5.2: VLBI-SLR Scale-Drift Bookkeeping
+echo -e "\n[Step 5.2] Running VLBI-SLR scale-drift bookkeeping..."
+python3 scripts/steps/step_5_2_vlbi_slr_scale_drift.py
 
 # Step 4.0: Build Site (Publication)
 echo -e "\n[Step 4.0] Building Publication Site..."

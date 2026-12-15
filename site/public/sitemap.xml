@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mlsmawfield.com/tep/slr/</loc>
-    <lastmod>2026-09-30</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://mlsmawfield.com/tep/slr/public/docs/C8-TEP-SLR-v0.7-Mombasa.pdf</loc>
-    <lastmod>2026-09-30</lastmod>
+    <loc>https://mlsmawfield.com/tep/slr/public/docs/C8-TEP-SLR-v0.8-Mombasa.pdf</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

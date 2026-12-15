@@ -1,0 +1,48 @@
+[05:14:00] Loading validated Step-3.4 geometry and constructing frame branches...
+[05:14:00] Loading validated geometry cache step_3_4_real_epoch_geometry.npz
+[05:14:14] Canonical estimator validated: 1,471,123 rows, 414,437 cells, 203,409 same and 165,946 cross pair records
+[05:14:16] Joint (h_geo) orbit projectors: 516 blocks/channels, total retained rank 17766
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_4b_ecef_ilrs_pod_diagnostic.py:146: RuntimeWarning: divide by zero encountered in matmul
+  r = v - Uk @ (Uk.T @ v)
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_4b_ecef_ilrs_pod_diagnostic.py:146: RuntimeWarning: overflow encountered in matmul
+  r = v - Uk @ (Uk.T @ v)
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_4b_ecef_ilrs_pod_diagnostic.py:146: RuntimeWarning: invalid value encountered in matmul
+  r = v - Uk @ (Uk.T @ v)
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_4b_ecef_ilrs_pod_diagnostic.py:147: RuntimeWarning: divide by zero encountered in matmul
+  err = float(np.max(np.abs(A.T @ r))) if A.shape[1] else 0.0
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_4b_ecef_ilrs_pod_diagnostic.py:147: RuntimeWarning: overflow encountered in matmul
+  err = float(np.max(np.abs(A.T @ r))) if A.shape[1] else 0.0
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_4b_ecef_ilrs_pod_diagnostic.py:147: RuntimeWarning: invalid value encountered in matmul
+  err = float(np.max(np.abs(A.T @ r))) if A.shape[1] else 0.0
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:359: RuntimeWarning: divide by zero encountered in matmul
+  r = d - q @ (q.T @ d) if q.shape[1] else d.copy()
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:359: RuntimeWarning: overflow encountered in matmul
+  r = d - q @ (q.T @ d) if q.shape[1] else d.copy()
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:359: RuntimeWarning: invalid value encountered in matmul
+  r = d - q @ (q.T @ d) if q.shape[1] else d.copy()
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:369: RuntimeWarning: divide by zero encountered in matmul
+  gram = r.T @ r
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:369: RuntimeWarning: overflow encountered in matmul
+  gram = r.T @ r
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:369: RuntimeWarning: invalid value encountered in matmul
+  gram = r.T @ r
+[05:14:39] Joint ridge range-bias filter: 516 blocks, orbit rank 17737, independent bias columns 14452
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:392: RuntimeWarning: divide by zero encountered in matmul
+  yperp = y - q @ (q.T @ y) if q.shape[1] else y.copy()
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:392: RuntimeWarning: overflow encountered in matmul
+  yperp = y - q @ (q.T @ y) if q.shape[1] else y.copy()
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:392: RuntimeWarning: invalid value encountered in matmul
+  yperp = y - q @ (q.T @ y) if q.shape[1] else y.copy()
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:394: RuntimeWarning: divide by zero encountered in matmul
+  rhs = r.T @ yperp
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:394: RuntimeWarning: overflow encountered in matmul
+  rhs = r.T @ yperp
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:394: RuntimeWarning: invalid value encountered in matmul
+  rhs = r.T @ yperp
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:400: RuntimeWarning: divide by zero encountered in matmul
+  yperp = yperp - r @ beta
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:400: RuntimeWarning: overflow encountered in matmul
+  yperp = yperp - r @ beta
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:400: RuntimeWarning: invalid value encountered in matmul
+  yperp = yperp - r @ beta
+[05:17:05] Completed realization 1/4 (185.6s elapsed)

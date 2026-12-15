@@ -1,0 +1,94 @@
+[05:19:07] Loading validated Step-3.4 geometry and constructing frame branches...
+[05:19:07] Loading validated geometry cache step_3_4_real_epoch_geometry.npz
+[05:19:25] Canonical estimator validated: 1,471,123 rows, 414,437 cells, 203,409 same and 165,946 cross pair records
+[05:19:32] Joint (h_geo) orbit projectors: 516 blocks/channels, total retained rank 17766
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_4b_ecef_ilrs_pod_diagnostic.py:146: RuntimeWarning: divide by zero encountered in matmul
+  r = v - Uk @ (Uk.T @ v)
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_4b_ecef_ilrs_pod_diagnostic.py:146: RuntimeWarning: overflow encountered in matmul
+  r = v - Uk @ (Uk.T @ v)
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_4b_ecef_ilrs_pod_diagnostic.py:146: RuntimeWarning: invalid value encountered in matmul
+  r = v - Uk @ (Uk.T @ v)
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_4b_ecef_ilrs_pod_diagnostic.py:147: RuntimeWarning: divide by zero encountered in matmul
+  err = float(np.max(np.abs(A.T @ r))) if A.shape[1] else 0.0
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_4b_ecef_ilrs_pod_diagnostic.py:147: RuntimeWarning: overflow encountered in matmul
+  err = float(np.max(np.abs(A.T @ r))) if A.shape[1] else 0.0
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_4b_ecef_ilrs_pod_diagnostic.py:147: RuntimeWarning: invalid value encountered in matmul
+  err = float(np.max(np.abs(A.T @ r))) if A.shape[1] else 0.0
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:364: RuntimeWarning: divide by zero encountered in matmul
+  r = d - q @ (q.T @ d) if q.shape[1] else d.copy()
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:364: RuntimeWarning: overflow encountered in matmul
+  r = d - q @ (q.T @ d) if q.shape[1] else d.copy()
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:364: RuntimeWarning: invalid value encountered in matmul
+  r = d - q @ (q.T @ d) if q.shape[1] else d.copy()
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:374: RuntimeWarning: divide by zero encountered in matmul
+  gram = r.T @ r
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:374: RuntimeWarning: overflow encountered in matmul
+  gram = r.T @ r
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:374: RuntimeWarning: invalid value encountered in matmul
+  gram = r.T @ r
+[05:19:54] Joint ridge range-bias filter: 516 blocks, orbit rank 17737, independent bias columns 14452
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:397: RuntimeWarning: divide by zero encountered in matmul
+  yperp = y - q @ (q.T @ y) if q.shape[1] else y.copy()
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:397: RuntimeWarning: overflow encountered in matmul
+  yperp = y - q @ (q.T @ y) if q.shape[1] else y.copy()
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:397: RuntimeWarning: invalid value encountered in matmul
+  yperp = y - q @ (q.T @ y) if q.shape[1] else y.copy()
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:399: RuntimeWarning: divide by zero encountered in matmul
+  rhs = r.T @ yperp
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:399: RuntimeWarning: overflow encountered in matmul
+  rhs = r.T @ yperp
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:399: RuntimeWarning: invalid value encountered in matmul
+  rhs = r.T @ yperp
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:405: RuntimeWarning: divide by zero encountered in matmul
+  yperp = yperp - r @ beta
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:405: RuntimeWarning: overflow encountered in matmul
+  yperp = yperp - r @ beta
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/scripts/steps/step_3_5_time_dependent_two_branch_validation.py:405: RuntimeWarning: invalid value encountered in matmul
+  yperp = yperp - r @ beta
+[05:20:46] Completed realization 1/2 (98.8s elapsed)
+[05:21:50] Completed realization 2/2 (163.2s elapsed)
+[05:21:50] Running synthetic injection/recovery controls...
+[05:21:58] Evaluating station/year/satellite holdout splits on the primary time-dependent ridge arm...
+[05:22:01] Completed holdout realization 1/2
+[05:22:02] Completed holdout realization 2/2
+[05:22:03] Wrote results/outputs/step_3_5_time_dependent_two_branch_validation_pilot_correctedclock_static0p5.json in 175.6s (status=PARTIAL)
+Bin              Observed  TD2-ridge    TD2-SNR   TD2-hard  OrbitOnly
+0-500km           +0.0412    +0.3137    +0.1874    +0.3014    +0.3380
+500-1000km        +0.0755    +0.2864    +0.1837    +0.2804    +0.3141
+1000-2000km       +0.0651    +0.2600    +0.1642    +0.2515    +0.2788
+2000-3000km       +0.0814    +0.2581    +0.1316    +0.2535    +0.2856
+3000-5000km       +0.0822    +0.1819    +0.0985    +0.1662    +0.2227
+5000-7500km       +0.0073    +0.1687    +0.0951    +0.1528    +0.1791
+7500-10000km      -0.0157    +0.1410    +0.0917    +0.1317    +0.1422
+10000-15000km     -0.0169    +0.1234    +0.0978    +0.1163    +0.1292
+{
+  "time_dependent_two_branch_orbitonly_positive_0_to_3000km": true,
+  "ridge25_positive_0_to_3000km": true,
+  "ridge25_snr0p8_positive_0_to_3000km": true,
+  "ridge25_snr0p8_negative_5000_to_10000km": false,
+  "ridge25_same_satellite_positive_0_to_3000km": true,
+  "hard_exact_rb_is_more_negative_than_ridge_500_1000km": true,
+  "fixed_snr_descriptive_profile_amplitude_agreement": false,
+  "single_mode_hard_rb_cancellation_exceeds_ridge": true,
+  "weekly_constant_hard_rb_suppressed_below_1pct": true
+}
+profile RMSE=0.09878607896238668, maxabs=0.1461444403749682
+{
+  "injection_rms_retention": {
+    "weekly_station_constant": {
+      "hard": 0.0017525598604812777,
+      "ridge": 0.1079863685698686,
+      "ridge_pointwise": 0.6106078716580439
+    },
+    "spacetime_single_mode": {
+      "hard": 0.8795500665789471,
+      "ridge": 0.8809834046665169,
+      "ridge_pointwise": 0.885052727651432
+    },
+    "uniform_time_dependent_monopole": {
+      "hard": 0.9257980165152835,
+      "ridge": 0.9274871239069545,
+      "ridge_pointwise": 0.933267347536047
+    }
+  }
+}

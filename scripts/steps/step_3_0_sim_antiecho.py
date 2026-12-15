@@ -102,21 +102,23 @@ def main():
     for _ in range(100):
         coords, tep_true = generate_tep_field(n_stations=50)
         
-        # 1. Kinematic case (GNSS-like): receiver state solved epoch-by-epoch;
-        # the orbit is an external fixed product, so the common mode is NOT
-        # absorbed into a shared network constraint. The delay maps into the
-        # per-station clock solutions, so the analyzed residuals retain the
-        # field fluctuation about its ensemble (monopole) level and remain
-        # positively correlated at all baselines.
-        pairs_kin = analyze_correlations(coords, tep_true - 100.0)
+        # 1. Kinematic / external-reference case (GNSS-like): receiver clocks
+        # are estimated against an external reference without absorbing the
+        # per-epoch spatial network mean into an orbital scale parameter.
+        # Removing only the prescribed ensemble constant (100.0 mm) preserves
+        # each realization's correlated spatial fluctuation field (including its
+        # non-zero finite-network sample mean), so correlations remain positive
+        # at all baselines.
+        tep_fluct = tep_true - 100.0
+        pairs_kin = analyze_correlations(coords, tep_fluct)
         all_pairs_kin.append(pairs_kin)
         
-        # 2. Dynamic case (SLR-like): the multi-arc orbit fit absorbs the
-        # common-mode monopole into the fitted orbital scale, so post-fit
-        # residuals carry the field's deviations from the absorbed mean and
-        # anticorrelate once the baseline exceeds the turnover set by the
-        # field correlation length and the network extent.
-        monopole, residuals = simulate_orbit_fit(tep_true)
+        # 2. Dynamic orbit-fit case (SLR-like): least-squares orbit determination
+        # absorbs the realization's network-wide mean (100.0 + mean(tep_fluct))
+        # into the fitted orbital scale parameter; the post-fit residuals
+        # (tep_fluct - mean(tep_fluct)) therefore anticorrelate beyond the
+        # zero-crossing scale set by correlation_length_km and network extent.
+        monopole, residuals = simulate_orbit_fit(tep_fluct)
         
         pairs = analyze_correlations(coords, residuals)
         all_pairs_dyn.append(pairs)
@@ -173,15 +175,89 @@ def main():
     plt.savefig(output_file)
     print(f"Saved proof plot to {output_file}")
     
+    step33_path = PROJECT_ROOT / 'results' / 'outputs' / 'step_3_3_sigma1_derived_optical_propagation.json'
+    derived_sigma1_closure = None
+    if step33_path.exists():
+        with open(step33_path) as f33:
+            d33 = json.load(f33)
+        verdict33 = d33.get('verdict', {})
+        joint3210 = d33.get('operator_scans', {}).get('sigma1_joint_ilrs_lam3210', {})
+        cross3210 = joint3210.get('cross_satellite', {})
+        derived_sigma1_closure = {
+            'artifact': 'results/outputs/step_3_3_sigma1_derived_optical_propagation.json',
+            'status': d33.get('status'),
+            'derived_sigma1_range_operator_validated': bool(d33.get('range_operator_derived')),
+            'derived_sigma1_propagation_established': bool(d33.get('status') == 'PASS'),
+            'full_observed_morphology_reproduced': bool(verdict33.get('full_morphology_pass')),
+            'two_way_range_operator': d33.get('derived_sigma1_range_operator', {}).get('formula'),
+            'same_sat_pearson_r_vs_observed': verdict33.get('same_satellite_profile_pearson_r_vs_observed'),
+            'cross_sat_postfit_0_to_5000km': [
+                cross3210.get(label, {}).get('mean_r')
+                for label in ['0-500km', '500-1000km', '1000-2000km', '2000-3000km', '3000-5000km']
+            ],
+            'cross_sat_negative_all_8_bins': verdict33.get('sigma1_joint_ilrs_lam3210_cross_negative_all_8_bins'),
+            'real_epoch_validation': bool(d33.get('real_epoch_validation')),
+            'remaining_scope': d33.get('remaining_scope', []),
+        }
+
+    synthetic_sigma1_closure = derived_sigma1_closure
+    step34_path = PROJECT_ROOT / 'results' / 'outputs' / 'step_3_4_real_epoch_optical_propagation.json'
+    if step34_path.exists():
+        with open(step34_path) as f34:
+            d34 = json.load(f34)
+        gates34 = d34.get('verdict', {}).get('gates', {})
+        joint3210 = d34.get('operator_scans', {}).get('joint_lam3210', {})
+        cross3210 = joint3210.get('cross_satellite', {})
+        inertial3210 = d34.get('operator_scans', {}).get('joint_inertial_geo_lam3210', {}).get('cross_satellite', {})
+        labels34 = ['0-500km', '500-1000km', '1000-2000km', '2000-3000km', '3000-5000km']
+        timescale34 = {}
+        timescale_path = PROJECT_ROOT / 'results' / 'outputs' / 'step_3_4_estimator_timescale_audit.json'
+        if timescale_path.exists():
+            with open(timescale_path) as ft:
+                timescale34 = json.load(ft)
+        weekly_cross = timescale34.get('weekly_scans', {}).get(
+            'joint_ecef_geo_lam3210', {}).get('cross_satellite', {})
+        controls_path = PROJECT_ROOT / 'results' / 'outputs' / 'step_3_4_projector_controls.json'
+        controls34 = json.loads(controls_path.read_text()) if controls_path.exists() else {}
+        derived_sigma1_closure = {
+            'artifact': 'results/outputs/step_3_4_real_epoch_optical_propagation.json',
+            'status': d34.get('status'),
+            'derived_sigma1_range_operator_validated': bool(d34.get('range_operator_derived')),
+            'derived_sigma1_propagation_established': bool(d34.get('status') == 'PASS'),
+            'full_observed_morphology_reproduced': bool(d34.get('verdict', {}).get('full_morphology_pass')),
+            'short_baseline_diagnostic_pass': bool(d34.get('verdict', {}).get('short_baseline_diagnostic_pass')),
+            'two_way_range_operator': 'delta_R = integral_uplink(u dl) + integral_downlink(u dl) - R*u_station',
+            'cross_sat_postfit_0_to_5000km': [
+                cross3210.get(label, {}).get('mean_r') for label in labels34
+            ],
+            'inertial_geocentre_diagnostic_0_to_5000km': [
+                inertial3210.get(label, {}).get('mean_r') for label in labels34
+            ],
+            'weekly_pair_estimator_diagnostic': {
+                'n_monte_carlo': timescale34.get('n_monte_carlo'),
+                'cross_sat_0_to_5000km': [weekly_cross.get(label, {}).get('mean_r') for label in labels34],
+                'not_a_replacement_for_canonical_estimator': True,
+                'independent_pair_week_validation': timescale34.get('independent_pair_week_validation'),
+            },
+            'projector_injection_rotation_controls': controls34.get('status'),
+            'cross_sat_negative_all_8_bins': gates34.get('joint_lam3210_cross_negative_all_8_bins'),
+            'real_epoch_validation': bool(d34.get('real_epoch_validation')),
+            'full_satellite_channel_mix_validation': bool(d34.get('full_observed_satellite_channel_mix_validation')),
+            'fixed_snr_profile_rmse': d34.get('verdict', {}).get('fixed_snr0p8_profile_rmse'),
+            'remaining_scope': d34.get('scope_limits', []),
+        }
+
     # Save simulation results as JSON for manuscript traceability
     results = {
         'n_monte_carlo': 100,
         'n_stations': 50,
         'correlation_length_km': 4200,
         'size_km': 10000,
-        'field_model': 'prescribed correlated range-residual surrogate for estimator absorption (no derived propagation delay)',
+        'field_model': 'prescribed correlated range-residual surrogate for estimator absorption; Step 3.3 is a historical synthetic diagnostic and the decisive Step 3.4 real-epoch morphology test currently FAILS',
         'physical_amplitude_derived': False,
         'direct_conformal_propagation_delay': False,
+        'synthetic_sigma1_optical_propagation_closure': synthetic_sigma1_closure,
+        'derived_sigma1_optical_propagation_closure': derived_sigma1_closure,
         'bin_centers_km': bin_centers.tolist(),
         'dynamic_correlations_normalized': corrs_norm.tolist(),
         'dynamic_correlations_raw': corrs.tolist(),

@@ -175,14 +175,17 @@ def collect_pair_records(cell: pd.DataFrame, mode: str,
                     for b in gb["station"]:
                         if a == b or a not in coords or b not in coords:
                             continue
-                        recs.append((
-                            a, b,
-                            float(ga.loc[ga["station"] == a, "mean"].iloc[0]),
-                            float(gb.loc[gb["station"] == b, "mean"].iloc[0]),
-                            haversine_km(coords[a]["lat"], coords[a]["lon"],
-                                         coords[b]["lat"], coords[b]["lon"]),
-                            f"{sa}|{sb}", tb_i, pos[(int(a), str(sa))], pos[(int(b), str(sb))],
-                        ))
+                        ma = float(ga.loc[ga["station"] == a, "mean"].iloc[0])
+                        mb = float(gb.loc[gb["station"] == b, "mean"].iloc[0])
+                        ia = pos[(int(a), str(sa))]
+                        ib = pos[(int(b), str(sb))]
+                        dist_km = haversine_km(coords[a]["lat"], coords[a]["lon"],
+                                               coords[b]["lat"], coords[b]["lon"])
+                        # Canonicalize unordered physical baseline {s1, s2} with s1 < s2 (#134)
+                        if int(a) < int(b):
+                            recs.append((a, b, ma, mb, dist_km, f"{sa}|{sb}", tb_i, ia, ib))
+                        else:
+                            recs.append((b, a, mb, ma, dist_km, f"{sa}|{sb}", tb_i, ib, ia))
     return pd.DataFrame(recs, columns=["s1", "s2", "m1", "m2", "km", "chan",
                                        "tb_i", "i1", "i2"])
 
@@ -481,11 +484,20 @@ def station_cluster_bootstrap(pc: pd.DataFrame, lo: float, hi: float,
     rng = np.random.default_rng(seed)
     boots: List[float] = []
     recs = sel[["s1", "s2", "r"]].to_dict("records")
+    from collections import Counter
     for _ in range(int(n_boot)):
-        keep = set(rng.choice(stations, size=len(stations), replace=True).tolist())
-        vals = [r_["r"] for r_ in recs if r_["s1"] in keep and r_["s2"] in keep]
-        if len(vals) >= MIN_PAIRS_PER_DISTANCE_BIN:
-            boots.append(float(np.mean(vals)))
+        counts = Counter(rng.choice(stations, size=len(stations), replace=True).tolist())
+        w_sum = 0.0
+        wr_sum = 0.0
+        n_eff = 0
+        for r_ in recs:
+            w = counts.get(r_["s1"], 0) * counts.get(r_["s2"], 0)
+            if w > 0:
+                w_sum += w
+                wr_sum += w * r_["r"]
+                n_eff += 1
+        if n_eff >= MIN_PAIRS_PER_DISTANCE_BIN and w_sum > 0:
+            boots.append(float(wr_sum / w_sum))
     if not boots:
         return {}
     b = np.asarray(boots)

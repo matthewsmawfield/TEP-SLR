@@ -321,7 +321,7 @@ class HTMLToMarkdownConverter {
             // Build the complete markdown document
             const markdown = this.buildMarkdownDocument(metadata, markdownContent);
             
-            // Generate versioned filename: C8-TEP-SLR-v0.7-Mombasa.md
+            // Generate versioned filename: C8-TEP-SLR-v0.8-Mombasa.md
             const versionMatch = metadata.version.match(/v([\d.]+)\s*\(([^)]+)\)/);
             const versionSlug = versionMatch ? `v${versionMatch[1]}-${versionMatch[2]}` : 'v0.7-Mombasa';
             const outputFileName = `C8-TEP-SLR-${versionSlug}.md`;

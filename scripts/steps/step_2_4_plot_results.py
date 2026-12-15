@@ -114,8 +114,13 @@ def main():
             x_s, m_s, e_s = _bin_arrays(c27['same_satellite'])
             fx_c, fm_c = _floor_arrays(c27['cross_satellite'])
             fx_s, fm_s = _floor_arrays(c27['same_satellite'])
-            pv = c27['cross_satellite']['label_swap_null'][
-                'p_values_one_sided_le_by_bin'].get('5000-7500km')
+            lsn = c27['cross_satellite']['label_swap_null']
+            pv = lsn['p_values_one_sided_le_by_bin'].get('5000-7500km')
+            n_perm = lsn.get('n_permutations', 0)
+            perm_floor = 1.0 / (n_perm + 1) if n_perm else 0.0
+            # turnover-bin mean and x-position for the annotation arrow
+            tb = c27['cross_satellite']['distance_binned'].get('5000-7500km', {})
+            tb_mean = tb.get('mean_correlation')
 
             plt.figure(figsize=(10, 6))
             plt.axvspan(5000, 7500, color="#f0e6f5", zorder=0,
@@ -132,14 +137,25 @@ def main():
             plt.plot(fx_s, fm_s, '+:', color="#4A90C2", alpha=0.55,
                      linewidth=1, label="Label-swap floor (same)", zorder=2)
             if pv is not None:
-                plt.annotate(f"$p={pv:.3f}$ (label-swap)",
-                             xy=(6250, -0.2275), xytext=(7000, -0.40),
+                if perm_floor and pv <= perm_floor * 1.001:
+                    # permutation floor reached: report the bound, not a
+                    # spuriously precise zero
+                    exp = int(np.floor(np.log10(perm_floor)))
+                    mant = perm_floor / 10**exp
+                    ptxt = (f"$p\\leq{mant:.0f}\\times10^{{{exp}}}$"
+                            " (label-swap floor)")
+                else:
+                    ptxt = f"$p={pv:.3f}$ (label-swap)"
+                y_anchor = tb_mean if tb_mean is not None else -0.2
+                plt.annotate(ptxt,
+                             xy=(6250, y_anchor),
+                             xytext=(8300, -0.045),
                              arrowprops=dict(arrowstyle='->',
                                              color="#3d1155", lw=1),
                              fontsize=10, color="#3d1155")
             plt.xlabel("Baseline Distance (km)")
             plt.ylabel("Pass Residual Correlation")
-            plt.title("SLR Cross-Satellite Residual Correlation (2022-2025)")
+            plt.title("SLR Cross-Satellite Residual Correlation (2015-2025)")
             plt.legend(loc='upper right', fontsize=9)
             plt.grid(True, alpha=0.3)
             outfile = FIGURES_DIR / "slr_pass_correlation_decay.png"

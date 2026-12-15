@@ -1,0 +1,132 @@
+{
+  "step": "step_3_4_projector_controls",
+  "status": "PASS",
+  "scope": "Independent numerical checks; no scientific gate or signal model changed",
+  "controls": [
+    "direct unnormalized-design least squares comparison",
+    "orbit/geocentre/global-scale mode null injection",
+    "signal-plus-mode injection invariance",
+    "simultaneous coordinate and wavevector rotation invariance"
+  ],
+  "tolerance": 2e-05,
+  "projector_checks": [
+    {
+      "filter": "joint_ecef_geocentre",
+      "block_index": 0,
+      "n_rows": 973,
+      "n_columns": 25,
+      "retained_rank": 25,
+      "max_abs_svd_minus_direct_lstsq": 8.864405631747729e-08,
+      "max_abs_injected_mode_after_filter": 1.3722288236261981e-09,
+      "max_abs_injection_invariance_error": 1.3722285530093359e-09,
+      "max_abs_design_times_residual": 5.810712300213794e-08,
+      "pass": true
+    },
+    {
+      "filter": "joint_ecef_geocentre",
+      "block_index": 258,
+      "n_rows": 1887,
+      "n_columns": 32,
+      "retained_rank": 32,
+      "max_abs_svd_minus_direct_lstsq": 6.516572015335953e-08,
+      "max_abs_injected_mode_after_filter": 1.0562278274228731e-09,
+      "max_abs_injection_invariance_error": 1.0562282160009318e-09,
+      "max_abs_design_times_residual": 4.338314292529066e-08,
+      "pass": true
+    },
+    {
+      "filter": "joint_ecef_geocentre",
+      "block_index": 515,
+      "n_rows": 1317,
+      "n_columns": 39,
+      "retained_rank": 37,
+      "max_abs_svd_minus_direct_lstsq": 1.3917385163764173e-07,
+      "max_abs_injected_mode_after_filter": 9.666212708731026e-10,
+      "max_abs_injection_invariance_error": 9.66621560571923e-10,
+      "max_abs_design_times_residual": 6.679673547616005e-08,
+      "pass": true
+    },
+    {
+      "filter": "joint_inertial_geocentre",
+      "block_index": 0,
+      "n_rows": 973,
+      "n_columns": 25,
+      "retained_rank": 25,
+      "max_abs_svd_minus_direct_lstsq": 1.0714741982553733e-07,
+      "max_abs_injected_mode_after_filter": 2.0152581964305583e-09,
+      "max_abs_injection_invariance_error": 2.0152586266419803e-09,
+      "max_abs_design_times_residual": 9.925548424133401e-08,
+      "pass": true
+    },
+    {
+      "filter": "joint_inertial_geocentre",
+      "block_index": 258,
+      "n_rows": 1887,
+      "n_columns": 32,
+      "retained_rank": 32,
+      "max_abs_svd_minus_direct_lstsq": 4.3297558649513235e-08,
+      "max_abs_injected_mode_after_filter": 2.1662296852131835e-09,
+      "max_abs_injection_invariance_error": 2.1662299731772805e-09,
+      "max_abs_design_times_residual": 6.686474496309103e-08,
+      "pass": true
+    },
+    {
+      "filter": "joint_inertial_geocentre",
+      "block_index": 515,
+      "n_rows": 1317,
+      "n_columns": 39,
+      "retained_rank": 37,
+      "max_abs_svd_minus_direct_lstsq": 7.78518962629704e-08,
+      "max_abs_injected_mode_after_filter": 1.1545801649817666e-09,
+      "max_abs_injection_invariance_error": 1.1545802092172153e-09,
+      "max_abs_design_times_residual": 5.642738596750542e-08,
+      "pass": true
+    },
+    {
+      "filter": "per_satellite",
+      "block_index": 0,
+      "n_rows": 952,
+      "n_columns": 7,
+      "retained_rank": 7,
+      "max_abs_svd_minus_direct_lstsq": 8.816887442364418e-09,
+      "max_abs_injected_mode_after_filter": 1.7922065350881033e-10,
+      "max_abs_injection_invariance_error": 1.7922063832997992e-10,
+      "max_abs_design_times_residual": 2.5058846886416575e-08,
+      "pass": true
+    },
+    {
+      "filter": "per_satellite",
+      "block_index": 1121,
+      "n_rows": 8,
+      "n_columns": 7,
+      "retained_rank": 7,
+      "max_abs_svd_minus_direct_lstsq": 6.925925566392266e-08,
+      "max_abs_injected_mode_after_filter": 8.112444951913211e-10,
+      "max_abs_injection_invariance_error": 8.112447380526078e-10,
+      "max_abs_design_times_residual": 7.558552377051608e-08,
+      "pass": true
+    },
+    {
+      "filter": "per_satellite",
+      "block_index": 2242,
+      "n_rows": 23,
+      "n_columns": 7,
+      "retained_rank": 7,
+      "max_abs_svd_minus_direct_lstsq": 2.9497266629263663e-08,
+      "max_abs_injected_mode_after_filter": 5.516732643623401e-10,
+      "max_abs_injection_invariance_error": 5.5167330426098e-10,
+      "max_abs_design_times_residual": 2.4284502242455375e-08,
+      "pass": true
+    }
+  ],
+  "rotation_control": {
+    "max_abs_endpoint_field_error": 3.0531133177191805e-15,
+    "max_abs_path_integral_error_km": 1.0550138540565968e-10,
+    "pass": true
+  },
+  "provenance": {
+    "audit_script_sha256": "0b9e81215f1d6d8c59beb0bac4847bd3b5f27db2b699b53c69d399cc6ca9a089",
+    "step_3_4_script_sha256": "11cfefc2a38c805465b83fc3a9972556972ed462dee18c39933ff839a16e35bb",
+    "geometry_cache_sha256": "215a74c9bcd775ded114c5ab2b109d2b351767f673f8ae38b4bc2f9a0673872b"
+  }
+}

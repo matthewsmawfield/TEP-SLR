@@ -89,27 +89,34 @@ def fetch_alt_sp3(session, center: str, sat: str, week: str) -> Optional[Path]:
     if existing:
         return existing[0]
     import re
-    url = f"https://cddis.nasa.gov/archive/slr/products/orbits/{sat}/{week}/"
-    try:
-        r = session.get(url, timeout=60)
-        if r.status_code != 200:
-            return None
-        names = sorted(set(re.findall(
-            rf'{center}\.orb\.{sat}\.{week}\.v\d+\.sp3(?:\.gz)?', r.text)))
-        if not names:
-            return None
-        name = names[-1]
-        dest_dir.mkdir(parents=True, exist_ok=True)
-        dest = dest_dir / name
-        with session.get(url + name, timeout=300, stream=True) as resp:
-            if resp.status_code != 200:
-                return None
-            with open(dest, "wb") as f:
-                for chunk in resp.iter_content(1 << 20):
-                    f.write(chunk)
-        return dest
-    except Exception:
-        return None
+    year = f"20{week[:2]}"
+    candidate_urls = [
+        f"https://cddis.nasa.gov/archive/slr/products/orbits/TRF/{sat}/{year}/{week}/",
+        f"https://cddis.nasa.gov/archive/slr/products/orbits/rapid/{sat}/{year}/{week}/",
+        f"https://cddis.nasa.gov/archive/slr/products/orbits/{sat}/{week}/",
+    ]
+    for url in candidate_urls:
+        try:
+            r = session.get(url, timeout=60)
+            if r.status_code != 200:
+                continue
+            names = sorted(set(re.findall(
+                rf'{center}\.orb\.{sat}\.{week}\.v\d+\.sp3(?:\.gz)?', r.text)))
+            if not names:
+                continue
+            name = names[-1]
+            dest_dir.mkdir(parents=True, exist_ok=True)
+            dest = dest_dir / name
+            with session.get(url + name, timeout=300, stream=True) as resp:
+                if resp.status_code != 200:
+                    continue
+                with open(dest, "wb") as f:
+                    for chunk in resp.iter_content(1 << 20):
+                        f.write(chunk)
+            return dest
+        except Exception:
+            continue
+    return None
 
 
 def build_alt_ephemeris(session, center: str, sat: str,
@@ -148,8 +155,12 @@ def build_alt_ephemeris(session, center: str, sat: str,
 
 
 def recompute_model_ranges(df: pd.DataFrame, eph_map: Dict[str, object],
-                           stations: Dict[str, object]) -> pd.DataFrame:
+                           stations: Dict[str, object],
+                           station_eccs: Optional[Dict] = None) -> pd.DataFrame:
     """Recompute model_range_m under the alternative ephemeris for each row."""
+    import math
+    OMEGA_E = 7.2921151467e-5
+    eccs = station_eccs or {}
     out = df.copy()
     model_alt = np.full(len(out), np.nan)
     sta_cache: Dict[str, np.ndarray] = {}
@@ -162,17 +173,35 @@ def recompute_model_ranges(df: pd.DataFrame, eph_map: Dict[str, object],
         key = (r.station, epoch)
         sta_ecef = sta_cache.get(key)
         if sta_ecef is None:
-            nom = s21.propagate_station(st, epoch)
+            nom = s21.propagate_station(st, epoch) + s21.lookup_station_eccentricity(eccs, str(r.station), epoch)
             sta_ecef = nom + s21.compute_solid_earth_tide_displacement(nom, epoch) \
                 + s21.compute_ocean_loading_displacement(nom, epoch)
             sta_cache[key] = sta_ecef
-        ltime = float(r.obs_range_m) / C_M_S
+        tau_up = float(r.obs_range_m) / C_M_S
+        tau_down = tau_up
         try:
+            mrange = np.nan
             for _ in range(3):
                 sat_ecef = s21.interp_sat_pos(
-                    eph, epoch.timestamp() + ltime)
-                mrange = float(np.linalg.norm(sat_ecef - sta_ecef))
-                ltime = mrange / C_M_S
+                    eph, epoch.timestamp() + tau_up)
+                if sat_ecef is None:
+                    mrange = np.nan
+                    break
+                ang_up = OMEGA_E * tau_up
+                c_up, s_up = math.cos(ang_up), math.sin(ang_up)
+                sta_tx = np.array([c_up * sta_ecef[0] - s_up * sta_ecef[1],
+                                   s_up * sta_ecef[0] + c_up * sta_ecef[1],
+                                   sta_ecef[2]], dtype=float)
+                d_up = float(np.linalg.norm(sat_ecef - sta_tx))
+                tau_up = d_up / C_M_S
+                ang_dn = -OMEGA_E * tau_down
+                c_dn, s_dn = math.cos(ang_dn), math.sin(ang_dn)
+                sta_rx = np.array([c_dn * sta_ecef[0] - s_dn * sta_ecef[1],
+                                   s_dn * sta_ecef[0] + c_dn * sta_ecef[1],
+                                   sta_ecef[2]], dtype=float)
+                d_down = float(np.linalg.norm(sat_ecef - sta_rx))
+                tau_down = d_down / C_M_S
+                mrange = 0.5 * (d_up + d_down)
             model_alt[idx] = mrange
         except Exception:
             continue
@@ -198,6 +227,8 @@ def run(center: str, n_perm: int) -> Dict:
     df["t_unix"] = pd.to_datetime(df["epoch_utc"], format="mixed") \
         .map(lambda t: t.timestamp())
     stations = s21.load_slrf2020_station_states(SLRF2020)
+    ecc_path = REPO_ROOT / "data/slr/products/resource/ecc_xyz.snx"
+    station_eccs = s21.load_ilrs_eccentricities(ecc_path) if ecc_path.exists() else {}
 
     eph_map, missing_map = {}, {}
     for sat in SATS:
@@ -210,7 +241,7 @@ def run(center: str, n_perm: int) -> Dict:
               f"ephemeris epochs={0 if eph is None else len(eph.epochs)}",
               flush=True)
 
-    df = recompute_model_ranges(df, eph_map, stations)
+    df = recompute_model_ranges(df, eph_map, stations, station_eccs)
     df_alt = df[df["residual_alt_m"].abs() < s27.RESIDUAL_THRESHOLD_M].copy()
     df_alt["residual_m"] = df_alt["residual_alt_m"]
 

@@ -1,0 +1,220 @@
+{
+  "status": "conditional_propagation_kernel_diagnostic_not_derived_TEP",
+  "caveat": "A purely conformal null ray has no direct open-path delay. This path kernel is hypothetical until a clock/endpoint/history coupling is derived.",
+  "station_count": 46,
+  "days_per_realization": 2,
+  "step_seconds": 300,
+  "n_realizations": 12,
+  "observed": {
+    "0-500km": -0.08511732791702359,
+    "500-1000km": -0.13082717332526328,
+    "1000-2000km": -0.11761779497048025,
+    "2000-3000km": -0.05927635287933405,
+    "3000-5000km": -0.14527574554375036,
+    "5000-7500km": -0.10441003578690519,
+    "7500-10000km": -0.15786640427882367,
+    "10000-15000km": -0.14040770926229393
+  },
+  "models": {
+    "3421km_pre_fit": {
+      "0-500km": {
+        "mean_r": -0.006684677174951775,
+        "sd_realizations": 0.276840270302215,
+        "n_realizations": 12,
+        "mean_pairs": 16.0
+      },
+      "500-1000km": {
+        "mean_r": 0.005864005239798663,
+        "sd_realizations": 0.23629180853777199,
+        "n_realizations": 12,
+        "mean_pairs": 43.0
+      },
+      "1000-2000km": {
+        "mean_r": -0.010896335538535003,
+        "sd_realizations": 0.206183520173093,
+        "n_realizations": 12,
+        "mean_pairs": 105.0
+      },
+      "2000-3000km": {
+        "mean_r": -0.044713965115820105,
+        "sd_realizations": 0.1835014300998314,
+        "n_realizations": 12,
+        "mean_pairs": 83.0
+      },
+      "3000-5000km": {
+        "mean_r": -0.08758610935461136,
+        "sd_realizations": 0.16004510625492674,
+        "n_realizations": 12,
+        "mean_pairs": 90.91666666666667
+      },
+      "5000-7500km": {
+        "mean_r": -0.09606010509778001,
+        "sd_realizations": 0.1572416225519906,
+        "n_realizations": 12,
+        "mean_pairs": 146.83333333333334
+      },
+      "7500-10000km": {
+        "mean_r": -0.06594828626098787,
+        "sd_realizations": 0.11908270062890354,
+        "n_realizations": 12,
+        "mean_pairs": 273.9166666666667
+      },
+      "10000-15000km": {
+        "mean_r": -0.08348559588598697,
+        "sd_realizations": 0.09946505051230949,
+        "n_realizations": 12,
+        "mean_pairs": 198.83333333333334
+      }
+    },
+    "3421km_orbit_fit": {
+      "0-500km": {
+        "mean_r": -0.004547429661255667,
+        "sd_realizations": 0.2634001898296406,
+        "n_realizations": 12,
+        "mean_pairs": 16.0
+      },
+      "500-1000km": {
+        "mean_r": 0.013629472101378005,
+        "sd_realizations": 0.20842888809363097,
+        "n_realizations": 12,
+        "mean_pairs": 43.0
+      },
+      "1000-2000km": {
+        "mean_r": 0.002470201259184938,
+        "sd_realizations": 0.17535286258950145,
+        "n_realizations": 12,
+        "mean_pairs": 105.0
+      },
+      "2000-3000km": {
+        "mean_r": -0.01712616454465177,
+        "sd_realizations": 0.1619294453978534,
+        "n_realizations": 12,
+        "mean_pairs": 83.0
+      },
+      "3000-5000km": {
+        "mean_r": -0.03693266786810498,
+        "sd_realizations": 0.13654136586125445,
+        "n_realizations": 12,
+        "mean_pairs": 90.91666666666667
+      },
+      "5000-7500km": {
+        "mean_r": -0.021883466531808702,
+        "sd_realizations": 0.11236181027368869,
+        "n_realizations": 12,
+        "mean_pairs": 146.83333333333334
+      },
+      "7500-10000km": {
+        "mean_r": -0.01335525135558645,
+        "sd_realizations": 0.08795543818326242,
+        "n_realizations": 12,
+        "mean_pairs": 273.9166666666667
+      },
+      "10000-15000km": {
+        "mean_r": -0.04790584002342255,
+        "sd_realizations": 0.10666517876698947,
+        "n_realizations": 12,
+        "mean_pairs": 198.83333333333334
+      }
+    },
+    "3947km_pre_fit": {
+      "0-500km": {
+        "mean_r": -0.044302163341734146,
+        "sd_realizations": 0.27025904216554875,
+        "n_realizations": 12,
+        "mean_pairs": 16.0
+      },
+      "500-1000km": {
+        "mean_r": -0.016195877645196168,
+        "sd_realizations": 0.22682238088412093,
+        "n_realizations": 12,
+        "mean_pairs": 43.0
+      },
+      "1000-2000km": {
+        "mean_r": -0.03094141717122109,
+        "sd_realizations": 0.21371761571297299,
+        "n_realizations": 12,
+        "mean_pairs": 105.0
+      },
+      "2000-3000km": {
+        "mean_r": -0.058713692268009966,
+        "sd_realizations": 0.19358640513002706,
+        "n_realizations": 12,
+        "mean_pairs": 83.0
+      },
+      "3000-5000km": {
+        "mean_r": -0.11851077154774829,
+        "sd_realizations": 0.1481414405711428,
+        "n_realizations": 12,
+        "mean_pairs": 90.91666666666667
+      },
+      "5000-7500km": {
+        "mean_r": -0.142649046619023,
+        "sd_realizations": 0.10472191922668851,
+        "n_realizations": 12,
+        "mean_pairs": 146.83333333333334
+      },
+      "7500-10000km": {
+        "mean_r": -0.10046503645652742,
+        "sd_realizations": 0.11798239728131674,
+        "n_realizations": 12,
+        "mean_pairs": 273.9166666666667
+      },
+      "10000-15000km": {
+        "mean_r": -0.11954051437390133,
+        "sd_realizations": 0.10399242535505665,
+        "n_realizations": 12,
+        "mean_pairs": 198.83333333333334
+      }
+    },
+    "3947km_orbit_fit": {
+      "0-500km": {
+        "mean_r": -0.014763681936733192,
+        "sd_realizations": 0.22647864406059298,
+        "n_realizations": 12,
+        "mean_pairs": 16.0
+      },
+      "500-1000km": {
+        "mean_r": 0.023717040105019658,
+        "sd_realizations": 0.18076650216889328,
+        "n_realizations": 12,
+        "mean_pairs": 43.0
+      },
+      "1000-2000km": {
+        "mean_r": 0.01067970925003999,
+        "sd_realizations": 0.16742960034961193,
+        "n_realizations": 12,
+        "mean_pairs": 105.0
+      },
+      "2000-3000km": {
+        "mean_r": -0.00608104577901445,
+        "sd_realizations": 0.155093158873747,
+        "n_realizations": 12,
+        "mean_pairs": 83.0
+      },
+      "3000-5000km": {
+        "mean_r": -0.0493675776468615,
+        "sd_realizations": 0.09826634376084996,
+        "n_realizations": 12,
+        "mean_pairs": 90.91666666666667
+      },
+      "5000-7500km": {
+        "mean_r": -0.07785032841110892,
+        "sd_realizations": 0.08162277475411595,
+        "n_realizations": 12,
+        "mean_pairs": 146.83333333333334
+      },
+      "7500-10000km": {
+        "mean_r": -0.05319890851761145,
+        "sd_realizations": 0.1073307070828982,
+        "n_realizations": 12,
+        "mean_pairs": 273.9166666666667
+      },
+      "10000-15000km": {
+        "mean_r": -0.06947623690294799,
+        "sd_realizations": 0.1108429638226145,
+        "n_realizations": 12,
+        "mean_pairs": 198.83333333333334
+      }
+    }
+  }
+}

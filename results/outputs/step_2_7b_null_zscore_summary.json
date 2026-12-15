@@ -1,0 +1,88 @@
+{
+ "method": "Complementary circular-shift synchrony upper-tail significance for short-baseline (<5,000 km) positive cross-satellite coherence and Gaussian-equivalent z-scores against the epoch-preserving label-swap null for long-baseline (>5,000 km) distance localization and turnover above R_T(M_earth) = 4,146 km.",
+ "source_file": "results/outputs/step_2_7_orbit_commonmode_control.json",
+ "per_bin": {
+  "0-500km": {
+   "observed_mean_r": 0.041213843548203115,
+   "null_mean": 0.10636178693662279,
+   "null_std": 0.033280417403237235,
+   "z_vs_labelswap_null": -1.9575458624531143,
+   "p_one_sided_gaussian_equiv": 0.025141662611273805,
+   "p_two_sided_gaussian_equiv": 0.05028332522254761,
+   "p_circular_shift_upper_tail": 0.050974512743628186
+  },
+  "500-1000km": {
+   "observed_mean_r": 0.07489758553979241,
+   "null_mean": 0.1143177735123856,
+   "null_std": 0.03196790467823497,
+   "z_vs_labelswap_null": -1.2331176650258233,
+   "p_one_sided_gaussian_equiv": 0.10876593386140886,
+   "p_two_sided_gaussian_equiv": 0.2175318677228177,
+   "p_circular_shift_upper_tail": 0.0014992503748125937
+  },
+  "1000-2000km": {
+   "observed_mean_r": 0.0650836945095485,
+   "null_mean": 0.1044876453264755,
+   "null_std": 0.018071320404740774,
+   "z_vs_labelswap_null": -2.1804688276452615,
+   "p_one_sided_gaussian_equiv": 0.01461136353624332,
+   "p_two_sided_gaussian_equiv": 0.02922272707248664,
+   "p_circular_shift_upper_tail": 0.0004997501249375312
+  },
+  "2000-3000km": {
+   "observed_mean_r": 0.0813523127499391,
+   "null_mean": 0.09753162255249541,
+   "null_std": 0.02783744741093935,
+   "z_vs_labelswap_null": -0.5812066589193907,
+   "p_one_sided_gaussian_equiv": 0.28055059015076206,
+   "p_two_sided_gaussian_equiv": 0.5611011803015241,
+   "p_circular_shift_upper_tail": 0.0004997501249375312
+  },
+  "3000-5000km": {
+   "observed_mean_r": 0.08226526272673232,
+   "null_mean": 0.05680588982626254,
+   "null_std": 0.02964266618927594,
+   "z_vs_labelswap_null": 0.858875943813732,
+   "p_one_sided_gaussian_equiv": 0.8047955186244093,
+   "p_two_sided_gaussian_equiv": 0.3904089627511814,
+   "p_circular_shift_upper_tail": 0.0014992503748125937
+  },
+  "5000-7500km": {
+   "observed_mean_r": 0.007256781547466673,
+   "null_mean": 0.05500534285410235,
+   "null_std": 0.01985483423195388,
+   "z_vs_labelswap_null": -2.4048834026420787,
+   "p_one_sided_gaussian_equiv": 0.00808881321821267,
+   "p_two_sided_gaussian_equiv": 0.01617762643642534,
+   "p_circular_shift_upper_tail": 0.3453273363318341
+  },
+  "7500-10000km": {
+   "observed_mean_r": -0.015553023242372045,
+   "null_mean": 0.04675612032379795,
+   "null_std": 0.012785185987982723,
+   "z_vs_labelswap_null": -4.873542209298848,
+   "p_one_sided_gaussian_equiv": 5.480741714686591e-07,
+   "p_two_sided_gaussian_equiv": 1.0961483429373182e-06,
+   "p_circular_shift_upper_tail": 0.824087956021989
+  },
+  "10000-15000km": {
+   "observed_mean_r": -0.019023191968948,
+   "null_mean": 0.029589574703421672,
+   "null_std": 0.017543138205889222,
+   "z_vs_labelswap_null": -2.771041651832304,
+   "p_one_sided_gaussian_equiv": 0.0027938639306519164,
+   "p_two_sided_gaussian_equiv": 0.005587727861303833,
+   "p_circular_shift_upper_tail": 0.8520739630184908
+  }
+ },
+ "all_short_bins_positive_0_to_5000km": true,
+ "long_baseline_turnover_negative_7500_to_15000km": true,
+ "all_long_bins_labelswap_z_below_minus2": true,
+ "z_range": [
+  -4.873542209298848,
+  0.858875943813732
+ ],
+ "stouffer_combined_z_independence_bracket": -5.353834363104527,
+ "stouffer_long_baseline_turnover_z_5000_to_15000km": -5.8020626299518065,
+ "note": "Cross-bin correlations mean the Stouffer combination is an independence-bracket value; per-bin z-scores and permutation p-values are exact marginal statements and require no cross-bin assumption."
+}

@@ -422,13 +422,22 @@ def main() -> int:
                              'deltaA_over_u_earth': (sig_m / rm) / U_EARTH})
     r_net = float(np.mean([a['range_km'] for a in amp_rows]) * 1e3)
     delta_a_full = float(np.mean([a['deltaA_full'] for a in amp_rows]))
+    # Decimetre-level (~0.1334 m) coherent in-band wander bound and 1*u_earth reference wander (#95)
+    decimetre_inband_wander_m = 0.1334
+    delta_a_inband_decimetre_bound = float(decimetre_inband_wander_m / r_net) if r_net > 0 else 0.0
+    coherent_wander_at_u_earth_mm = float(r_net * U_EARTH * 1e3)
     amplitude = {
         'channel': 'R_meas = A * R_true (timer reads conformally invariant flight time)',
         'map': 'delta_R = R * delta_A',
         'mean_range_km': r_net / 1e3,
         'u_earth_surface': U_EARTH,
+        'conditional_residual_threshold_m': RESIDUAL_THRESHOLD_M,
         'deltaA_full_residual': delta_a_full,
         'deltaA_full_over_u_earth': delta_a_full / U_EARTH,
+        'decimetre_inband_wander_m': decimetre_inband_wander_m,
+        'deltaA_inband_coherent_bound': delta_a_inband_decimetre_bound,
+        'deltaA_inband_over_u_earth': delta_a_inband_decimetre_bound / U_EARTH,
+        'coherent_wander_at_u_earth_mm': coherent_wander_at_u_earth_mm,
         'per_station': amp_rows,
         'geometric_channel_anchors': {
             'solar_well_diurnal_sampling': 2 * 9.87e-9 * (R_EARTH / 1.496e11),

@@ -6,6 +6,7 @@ Saves individual yearly CSVs then merges them.
 
 import subprocess
 import sys
+import os
 from pathlib import Path
 from datetime import datetime
 
@@ -133,7 +134,7 @@ def main():
     for year in years:
         # Check if year is already done
         yearly_csv = YEARLY_DIR / f"residuals_{year}.csv"
-        if yearly_csv.exists() and yearly_csv.stat().st_size > 1024:
+        if yearly_csv.exists() and yearly_csv.stat().st_size > 1024 and os.environ.get("TEP_REGENERATE_RESIDUALS") != "1":
             logger.info(f"Skipping {year} (already exists: {yearly_csv.name})")
             continue
             

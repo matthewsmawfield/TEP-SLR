@@ -164,4 +164,4 @@ Builds the static publication site and generates the markdown manuscript.
 - `results/outputs/` — JSON analysis outputs
 - `results/figures/` — PNG figures
 - `site/dist/` — Built static site
-- `C8-TEP-SLR-v0.7-Mombasa.md` — Generated markdown manuscript
+- `C8-TEP-SLR-v0.8-Mombasa.md` — Generated markdown manuscript

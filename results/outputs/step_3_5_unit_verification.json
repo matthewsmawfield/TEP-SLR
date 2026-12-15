@@ -1,0 +1,44 @@
+{
+  "step": "step_3_5_unit_verification",
+  "timestamp_utc": "2026-12-13T02:33:31.355569+00:00",
+  "status": "PASS",
+  "ridge_algebra": {
+    "max_residual_projection_on_unpenalized_nuisance": 4.0657581468206416e-20,
+    "unpenalized_fitted_component_rms_mm": 0.019193676465533632,
+    "ridge_fitted_component_rms_mm": 0.014641387095318528,
+    "nuisance_orthogonal_pass": true,
+    "ridge_shrinks_bias_fit_pass": true,
+    "filter_metadata": {
+      "n_independent_bias_coefficients": 8,
+      "mean_diagonal_prior_shrinkage_n_over_n_plus_alpha": 0.7692307692307693,
+      "median_diagonal_prior_shrinkage": 0.7692307692307693,
+      "p10_diagonal_prior_shrinkage": 0.7692307692307693,
+      "p90_diagonal_prior_shrinkage": 0.7692307692307693
+    }
+  },
+  "temporal_modes": {
+    "n_modes": 192,
+    "n_static_earth_modes_at_fraction_0p5": 96,
+    "static_fraction_pass": true,
+    "finite_frequency_min_hz": 1.0121507747736344e-05,
+    "finite_frequency_max_hz": 0.0004821726608908355,
+    "finite_frequency_band_pass": true,
+    "zero_lag_variance": 0.7266418245635802,
+    "zero_lag_variance_reasonable_pass": true,
+    "finite_pass": true
+  },
+  "max_roundtrip_phase_radians_at_500uHz_14000km": 0.00029341830307323544,
+  "gates": {
+    "nuisance_orthogonal_pass": true,
+    "ridge_shrinks_bias_fit_pass": true,
+    "static_fraction_pass": true,
+    "finite_frequency_band_pass": true,
+    "zero_lag_variance_reasonable_pass": true,
+    "finite_pass": true,
+    "within_light_time_phase_below_0p001_rad": true
+  },
+  "provenance": {
+    "script_sha256": "3de2d88864d4c6080643d11155c7da01fa1844c6aa138c4217c1e8e98263a2ac",
+    "step_3_5_script_sha256": "5ed7b8e3cd012e7bbe5a33431220022f527ffb34e6f29988d0ea8504868f59d9"
+  }
+}

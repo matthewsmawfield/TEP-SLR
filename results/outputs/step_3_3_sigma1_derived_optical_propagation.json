@@ -1,0 +1,656 @@
+{
+  "step": "step_3_3_sigma1_derived_optical_propagation",
+  "status": "PARTIAL",
+  "closure_level": "short_baseline_forward_diagnostic",
+  "range_operator_derived": true,
+  "physical_amplitude_derived": false,
+  "direct_sigma1_optical_plus_clock_transfer": true,
+  "real_epoch_validation": false,
+  "derived_sigma1_range_operator": {
+    "formula": "delta_R = integral_uplink(u dl) + integral_downlink(u dl) - R*u_station",
+    "order": "first order; GR-corrected reference subtracted"
+  },
+  "constellation_note": "Simulation uses LAGEOS-1/2, which supply 97.9% of filtered normal points; the observed Step-2.7 cross-satellite estimator also mixes Etalon-1/2 and LARES channels.",
+  "simulation_design": {
+    "station_coordinates": "real 46-station ILRS coordinates",
+    "epochs": "synthetic regular 7-day grid at 15-minute cadence",
+    "orbit_geometry": "random circular LAGEOS-1/2 realizations",
+    "field": "isotropic random-phase plane waves with chosen half-normal radial wavenumber spectrum",
+    "spectral_scale_note": "lam_km is not calibrated one-to-one to an empirical GNSS correlation length",
+    "noise_model": "chosen iid Gaussian per-observation noise at global post-fit SNR=0.80",
+    "pair_estimator": "Step-2.7 global station debiasing, 15-minute cells, minimum 3 records, per-pair Pearson, unweighted bin means",
+    "sem_r_caveat": "sem_r treats repeated pair-realizations as independent and is descriptive, not a calibrated uncertainty",
+    "profile_correlation_caveat": "Pearson r across seven same-satellite bin means is descriptive, not an independent significance test"
+  },
+  "symbolic_derivation": {
+    "derivation_start": "sigma=1 weak-field metric and station proper-time rate",
+    "weak_field_refractive_index_O1": "eps*(-2*phi + 2*u_ray) + 1",
+    "delta_R_linearized": "R*(2*u_ray - u_sta)",
+    "monopole_limit_u_ray_eq_u_sta": "R*u0",
+    "matches_matter_frame_ruler_rescaling_at_first_order": true,
+    "validity_order": "first order in phi, u_ray, and u_sta; GR terms subtracted"
+  },
+  "observed_step_2_7": {
+    "same_satellite": {
+      "0-500km": 0.38267134103175876,
+      "500-1000km": 0.37507947880435055,
+      "1000-2000km": 0.33136366386329175,
+      "2000-3000km": 0.30670062753630845,
+      "3000-5000km": 0.27933918999942503,
+      "5000-7500km": 0.19032094958708812,
+      "7500-10000km": 0.07376191856286168
+    },
+    "cross_satellite": {
+      "0-500km": -0.08511732791702359,
+      "500-1000km": -0.13082717332526328,
+      "1000-2000km": -0.11761779497048025,
+      "2000-3000km": -0.05927635287933405,
+      "3000-5000km": -0.14527574554375036,
+      "5000-7500km": -0.10441003578690519,
+      "7500-10000km": -0.15786640427882367,
+      "10000-15000km": -0.14040770926229393
+    }
+  },
+  "operator_scans": {
+    "sigma1_per_sat_lam1862": {
+      "same_satellite": {
+        "0-500km": {
+          "mean_r": 0.9885345600801291,
+          "sem_r": 0.0005560865538744165,
+          "n_pair_realizations": 448
+        },
+        "500-1000km": {
+          "mean_r": 0.9415508541440788,
+          "sem_r": 0.000965432790085487,
+          "n_pair_realizations": 1204
+        },
+        "1000-2000km": {
+          "mean_r": 0.8160839159377818,
+          "sem_r": 0.0017461830410321775,
+          "n_pair_realizations": 2940
+        },
+        "2000-3000km": {
+          "mean_r": 0.6606551558768342,
+          "sem_r": 0.0028373904745947927,
+          "n_pair_realizations": 2324
+        },
+        "3000-5000km": {
+          "mean_r": 0.4864112772387179,
+          "sem_r": 0.003704009705214054,
+          "n_pair_realizations": 2548
+        },
+        "5000-7500km": {
+          "mean_r": 0.2943446269339443,
+          "sem_r": 0.004247090824653736,
+          "n_pair_realizations": 4116
+        },
+        "7500-10000km": {
+          "mean_r": 0.24043059850570467,
+          "sem_r": 0.007297829488692958,
+          "n_pair_realizations": 3631
+        }
+      },
+      "cross_satellite": {
+        "0-500km": {
+          "mean_r": 0.10379192766705707,
+          "sem_r": 0.016637736714049254,
+          "n_pair_realizations": 448
+        },
+        "500-1000km": {
+          "mean_r": 0.11137433104564164,
+          "sem_r": 0.009480194974159648,
+          "n_pair_realizations": 1204
+        },
+        "1000-2000km": {
+          "mean_r": 0.07464214338953654,
+          "sem_r": 0.005575448359328393,
+          "n_pair_realizations": 2940
+        },
+        "2000-3000km": {
+          "mean_r": 0.05714731856519268,
+          "sem_r": 0.005939868173450312,
+          "n_pair_realizations": 2324
+        },
+        "3000-5000km": {
+          "mean_r": 0.01237348663836042,
+          "sem_r": 0.0056655868447064725,
+          "n_pair_realizations": 2548
+        },
+        "5000-7500km": {
+          "mean_r": -0.04697020751073159,
+          "sem_r": 0.0038880123826891457,
+          "n_pair_realizations": 4116
+        },
+        "7500-10000km": {
+          "mean_r": -0.012753270304726148,
+          "sem_r": 0.0028860352993659772,
+          "n_pair_realizations": 7728
+        },
+        "10000-15000km": {
+          "mean_r": -0.032694507468982434,
+          "sem_r": 0.0035233420916447643,
+          "n_pair_realizations": 5600
+        }
+      }
+    },
+    "sigma1_per_sat_lam3210": {
+      "same_satellite": {
+        "0-500km": {
+          "mean_r": 0.9956491164327517,
+          "sem_r": 0.00020619387847133603,
+          "n_pair_realizations": 448
+        },
+        "500-1000km": {
+          "mean_r": 0.9763095583825719,
+          "sem_r": 0.00044297594260822923,
+          "n_pair_realizations": 1204
+        },
+        "1000-2000km": {
+          "mean_r": 0.916969310033581,
+          "sem_r": 0.0009182827839097688,
+          "n_pair_realizations": 2940
+        },
+        "2000-3000km": {
+          "mean_r": 0.8174469804637707,
+          "sem_r": 0.0018599260533754657,
+          "n_pair_realizations": 2324
+        },
+        "3000-5000km": {
+          "mean_r": 0.6827173936838247,
+          "sem_r": 0.002745443115947031,
+          "n_pair_realizations": 2548
+        },
+        "5000-7500km": {
+          "mean_r": 0.5676852554222069,
+          "sem_r": 0.0034592263199346757,
+          "n_pair_realizations": 4116
+        },
+        "7500-10000km": {
+          "mean_r": 0.5026109752167293,
+          "sem_r": 0.0064991771035146665,
+          "n_pair_realizations": 3631
+        }
+      },
+      "cross_satellite": {
+        "0-500km": {
+          "mean_r": -0.08104372609988823,
+          "sem_r": 0.01730833513835254,
+          "n_pair_realizations": 448
+        },
+        "500-1000km": {
+          "mean_r": -0.06269337561385566,
+          "sem_r": 0.010370270726901686,
+          "n_pair_realizations": 1204
+        },
+        "1000-2000km": {
+          "mean_r": -0.046783796590887834,
+          "sem_r": 0.006251756682975477,
+          "n_pair_realizations": 2940
+        },
+        "2000-3000km": {
+          "mean_r": -0.026458332999798925,
+          "sem_r": 0.006566114501576436,
+          "n_pair_realizations": 2324
+        },
+        "3000-5000km": {
+          "mean_r": -0.008485686822999263,
+          "sem_r": 0.005927142649302693,
+          "n_pair_realizations": 2548
+        },
+        "5000-7500km": {
+          "mean_r": 0.004020992444459031,
+          "sem_r": 0.004192825969331614,
+          "n_pair_realizations": 4116
+        },
+        "7500-10000km": {
+          "mean_r": 0.00042720628358309994,
+          "sem_r": 0.003051905669410844,
+          "n_pair_realizations": 7728
+        },
+        "10000-15000km": {
+          "mean_r": -0.004304759309761161,
+          "sem_r": 0.0035984012239394627,
+          "n_pair_realizations": 5600
+        }
+      }
+    },
+    "sigma1_per_sat_lam4200": {
+      "same_satellite": {
+        "0-500km": {
+          "mean_r": 0.9971360094944751,
+          "sem_r": 0.00014094704581127284,
+          "n_pair_realizations": 448
+        },
+        "500-1000km": {
+          "mean_r": 0.9845192884491436,
+          "sem_r": 0.0002964923175921004,
+          "n_pair_realizations": 1204
+        },
+        "1000-2000km": {
+          "mean_r": 0.9445595633433663,
+          "sem_r": 0.0006413247111824884,
+          "n_pair_realizations": 2940
+        },
+        "2000-3000km": {
+          "mean_r": 0.8747656870154265,
+          "sem_r": 0.0014316328673552854,
+          "n_pair_realizations": 2324
+        },
+        "3000-5000km": {
+          "mean_r": 0.7592667433934694,
+          "sem_r": 0.0025370895043777364,
+          "n_pair_realizations": 2548
+        },
+        "5000-7500km": {
+          "mean_r": 0.6298905444902685,
+          "sem_r": 0.0035816536355201896,
+          "n_pair_realizations": 4116
+        },
+        "7500-10000km": {
+          "mean_r": 0.5487985295098845,
+          "sem_r": 0.006787747056060069,
+          "n_pair_realizations": 3631
+        }
+      },
+      "cross_satellite": {
+        "0-500km": {
+          "mean_r": -0.02486678068787774,
+          "sem_r": 0.020219505111139402,
+          "n_pair_realizations": 448
+        },
+        "500-1000km": {
+          "mean_r": -0.04237360461689991,
+          "sem_r": 0.011803853300199556,
+          "n_pair_realizations": 1204
+        },
+        "1000-2000km": {
+          "mean_r": -0.02166234432455492,
+          "sem_r": 0.006982553179936342,
+          "n_pair_realizations": 2940
+        },
+        "2000-3000km": {
+          "mean_r": 0.005321874608265872,
+          "sem_r": 0.006926659624940902,
+          "n_pair_realizations": 2324
+        },
+        "3000-5000km": {
+          "mean_r": 0.024456379552866774,
+          "sem_r": 0.0055264606747541705,
+          "n_pair_realizations": 2548
+        },
+        "5000-7500km": {
+          "mean_r": 0.017986689512108314,
+          "sem_r": 0.003925231115036974,
+          "n_pair_realizations": 4116
+        },
+        "7500-10000km": {
+          "mean_r": 0.002977254401489122,
+          "sem_r": 0.003093997991310025,
+          "n_pair_realizations": 7728
+        },
+        "10000-15000km": {
+          "mean_r": -0.036838854405969824,
+          "sem_r": 0.0038641455918671176,
+          "n_pair_realizations": 5600
+        }
+      }
+    },
+    "sigma1_joint_ilrs_lam3210": {
+      "same_satellite": {
+        "0-500km": {
+          "mean_r": 0.994322644040006,
+          "sem_r": 0.00026813778507029745,
+          "n_pair_realizations": 448
+        },
+        "500-1000km": {
+          "mean_r": 0.9692150600307176,
+          "sem_r": 0.0005574991213955398,
+          "n_pair_realizations": 1204
+        },
+        "1000-2000km": {
+          "mean_r": 0.8933652874320265,
+          "sem_r": 0.0011425869016027112,
+          "n_pair_realizations": 2940
+        },
+        "2000-3000km": {
+          "mean_r": 0.7682821634852296,
+          "sem_r": 0.002306641368942087,
+          "n_pair_realizations": 2324
+        },
+        "3000-5000km": {
+          "mean_r": 0.6145980217658721,
+          "sem_r": 0.0030834404130691082,
+          "n_pair_realizations": 2548
+        },
+        "5000-7500km": {
+          "mean_r": 0.504009229098061,
+          "sem_r": 0.003551722488844976,
+          "n_pair_realizations": 4116
+        },
+        "7500-10000km": {
+          "mean_r": 0.4404094057447399,
+          "sem_r": 0.006625690704847525,
+          "n_pair_realizations": 3631
+        }
+      },
+      "cross_satellite": {
+        "0-500km": {
+          "mean_r": -0.08660561697449744,
+          "sem_r": 0.01694778278095978,
+          "n_pair_realizations": 448
+        },
+        "500-1000km": {
+          "mean_r": -0.08375270992067785,
+          "sem_r": 0.01009817378019271,
+          "n_pair_realizations": 1204
+        },
+        "1000-2000km": {
+          "mean_r": -0.06750609543631812,
+          "sem_r": 0.006200443181962558,
+          "n_pair_realizations": 2940
+        },
+        "2000-3000km": {
+          "mean_r": -0.051416493912529886,
+          "sem_r": 0.006518696797139158,
+          "n_pair_realizations": 2324
+        },
+        "3000-5000km": {
+          "mean_r": -0.029869974763911265,
+          "sem_r": 0.006061499223011497,
+          "n_pair_realizations": 2548
+        },
+        "5000-7500km": {
+          "mean_r": -0.001573748660393737,
+          "sem_r": 0.004287739202788043,
+          "n_pair_realizations": 4116
+        },
+        "7500-10000km": {
+          "mean_r": 0.00497889020599656,
+          "sem_r": 0.0029228521698894147,
+          "n_pair_realizations": 7728
+        },
+        "10000-15000km": {
+          "mean_r": 0.031749781020232674,
+          "sem_r": 0.0032816953605015256,
+          "n_pair_realizations": 5600
+        }
+      }
+    },
+    "sigma1_joint_ilrs_lam4200": {
+      "same_satellite": {
+        "0-500km": {
+          "mean_r": 0.9958114207770254,
+          "sem_r": 0.00018954185351736745,
+          "n_pair_realizations": 448
+        },
+        "500-1000km": {
+          "mean_r": 0.9773331727847964,
+          "sem_r": 0.00037353982496428394,
+          "n_pair_realizations": 1204
+        },
+        "1000-2000km": {
+          "mean_r": 0.9197237746487518,
+          "sem_r": 0.0008010311128323721,
+          "n_pair_realizations": 2940
+        },
+        "2000-3000km": {
+          "mean_r": 0.8215309391601084,
+          "sem_r": 0.0016989974315211977,
+          "n_pair_realizations": 2324
+        },
+        "3000-5000km": {
+          "mean_r": 0.6842012101106201,
+          "sem_r": 0.0026702311841509743,
+          "n_pair_realizations": 2548
+        },
+        "5000-7500km": {
+          "mean_r": 0.5704380273082995,
+          "sem_r": 0.003226303406139547,
+          "n_pair_realizations": 4116
+        },
+        "7500-10000km": {
+          "mean_r": 0.47945871510958793,
+          "sem_r": 0.006688536655297589,
+          "n_pair_realizations": 3631
+        }
+      },
+      "cross_satellite": {
+        "0-500km": {
+          "mean_r": -0.0330193558587718,
+          "sem_r": 0.0182842298871696,
+          "n_pair_realizations": 448
+        },
+        "500-1000km": {
+          "mean_r": -0.07272301576349156,
+          "sem_r": 0.0108879197043298,
+          "n_pair_realizations": 1204
+        },
+        "1000-2000km": {
+          "mean_r": -0.06666201177556116,
+          "sem_r": 0.006547683293257886,
+          "n_pair_realizations": 2940
+        },
+        "2000-3000km": {
+          "mean_r": -0.04398240759821726,
+          "sem_r": 0.00653396284918394,
+          "n_pair_realizations": 2324
+        },
+        "3000-5000km": {
+          "mean_r": -0.03495096026906159,
+          "sem_r": 0.00527372229148926,
+          "n_pair_realizations": 2548
+        },
+        "5000-7500km": {
+          "mean_r": -0.03135402160327853,
+          "sem_r": 0.0038226762735209608,
+          "n_pair_realizations": 4116
+        },
+        "7500-10000km": {
+          "mean_r": -0.00610081792959235,
+          "sem_r": 0.002816582975221035,
+          "n_pair_realizations": 7728
+        },
+        "10000-15000km": {
+          "mean_r": 0.021832903958517363,
+          "sem_r": 0.003309052035823018,
+          "n_pair_realizations": 5600
+        }
+      }
+    },
+    "sigma1_joint_ilrs_lam3210_noise_matched": {
+      "same_satellite": {
+        "0-500km": {
+          "mean_r": 0.3341618049340174,
+          "sem_r": 0.0043178895969176465,
+          "n_pair_realizations": 448
+        },
+        "500-1000km": {
+          "mean_r": 0.31469263002495484,
+          "sem_r": 0.0023503991816910337,
+          "n_pair_realizations": 1204
+        },
+        "1000-2000km": {
+          "mean_r": 0.28425550321737597,
+          "sem_r": 0.0016282952875593542,
+          "n_pair_realizations": 2940
+        },
+        "2000-3000km": {
+          "mean_r": 0.2420705222671608,
+          "sem_r": 0.0020416481914187173,
+          "n_pair_realizations": 2324
+        },
+        "3000-5000km": {
+          "mean_r": 0.20399654854080068,
+          "sem_r": 0.002370321176625149,
+          "n_pair_realizations": 2548
+        },
+        "5000-7500km": {
+          "mean_r": 0.1774898037306219,
+          "sem_r": 0.0032920057864043884,
+          "n_pair_realizations": 4116
+        },
+        "7500-10000km": {
+          "mean_r": 0.14996592258035088,
+          "sem_r": 0.0073517001584143425,
+          "n_pair_realizations": 3569
+        }
+      },
+      "cross_satellite": {
+        "0-500km": {
+          "mean_r": 0.019124912302071393,
+          "sem_r": 0.0107931831775447,
+          "n_pair_realizations": 448
+        },
+        "500-1000km": {
+          "mean_r": -0.0006255689460909791,
+          "sem_r": 0.007091449007361431,
+          "n_pair_realizations": 1204
+        },
+        "1000-2000km": {
+          "mean_r": 0.007367167489613048,
+          "sem_r": 0.004380365265232332,
+          "n_pair_realizations": 2940
+        },
+        "2000-3000km": {
+          "mean_r": 0.008334980683249907,
+          "sem_r": 0.004857999877659271,
+          "n_pair_realizations": 2324
+        },
+        "3000-5000km": {
+          "mean_r": 0.0026217625357039392,
+          "sem_r": 0.004539634935254781,
+          "n_pair_realizations": 2548
+        },
+        "5000-7500km": {
+          "mean_r": -0.007216993371272547,
+          "sem_r": 0.0036186778239055573,
+          "n_pair_realizations": 4116
+        },
+        "7500-10000km": {
+          "mean_r": -0.005411606459083607,
+          "sem_r": 0.002668296573927394,
+          "n_pair_realizations": 7728
+        },
+        "10000-15000km": {
+          "mean_r": -0.007073133988570824,
+          "sem_r": 0.0031916094032403996,
+          "n_pair_realizations": 5600
+        }
+      }
+    },
+    "clk_only_per_sat_lam3210": {
+      "same_satellite": {
+        "0-500km": {
+          "mean_r": 0.9865287498374586,
+          "sem_r": 0.0008953722344389507,
+          "n_pair_realizations": 320
+        },
+        "500-1000km": {
+          "mean_r": 0.9244848552880305,
+          "sem_r": 0.0019076536840738872,
+          "n_pair_realizations": 860
+        },
+        "1000-2000km": {
+          "mean_r": 0.7391245019044126,
+          "sem_r": 0.003717864525427947,
+          "n_pair_realizations": 2100
+        },
+        "2000-3000km": {
+          "mean_r": 0.44461100695476674,
+          "sem_r": 0.007155866174956451,
+          "n_pair_realizations": 1660
+        },
+        "3000-5000km": {
+          "mean_r": 0.06518084825896943,
+          "sem_r": 0.008932458649770277,
+          "n_pair_realizations": 1820
+        },
+        "5000-7500km": {
+          "mean_r": -0.08077598387202187,
+          "sem_r": 0.006979522083785571,
+          "n_pair_realizations": 2940
+        },
+        "7500-10000km": {
+          "mean_r": -0.01951933947735023,
+          "sem_r": 0.010292033724739458,
+          "n_pair_realizations": 2608
+        }
+      },
+      "cross_satellite": {
+        "0-500km": {
+          "mean_r": 0.5662594212132308,
+          "sem_r": 0.020855000525529098,
+          "n_pair_realizations": 320
+        },
+        "500-1000km": {
+          "mean_r": 0.5481368359540556,
+          "sem_r": 0.012090145695143547,
+          "n_pair_realizations": 860
+        },
+        "1000-2000km": {
+          "mean_r": 0.4321055399426449,
+          "sem_r": 0.00803434533371506,
+          "n_pair_realizations": 2100
+        },
+        "2000-3000km": {
+          "mean_r": 0.24956350811409703,
+          "sem_r": 0.009596027491611916,
+          "n_pair_realizations": 1660
+        },
+        "3000-5000km": {
+          "mean_r": -0.0188038071624614,
+          "sem_r": 0.01001240336739588,
+          "n_pair_realizations": 1820
+        },
+        "5000-7500km": {
+          "mean_r": -0.06011418698163394,
+          "sem_r": 0.007023500182106081,
+          "n_pair_realizations": 2940
+        },
+        "7500-10000km": {
+          "mean_r": -0.02777036512253288,
+          "sem_r": 0.005438890376022154,
+          "n_pair_realizations": 5520
+        },
+        "10000-15000km": {
+          "mean_r": -0.07412333749187784,
+          "sem_r": 0.006973663655564859,
+          "n_pair_realizations": 4000
+        }
+      }
+    }
+  },
+  "verdict": {
+    "short_baseline_diagnostic_pass": true,
+    "sigma1_per_sat_lam3210_cross_negative_0_to_5000km": true,
+    "sigma1_joint_ilrs_lam3210_cross_negative_0_to_5000km": true,
+    "sigma1_joint_ilrs_lam3210_cross_negative_all_8_bins": false,
+    "sigma1_joint_ilrs_lam4200_cross_negative_all_8_bins": false,
+    "sigma1_noise_matched_cross_negative_0_to_5000km": false,
+    "sigma1_noise_matched_cross_negative_all_8_bins": false,
+    "sigma1_per_sat_lam1862_cross_negative_0_to_5000km": false,
+    "sigma1_same_sat_positive_at_short_baselines": true,
+    "clk_only_short_cross_positive_excluded": true,
+    "same_satellite_profile_pearson_r_vs_observed": 0.9361195110803203,
+    "full_morphology_pass": false,
+    "full_morphology_gates": {
+      "joint_lam3210_cross_negative_all_8_bins": false,
+      "joint_lam4200_cross_negative_all_8_bins": false,
+      "noise_matched_cross_negative_0_to_5000km": false,
+      "noise_matched_cross_negative_all_8_bins": false,
+      "per_sat_lam1862_cross_negative_0_to_5000km": false,
+      "real_epoch_and_observation_weight_validation": false,
+      "full_observed_satellite_channel_mix_validation": false
+    }
+  },
+  "remaining_scope": [
+    "Long-baseline negative floor and non-monotone observed morphology are not reproduced.",
+    "Noise-matched cross-satellite correlations are near zero and positive in several bins.",
+    "The 1,862 km per-satellite arm does not reproduce short-baseline anticorrelation.",
+    "Real observation epochs, weights, and the full five-satellite channel mix remain untested.",
+    "Field amplitude/covariance, spectral-scale mapping, and noise amplitude remain chosen inputs."
+  ],
+  "provenance": {
+    "script_sha256": "0bac293f3a222a0eb1e1fbd9f0988efc9b3838e246585a4682469e74a5f801e2"
+  }
+}

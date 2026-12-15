@@ -55,7 +55,7 @@ def normalize_satellite_name(s: str) -> str:
     # Common CRD naming variants: remove separators.
     key = re.sub(r"[^a-z0-9]+", "", raw)
 
-    # Canonicalize known targets.
+    # Canonicalize known targets (official ILRS/IAG SP3-c IDs: L51/L52=LAGEOS-1/2, L53/L54=Etalon-1/2, L60/L67=LARES/LARES-2).
     aliases = {
         "l51": "lageos1",
         "lageos1": "lageos1",
@@ -65,17 +65,19 @@ def normalize_satellite_name(s: str) -> str:
         "lageos2": "lageos2",
         "lageosii": "lageos2",
         "lageos02": "lageos2",
-        "l53": "lares",
-        "lares": "lares",
-        "lares1": "lares",
-        "l54": "lares2",
-        "lares2": "lares2",
+        "l53": "etalon1",
         "et1": "etalon1",
         "etalon1": "etalon1",
         "etalon01": "etalon1",
+        "l54": "etalon2",
         "et2": "etalon2",
         "etalon2": "etalon2",
         "etalon02": "etalon2",
+        "l60": "lares",
+        "lares": "lares",
+        "lares1": "lares",
+        "l67": "lares2",
+        "lares2": "lares2",
     }
 
     return aliases.get(key, raw)
@@ -433,6 +435,65 @@ class StationState:
     vy_m_per_yr: float
     vz_m_per_yr: float
     ref_epoch_utc: datetime
+
+
+def load_ilrs_eccentricities(ecc_path: Path) -> Dict[str, List[Tuple[datetime, datetime, np.ndarray]]]:
+    """Parse ILRS SITE/ECCENTRICITY (ecc_xyz.snx, gzip or plain text) into monument-to-SRP XYZ vectors."""
+    ecc_map: Dict[str, List[Tuple[datetime, datetime, np.ndarray]]] = {}
+    if not ecc_path.exists():
+        return ecc_map
+    raw = ecc_path.read_bytes()
+    if raw[:2] == b"\x1f\x8b":
+        text = gzip.decompress(raw).decode("utf-8", errors="ignore")
+    else:
+        text = raw.decode("utf-8", errors="ignore")
+
+    in_ecc = False
+    far_future = datetime(2099, 12, 31, tzinfo=timezone.utc)
+    for line in text.splitlines():
+        s = line.strip()
+        if s.startswith("+SITE/ECCENTRICITY"):
+            in_ecc = True
+            continue
+        if s.startswith("-SITE/ECCENTRICITY"):
+            break
+        if not in_ecc or not s or s.startswith("*"):
+            continue
+        parts = s.split()
+        if len(parts) < 10:
+            continue
+        code = parts[0]
+        t_start = sinex_epoch_to_datetime(parts[4])
+        if parts[5].startswith("00:000"):
+            t_end = far_future
+        else:
+            t_end = sinex_epoch_to_datetime(parts[5]) or far_future
+        if t_start is None or parts[6].upper() != "XYZ":
+            continue
+        try:
+            dxyz = np.array([float(parts[7]), float(parts[8]), float(parts[9])], dtype=float)
+        except ValueError:
+            continue
+        ecc_map.setdefault(code, []).append((t_start, t_end, dxyz))
+
+    for code in ecc_map:
+        ecc_map[code].sort(key=lambda item: item[0])
+    return ecc_map
+
+
+def lookup_station_eccentricity(
+    ecc_map: Dict[str, List[Tuple[datetime, datetime, np.ndarray]]],
+    sta_code: str,
+    epoch: datetime,
+) -> np.ndarray:
+    """Return monument-to-SRP XYZ eccentricity vector (m) active at epoch."""
+    entries = ecc_map.get(sta_code)
+    if not entries:
+        return np.zeros(3, dtype=float)
+    for t_start, t_end, dxyz in entries:
+        if t_start <= epoch <= t_end:
+            return dxyz
+    return entries[-1][2]
 
 
 def build_station_code_mapping(sinex_path: Path) -> Dict[str, str]:
@@ -862,119 +923,128 @@ def parse_cpf_positions(cpf_path: Path) -> SatelliteEphemeris:
     )
 
 
-def interp_sat_pos(eph: SatelliteEphemeris, t_unix: float) -> np.ndarray:
-    # If SP3 velocities are available, prefer cubic Hermite interpolation using
-    # endpoint velocities (avoids large Catmull–Rom overshoot on short arcs).
+def interp_lagrange12_many(
+    eph: SatelliteEphemeris, t_unix: np.ndarray, derivative: bool = False
+) -> Tuple[np.ndarray, np.ndarray]:
+    """Vectorized 12-point (degree-11) Lagrange SP3 interpolator (IERS standard)."""
+    t_arr = np.asarray(t_unix, dtype=np.float64)
+    if derivative:
+        dt_fd = 0.05
+        p_hi, ok_hi = interp_lagrange12_many(eph, t_arr + dt_fd, derivative=False)
+        p_lo, ok_lo = interp_lagrange12_many(eph, t_arr - dt_fd, derivative=False)
+        return (p_hi - p_lo) / (2.0 * dt_fd), (ok_hi & ok_lo)
+
     t = eph.epochs
     p = eph.pos_m
-    v = eph.vel_m_per_s
+    n = len(t)
+    N = len(t_arr)
+    ans = np.full((N, 3), np.nan, dtype=np.float64)
+    if n < 2 or N == 0:
+        return ans, np.zeros(N, dtype=bool)
+
+    idx = np.searchsorted(t, t_arr)
+    valid = (t_arr >= t[0] - 1e-6) & (t_arr <= t[-1] + 1e-6)
+    idx_c = np.clip(idx, 1, n - 1)
+    dt_brk = t[idx_c] - t[idx_c - 1]
+    valid &= (dt_brk > 0.0) & (dt_brk <= 1800.0)
+
+    m_pts = min(12, n)
+    half = m_pts // 2
+    s0 = np.clip(idx_c - half, 0, n - m_pts)
+    offsets = np.arange(m_pts, dtype=np.int64)[None, :]
+
+    valid_idx = np.flatnonzero(valid)
+    chunk = 20000
+    for a in range(0, len(valid_idx), chunk):
+        sel = valid_idx[a : a + chunk]
+        st = s0[sel][:, None] + offsets  # (M, m_pts)
+        ts = t[st]  # (M, m_pts)
+        max_gap = np.max(np.diff(ts, axis=1), axis=1)
+        ok_chunk = max_gap <= 1800.0
+        if not np.any(ok_chunk):
+            valid[sel] = False
+            continue
+        valid[sel[~ok_chunk]] = False
+        sel_ok = sel[ok_chunk]
+        ts = ts[ok_chunk]
+        ps = p[st[ok_chunk]]  # (M_ok, m_pts, 3)
+        tq = t_arr[sel_ok][:, None]  # (M_ok, 1)
+
+        diffs = tq - ts  # (M_ok, m_pts)
+        # Pairwise knot differences ts[:, j, None] - ts[:, None, k]
+        pair_diff = ts[:, :, None] - ts[:, None, :]
+        eye_mask = np.eye(m_pts, dtype=bool)[None, :, :]
+        pair_diff = np.where(eye_mask, 1.0, pair_diff)
+        denoms = np.prod(pair_diff, axis=2)  # (M_ok, m_pts)
+
+        # Numerator for each j: prod_{k != j} (tq - ts_k)
+        diff_mat = np.broadcast_to(diffs[:, None, :], (len(sel_ok), m_pts, m_pts)).copy()
+        diff_mat[np.broadcast_to(eye_mask, diff_mat.shape)] = 1.0
+        nums = np.prod(diff_mat, axis=2)  # (M_ok, m_pts)
+        weights = nums / denoms  # (M_ok, m_pts)
+        with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+            ans[sel_ok] = np.einsum("mj,mjc->mc", weights, ps)
+    valid &= np.all(np.isfinite(ans), axis=1)
+    return ans, valid
+
+
+def interp_sat_pos(eph: SatelliteEphemeris, t_unix: float) -> Optional[np.ndarray]:
+    # Reject out-of-coverage epochs rather than clamping to endpoints (#93).
+    # Always use IERS-standard 12-point (degree-11) Lagrange interpolation on SP3
+    # positions; 2-point cubic Hermite on 15-minute SP3 knots induces 0.43 m to
+    # 37.2 m radial midpoint oscillation across LAGEOS, LARES, and Etalon.
+    t = eph.epochs
+    p = eph.pos_m
 
     n = len(t)
-    if n == 0:
-        raise RuntimeError("Empty ephemeris")
-    if n == 1:
-        return p[0]
+    if n < 2:
+        return None
 
-    if t_unix <= t[0]:
-        return p[0]
-    if t_unix >= t[-1]:
-        return p[-1]
+    if t_unix < t[0] or t_unix > t[-1]:
+        return None
 
     idx = int(np.searchsorted(t, t_unix))
+    if idx == 0:
+        return p[0].copy() if abs(t_unix - t[0]) < 1e-6 else None
+    if idx >= n:
+        return p[-1].copy() if abs(t_unix - t[-1]) < 1e-6 else None
 
-    # Linear fallback near boundaries
-    if idx <= 1 or idx >= n - 1:
-        i0 = max(0, idx - 1)
-        i1 = min(n - 1, idx)
-        if i0 == i1:
-            return p[i0]
-        t0, t1 = t[i0], t[i1]
-        w = (t_unix - t0) / (t1 - t0)
-        return (1.0 - w) * p[i0] + w * p[i1]
-
-    # Velocity-based Hermite between bracketing points
-    if v is not None:
-        i1 = idx - 1
-        i2 = idx
-        t1, t2 = t[i1], t[i2]
-        if t2 == t1:
-            return p[i1]
-        u = (t_unix - t1) / (t2 - t1)
-        u2 = u * u
-        u3 = u2 * u
-        h00 = 2.0 * u3 - 3.0 * u2 + 1.0
-        h10 = u3 - 2.0 * u2 + u
-        h01 = -2.0 * u3 + 3.0 * u2
-        h11 = u3 - u2
-        dt = (t2 - t1)
-        return h00 * p[i1] + h10 * (dt * v[i1]) + h01 * p[i2] + h11 * (dt * v[i2])
-
-    # Local cubic Hermite (Catmull–Rom style) using 4 neighboring points.
-    # Used only when explicit velocities are unavailable.
     i1 = idx - 1
     i2 = idx
-    i0 = i1 - 1
-    i3 = i2 + 1
+    t1, t2 = float(t[i1]), float(t[i2])
+    dt = t2 - t1
+    if dt <= 0.0:
+        return p[i1].copy()
+    # Reject observations spanning large ephemeris gaps (> 1800 s)
+    if dt > 1800.0:
+        return None
 
-    t1, t2 = t[i1], t[i2]
-    if t2 == t1:
-        return p[i1]
+    # 12-point (degree-11) Lagrange polynomial interpolation on local stencil (IERS SP3 standard)
+    m_pts = min(12, n)
+    half = m_pts // 2
+    s0 = max(0, min(idx - half, n - m_pts))
+    s1 = s0 + m_pts
+    ts = t[s0:s1]
+    ps = p[s0:s1]
+    # Check stencil continuity (no internal gap > 1800 s)
+    if np.max(np.diff(ts)) > 1800.0:
+        return None
 
-    u = (t_unix - t1) / (t2 - t1)
-    u2 = u * u
-    u3 = u2 * u
+    # Exact hit on a knot
+    diffs = t_unix - ts
+    zero_idx = np.where(np.abs(diffs) < 1e-9)[0]
+    if len(zero_idx) > 0:
+        return ps[int(zero_idx[0])].copy()
 
-    # Tangents estimated from adjacent segment velocities (stable for uneven spacing)
-    v10 = (p[i1] - p[i0]) / (t[i1] - t[i0])
-    v21 = (p[i2] - p[i1]) / (t[i2] - t[i1])
-    v32 = (p[i3] - p[i2]) / (t[i3] - t[i2])
-    m1 = 0.5 * (v10 + v21)
-    m2 = 0.5 * (v21 + v32)
-
-    h00 = 2.0 * u3 - 3.0 * u2 + 1.0
-    h10 = u3 - 2.0 * u2 + u
-    h01 = -2.0 * u3 + 3.0 * u2
-    h11 = u3 - u2
-
-    dt = (t2 - t1)
-    return h00 * p[i1] + h10 * (dt * m1) + h01 * p[i2] + h11 * (dt * m2)
-
-
-def compute_sagnac_effect_m(sta_ecef: np.ndarray, sat_ecef: np.ndarray) -> float:
-    """
-    Compute Sagnac correction for one-way signal path in ECEF.
-    Corrects for Earth rotation during signal flight time when working in ECEF.
-    
-    Formula: delta_L = (omega_e / c) * (xs * yr - ys * xr)
-    
-    Args:
-        sta_ecef: Receiver position [x, y, z] (m)
-        sat_ecef: Satellite position [x, y, z] (m)
-        
-    Returns:
-        Correction in meters.
-        Note: The geometric range in ECEF is smaller than the true inertial path
-        for eastward propagation. This correction should be ADDED to geometric ECEF range
-        to get proper inertial range equivalent.
-    """
-    OMEGA_E = 7.2921151467e-5  # rad/s
-    C = 299792458.0
-    
-    # Cross product z-component: (r_sta x r_sat)_z  (Sender x Receiver)
-    # Sagnac effect extends the path if signal propagates East (with rotation).
-    # Standard formula for one-way range increase:
-    # dL = (omega / c) * (x_sta * y_sat - y_sta * x_sat)
-    
-    # Ensure inputs are floats
-    xs, ys = float(sta_ecef[0]), float(sta_ecef[1])
-    xr, yr = float(sat_ecef[0]), float(sat_ecef[1])
-    
-    term = xs * yr - ys * xr
-    val = (OMEGA_E / C) * term
-    # Debug print to stderr to see in command output
-    if abs(val) < 1e-9:
-        sys.stderr.write(f"SAGNAC ZERO: sta=({xs:.1f},{ys:.1f}) sat=({xr:.1f},{yr:.1f}) term={term:.1f} val={val:.1e}\n")
-    return val
+    # Standard Lagrange basis weights L_j(t_unix)
+    out = np.zeros(3, dtype=float)
+    for j in range(m_pts):
+        denom = np.prod(ts[j] - np.delete(ts, j))
+        if abs(denom) < 1e-30:
+            continue
+        lj = np.prod(np.delete(diffs, j)) / denom
+        out += lj * ps[j]
+    return out
 
 
 def compute_elevation_deg(sta_ecef_m: np.ndarray, sat_ecef_m: np.ndarray) -> float:
@@ -1012,9 +1082,10 @@ def compute_tropospheric_delay_m(elev_deg: float, lat_deg: float, height_m: floa
     # Standard atmosphere pressure at station height (mbar)
     P = 1013.25 * math.exp(-height_km / 8.5)
     
-    # Zenith delay (one-way) using Marini-Murray formula
+    # Optical (532 nm) hydrostatic zenith delay (Mendes & Pavlis 2004 / Marini-Murray)
+    # 0.002416579 m/hPa at 532 nm (vs 0.002277 m/hPa for radio/GNSS)
     f_lat = 1.0 - 0.00266 * math.cos(2 * lat_rad) - 0.00028 * height_km
-    zenith_delay = 0.002277 * P / f_lat
+    zenith_delay = 0.002416579 * P / f_lat
     
     # Mapping function (Marini-Murray)
     sin_e = math.sin(elev_rad)
@@ -1027,12 +1098,41 @@ def compute_tropospheric_delay_m(elev_deg: float, lat_deg: float, height_m: floa
     return 2.0 * zenith_delay * mapping
 
 
-# LAGEOS center-of-mass corrections (meters)
-# From ILRS: retroreflector array offset from satellite center of mass
+# Official ILRS satellite center-of-mass corrections (meters):
+# retroreflector optical array offset from satellite center of mass.
 LAGEOS_COM_CORRECTION_M = {
-    'lageos1': 0.251,  # 251 mm
-    'lageos2': 0.251,  # 251 mm
+    'lageos1': 0.251,  # 251 mm (ILRS standard)
+    'lageos2': 0.251,  # 251 mm (ILRS standard)
+    'etalon1': 0.576,  # 576 mm (ILRS standard spherical Etalon CoM)
+    'etalon2': 0.576,  # 576 mm (ILRS standard spherical Etalon CoM)
+    'lares': 0.133,    # 133 mm (ILRS standard LARES CoM)
+    'lares2': 0.133,   # 133 mm (ILRS standard LARES-2 CoM)
 }
+SAT_COM_OFFSET_M = LAGEOS_COM_CORRECTION_M
+
+
+def load_ncep_pressure_interpolators(parquet_path: Optional[Path] = None) -> Dict[str, Tuple[np.ndarray, np.ndarray, float]]:
+    """Load 6-hourly NCEP station pressures for orography-free fractional synoptic
+    barometric tropospheric correction:
+        tropo_corrected = tropo_std * (P_ncep(t) / mean(P_ncep_station)).
+    """
+    if parquet_path is None:
+        parquet_path = PROJECT_ROOT / "data" / "nwm" / "ncep_pressure_per_station.parquet"
+    if not parquet_path.exists():
+        return {}
+    pdf = pd.read_parquet(parquet_path)
+    idx_ts = pd.to_datetime(pdf.index, utc=True).to_numpy(dtype="datetime64[us]").astype("int64") / 1e6
+    order = np.argsort(idx_ts)
+    t_grid = idx_ts[order]
+    out: Dict[str, Tuple[np.ndarray, np.ndarray, float]] = {}
+    for col in pdf.columns:
+        vals = pdf[col].to_numpy(dtype=np.float64)[order]
+        fin = np.isfinite(vals) & (vals > 200.0)
+        if np.sum(fin) >= 10:
+            t_s = t_grid[fin]
+            v_s = vals[fin]
+            out[str(col).strip()] = (t_s, v_s, float(np.mean(v_s)))
+    return out
 
 
 def compute_sun_moon_positions(epoch: datetime) -> Tuple[np.ndarray, np.ndarray]:
@@ -1124,15 +1224,30 @@ def compute_solid_earth_tide_displacement(sta_ecef: np.ndarray, epoch: datetime)
     GM_EARTH = 3.986004418e14  # m^3/s^2
     RE = 6378136.6  # Earth equatorial radius (m)
     
-    # Get Sun and Moon positions
+    # Get Sun and Moon positions in GCRS and rotate into Earth-fixed ECEF (ITRS)
+    # via the IAU 2000 Earth Rotation Angle (ERA) before dotting with sta_ecef (#98).
     sun_gcrs, moon_gcrs = compute_sun_moon_positions(epoch)
-    
-    # Station unit vector
+    jd_ut1 = (epoch - datetime(2000, 1, 1, 12, 0, 0, tzinfo=timezone.utc)).total_seconds() / 86400.0 + 2451545.0
+    era_rad = 2.0 * math.pi * (0.7790572732640 + 1.00273781191135448 * (jd_ut1 - 2451545.0))
+    cos_era = math.cos(era_rad)
+    sin_era = math.sin(era_rad)
+
+    def _gcrs_to_ecef(v_gcrs: np.ndarray) -> np.ndarray:
+        return np.array([
+            cos_era * v_gcrs[0] + sin_era * v_gcrs[1],
+            -sin_era * v_gcrs[0] + cos_era * v_gcrs[1],
+            v_gcrs[2],
+        ], dtype=float)
+
+    sun_ecef = _gcrs_to_ecef(sun_gcrs)
+    moon_ecef = _gcrs_to_ecef(moon_gcrs)
+
+    # Station unit vector in ECEF
     sta_unit = sta_ecef / np.linalg.norm(sta_ecef)
-    
+
     displacement = np.zeros(3)
-    
-    for body_pos, gm_body in [(sun_gcrs, GM_SUN), (moon_gcrs, GM_MOON)]:
+
+    for body_pos, gm_body in [(sun_ecef, GM_SUN), (moon_ecef, GM_MOON)]:
         r_body = np.linalg.norm(body_pos)
         body_unit = body_pos / r_body
         
@@ -1165,65 +1280,12 @@ def compute_solid_earth_tide_displacement(sta_ecef: np.ndarray, epoch: datetime)
 
 def compute_ocean_loading_displacement(sta_ecef: np.ndarray, epoch: datetime) -> np.ndarray:
     """
-    Compute ocean tide loading displacement at a station.
-    Uses a simplified harmonic model for major tidal constituents.
-    
-    Ocean loading causes vertical displacements of 1-5 cm in coastal areas,
-    less in continental interiors. The effect is smaller than solid Earth tides
-    but can be significant for cm-level SLR.
-    
-    This is a simplified model using approximate global average amplitudes.
-    For precise work, station-specific coefficients from IERS should be used.
-    
-    Args:
-        sta_ecef: Station ECEF coordinates in meters
-        epoch: Observation epoch (UTC)
-    
-    Returns:
-        Displacement vector in ECEF (meters) to be ADDED to nominal station position
+    Ocean tide loading displacement at a station.
+    Because station-specific IERS/FES ocean-loading harmonics are not bundled in
+    this repository, omit synthetic globally-uniform sinusoids so artificial
+    diurnal/semidiurnal periodicities are not injected into the 10-500 uHz band (#98).
     """
-    # Convert epoch to hours since J2000
-    j2000 = datetime(2000, 1, 1, 12, 0, 0, tzinfo=timezone.utc)
-    hours_since_j2000 = (epoch - j2000).total_seconds() / 3600.0
-    
-    # Major tidal constituents (simplified global average amplitudes in mm)
-    # M2: Principal lunar semidiurnal (period 12.42 hours)
-    # S2: Principal solar semidiurnal (period 12.00 hours)
-    # K1: Lunar-solar diurnal (period 23.93 hours)
-    # O1: Principal lunar diurnal (period 25.82 hours)
-    
-    constituents = [
-        ("M2", 12.4206, 15.0),   # period (hours), amplitude (mm)
-        ("S2", 12.0000, 7.0),
-        ("K1", 23.9345, 10.0),
-        ("O1", 25.8193, 8.0),
-    ]
-    
-    # Get station geodetic coordinates for coastal proximity estimate
-    sta_norm = np.linalg.norm(sta_ecef)
-    lat_rad = math.asin(sta_ecef[2] / sta_norm)
-    lon_rad = math.atan2(sta_ecef[1], sta_ecef[0])
-    
-    # Simple coastal proximity factor (0.3-1.0 depending on assumed location)
-    # Real implementation would use station-specific loading coefficients
-    coastal_factor = 0.5  # Conservative average
-    
-    # Sum displacement from all constituents
-    vertical_mm = 0.0
-    for name, period_h, amp_mm in constituents:
-        phase = 2.0 * math.pi * hours_since_j2000 / period_h
-        # Add longitude-dependent phase shift
-        if name in ["M2", "S2"]:
-            phase += 2.0 * lon_rad  # Semidiurnal
-        else:
-            phase += lon_rad  # Diurnal
-        vertical_mm += coastal_factor * amp_mm * math.cos(phase)
-    
-    # Convert to meters and apply as radial displacement
-    vertical_m = vertical_mm / 1000.0
-    sta_unit = sta_ecef / sta_norm
-    
-    return vertical_m * sta_unit
+    return np.zeros(3, dtype=float)
 
 
 def compute_shapiro_delay_m(sta_ecef: np.ndarray, sat_ecef: np.ndarray) -> float:
@@ -1298,7 +1360,7 @@ def select_sp3_file_for_satellite(session: requests.Session, sat: str, start_dat
     # Check for a previously-merged pickle file covering this exact date range.
     # This is the fast path for re-runs: the merged file was created by a prior
     # download+merge pass and covers the full requested window.
-    merged_pkl = sat_cache / f"merged_{sat_lower}_{start_date.strftime('%Y%m%d')}_{end_date.strftime('%Y%m%d')}.pkl"
+    merged_pkl = sat_cache / f"merged_v2_{sat_lower}_{start_date.strftime('%Y%m%d')}_{end_date.strftime('%Y%m%d')}.pkl"
     if merged_pkl.exists():
         logger.info(f"SP3 merged cache hit: {merged_pkl.name}")
         return merged_pkl
@@ -1322,30 +1384,47 @@ def select_sp3_file_for_satellite(session: requests.Session, sat: str, start_dat
         # Skip if we already have files for this week in cache
         existing = list(week_dir.glob("*.sp3*")) if week_dir.exists() else []
         if not existing:
-            remote_dir = f"{base}/{sat_lower}/{week_str}/"
-            try:
-                files = list_remote_files(session, remote_dir)
-                sp3_files = [f for f in files if '.sp3' in f.lower()]
-                if not sp3_files:
-                    current = saturday + timedelta(days=7)
-                    continue
-                ilrs_files = [f for f in sp3_files if 'ilrsa' in f.lower() or 'ilrsb' in f.lower()]
-                chosen = sorted(ilrs_files)[-1] if ilrs_files else sorted(sp3_files)[-1]
-                url = remote_dir.rstrip("/") + "/" + chosen
-                dest = cache_dir / sat_lower / week_str / chosen
+            year_str = saturday.strftime("%Y")
+            candidate_dirs = [
+                f"{base}/TRF/{sat_lower}/{year_str}/{week_str}/",
+                f"{base}/rapid/{sat_lower}/{year_str}/{week_str}/",
+                f"{base}/{sat_lower}/{week_str}/",
+            ]
+            for remote_dir in candidate_dirs:
                 try:
-                    download_file(session, url, dest)
-                    download_count += 1
-                except Exception as e:
-                    logger.debug(f"Failed to download SP3 {chosen}: {type(e).__name__}: {e}")
-            except Exception:
-                pass
+                    files = list_remote_files(session, remote_dir)
+                    sp3_files = [f for f in files if '.sp3' in f.lower()]
+                    if not sp3_files:
+                        continue
+                    ilrs_files = [f for f in sp3_files if 'ilrsa' in f.lower() or 'ilrsb' in f.lower()]
+                    chosen = sorted(ilrs_files)[-1] if ilrs_files else sorted(sp3_files)[-1]
+                    url = remote_dir.rstrip("/") + "/" + chosen
+                    dest = cache_dir / sat_lower / week_str / chosen
+                    try:
+                        download_file(session, url, dest)
+                        download_count += 1
+                        break
+                    except Exception as e:
+                        logger.debug(f"Failed to download SP3 {chosen}: {type(e).__name__}: {e}")
+                except Exception:
+                    continue
 
         # Move to next week
         current = saturday + timedelta(days=7)
 
     if download_count > 0:
         logger.info(f"SP3 downloaded {download_count} weekly files for {sat}")
+
+    # Official ILRS/IAG SP3-c satellite ID mapping (#94)
+    sp3_id_map = {
+        'lageos1': 'L51',
+        'lageos2': 'L52',
+        'etalon1': 'L53',
+        'etalon2': 'L54',
+        'lares': 'L60',
+        'lares2': 'L67',
+    }
+    target_sat_id = sp3_id_map.get(sat_lower)
 
     # Re-check cache after downloading - collect all overlapping files and merge
     overlapping_files = []
@@ -1361,17 +1440,20 @@ def select_sp3_file_for_satellite(session: requests.Session, sat: str, start_dat
             if not sp3_files:
                 continue
             ilrs_files = [f for f in sp3_files if 'ilrsa' in f.name.lower() or 'ilrsb' in f.name.lower()]
-            chosen = sorted(ilrs_files)[-1] if ilrs_files else sorted(sp3_files)[-1]
-            try:
-                test_eph = parse_sp3_positions(chosen, sat_id=None)
-                if len(test_eph.epochs) == 0:
+            other_files = [f for f in sp3_files if f not in ilrs_files]
+            candidates = list(reversed(sorted(ilrs_files))) + list(reversed(sorted(other_files)))
+            for chosen in candidates:
+                try:
+                    test_eph = parse_sp3_positions(chosen, sat_id=target_sat_id)
+                    if len(test_eph.epochs) == 0:
+                        continue
+                    file_start = datetime.fromtimestamp(test_eph.epochs[0], tz=timezone.utc)
+                    file_end = datetime.fromtimestamp(test_eph.epochs[-1], tz=timezone.utc)
+                    if file_end >= start_date and file_start <= end_date:
+                        overlapping_files.append((chosen, file_start, file_end))
+                        break
+                except Exception:
                     continue
-                file_start = datetime.fromtimestamp(test_eph.epochs[0], tz=timezone.utc)
-                file_end = datetime.fromtimestamp(test_eph.epochs[-1], tz=timezone.utc)
-                if file_end >= start_date and file_start <= end_date:
-                    overlapping_files.append((chosen, file_start, file_end))
-            except Exception:
-                continue
 
     if overlapping_files:
         if len(overlapping_files) == 1:
@@ -1379,46 +1461,48 @@ def select_sp3_file_for_satellite(session: requests.Session, sat: str, start_dat
             logger.info(f"SP3 orbit found: {chosen.name} (covers {overlapping_files[0][1].date()} to {overlapping_files[0][2].date()})")
             return chosen
         else:
-            logger.info(f"SP3 orbit: merging {len(overlapping_files)} files for {sat}")
+            logger.info(f"SP3 orbit: merging {len(overlapping_files)} files for {sat} (ID={target_sat_id})")
             for f, s, e in overlapping_files[:5]:
                 logger.info(f"  {f.name} (covers {s.date()} to {e.date()})")
             if len(overlapping_files) > 5:
                 logger.info(f"  ... and {len(overlapping_files) - 5} more")
 
-            merged_epochs = []
-            merged_pos = []
+            merged_records = []
             for sp3_file, _, _ in sorted(overlapping_files, key=lambda x: x[1]):
                 try:
-                    eph = parse_sp3_positions(sp3_file, sat_id=None)
-                    merged_epochs.extend(eph.epochs.tolist())
-                    merged_pos.extend(eph.pos_m.tolist())
+                    eph = parse_sp3_positions(sp3_file, sat_id=target_sat_id)
+                    has_v = eph.vel_m_per_s is not None and len(eph.vel_m_per_s) == len(eph.epochs)
+                    for idx_e in range(len(eph.epochs)):
+                        ve = eph.vel_m_per_s[idx_e].tolist() if has_v else None
+                        merged_records.append((float(eph.epochs[idx_e]), eph.pos_m[idx_e].tolist(), ve))
                 except Exception as e:
                     logger.debug(f"Skipping {sp3_file.name}: {type(e).__name__}: {e}")
                     continue
 
-            if not merged_epochs:
+            if not merged_records:
                 logger.warning(f"No SP3 orbit found for {sat} covering {start_date.date()} to {end_date.date()} (merge failed)")
                 return None
 
-            combined = list(zip(merged_epochs, merged_pos))
-            combined.sort(key=lambda x: x[0])
+            merged_records.sort(key=lambda x: x[0])
             seen_epochs = set()
-            unique_combined = []
-            for epoch, pos in combined:
-                if epoch not in seen_epochs:
-                    seen_epochs.add(epoch)
-                    unique_combined.append((epoch, pos))
-            merged_epochs = [x[0] for x in unique_combined]
-            merged_pos = [x[1] for x in unique_combined]
+            unique_records = []
+            for epoch_val, pos_val, vel_val in merged_records:
+                if epoch_val not in seen_epochs:
+                    seen_epochs.add(epoch_val)
+                    unique_records.append((epoch_val, pos_val, vel_val))
+            merged_epochs = [x[0] for x in unique_records]
+            merged_pos = [x[1] for x in unique_records]
+            all_have_vel = all(x[2] is not None for x in unique_records)
+            merged_vel = np.array([x[2] for x in unique_records], dtype=float) if all_have_vel else None
 
             merged_eph = SatelliteEphemeris(
-                epochs=np.array(merged_epochs),
-                pos_m=np.array(merged_pos),
+                epochs=np.array(merged_epochs, dtype=float),
+                pos_m=np.array(merged_pos, dtype=float),
                 source='sp3',
-                vel_m_per_s=None
+                vel_m_per_s=merged_vel,
             )
 
-            merged_path = sat_cache / f"merged_{sat_lower}_{start_date.strftime('%Y%m%d')}_{end_date.strftime('%Y%m%d')}.sp3"
+            merged_path = sat_cache / f"merged_v2_{sat_lower}_{start_date.strftime('%Y%m%d')}_{end_date.strftime('%Y%m%d')}.sp3"
             import pickle
             with open(merged_path.with_suffix('.pkl'), 'wb') as f:
                 pickle.dump(merged_eph, f)
@@ -1518,6 +1602,322 @@ def atomic_write_json(obj: object, path: Path) -> None:
 SATELLITES_WITH_SP3 = {'lageos1', 'lageos2', 'lares', 'lares2', 'etalon1', 'etalon2'}
 
 
+def _vectorized_station_ecef(t_unix: np.ndarray, stations_int: np.ndarray, resource_dir: Path) -> Tuple[np.ndarray, np.ndarray]:
+    """Exact vectorized station ECEF position + radial solid-Earth tide matching step_2_1."""
+    slrf_candidates = sorted(resource_dir.glob("SLRF2020*POS+VEL*.snx*"))
+    if not slrf_candidates:
+        raise RuntimeError(f"Missing cached SLRF2020 SINEX in {resource_dir}")
+    states = load_slrf2020_station_states(slrf_candidates[-1])
+    ecc_path = resource_dir / "ecc_xyz.snx"
+    ecc = load_ilrs_eccentricities(ecc_path) if ecc_path.exists() else {}
+
+    out = np.empty((len(t_unix), 3), dtype=np.float64)
+    epochs = pd.to_datetime(t_unix, unit="s", utc=True)
+    for sta in np.unique(stations_int):
+        mask = stations_int == sta
+        state = states.get(str(int(sta)))
+        if state is None:
+            raise RuntimeError(f"Missing SLRF2020 station state: {sta}")
+        dt_yr = (t_unix[mask] - state.ref_epoch_utc.timestamp()) / (365.25 * 86400.0)
+        xyz = np.array([state.x_m, state.y_m, state.z_m], dtype=np.float64)
+        vel = np.array([state.vx_m_per_yr, state.vy_m_per_yr, state.vz_m_per_yr], dtype=np.float64)
+        out[mask] = xyz[None, :] + dt_yr[:, None] * vel[None, :]
+        entries = ecc.get(str(int(sta)), [])
+        if entries:
+            assigned = np.zeros(int(mask.sum()), dtype=bool)
+            idx = np.flatnonzero(mask)
+            ep = epochs[idx]
+            for s_dt, e_dt, dxyz in entries:
+                active = (ep >= s_dt) & (ep <= e_dt)
+                out[idx[active]] += dxyz
+                assigned |= active
+            if not np.all(assigned):
+                out[idx[~assigned]] += entries[-1][2]
+
+    jd = (t_unix - 946728000.0) / 86400.0 + 2451545.0
+    T = (jd - 2451545.0) / 36525.0
+    rad = np.radians
+    L0, M = rad(280.46646 + 36000.76983 * T), rad(357.52911 + 35999.05029 * T)
+    C_eq = rad((1.914602 - 0.004817 * T) * np.sin(M) + 0.019993 * np.sin(2.0 * M))
+    eps = rad(23.439291 - 0.0130042 * T)
+    sr = 1.000001018 * (1.0 - 0.016708634 * np.cos(M)) * 149597870700.0
+    sl = L0 + C_eq
+    sun = np.column_stack((sr * np.cos(sl), sr * np.sin(sl) * np.cos(eps), sr * np.sin(sl) * np.sin(eps)))
+
+    Lm = rad(218.3165 + 481267.8813 * T)
+    Mm = rad(134.9634 + 477198.8675 * T)
+    D = rad(297.8502 + 445267.1115 * T)
+    F = rad(93.2721 + 483202.0175 * T)
+    ml = Lm + rad(6.289 * np.sin(Mm) - 1.274 * np.sin(2.0 * D - Mm) + 0.658 * np.sin(2.0 * D))
+    mb = rad(5.128 * np.sin(F))
+    mr = (385000.56 - 20905.355 * np.cos(Mm)) * 1000.0
+    moon = np.column_stack((
+        mr * np.cos(mb) * np.cos(ml),
+        mr * np.cos(mb) * np.sin(ml) * np.cos(eps) - mr * np.sin(mb) * np.sin(eps),
+        mr * np.cos(mb) * np.sin(ml) * np.sin(eps) + mr * np.sin(mb) * np.cos(eps),
+    ))
+    era = 2.0 * np.pi * (0.7790572732640 + 1.00273781191135448 * (jd - 2451545.0))
+    ce, se = np.cos(era), np.sin(era)
+
+    def _to_ecef(v: np.ndarray) -> np.ndarray:
+        return np.column_stack((ce * v[:, 0] + se * v[:, 1], -se * v[:, 0] + ce * v[:, 1], v[:, 2]))
+
+    unit = out / np.linalg.norm(out, axis=1)[:, None]
+    displacement = np.zeros_like(out)
+    for body, gm in ((_to_ecef(sun), 1.32712440018e20), (_to_ecef(moon), 4.902800066e12)):
+        rb = np.linalg.norm(body, axis=1)
+        bu = body / rb[:, None]
+        cp = np.sum(unit * bu, axis=1)
+        factor = (gm / 3.986004418e14) * (6378136.6 / rb) ** 3 * 6378136.6
+        dr = factor * 0.6078 * (1.5 * cp**2 - 0.5)
+        sp = np.where(np.abs(cp) < 0.9999, np.sqrt(np.maximum(0.0, 1.0 - cp**2)), 0.0)
+        transverse = factor * 3.0 * 0.0847 * cp * sp
+        td = bu - cp[:, None] * unit
+        tn = np.linalg.norm(td, axis=1)
+        td = np.divide(td, tn[:, None], out=np.zeros_like(td), where=tn[:, None] > 1e-10)
+        displacement += dr[:, None] * unit + transverse[:, None] * td
+    tide_radial = np.sum(displacement * unit, axis=1)
+    return out + displacement, tide_radial
+
+
+def offline_recompute_cached_residuals() -> int:
+    """Recompute all cached SLR residuals locally using 12-point IERS Lagrange SP3
+    interpolation, full 5-satellite ILRS CoM offsets, exact Earth-rotation signs,
+    and orography-free NCEP barometric tropospheric pressure anomalies.
+    """
+    import pickle
+
+    out_csv = OUTPUTS_DIR / "step_2_1_slr_residuals.csv"
+    out_json = OUTPUTS_DIR / "step_2_1_slr_residuals_summary.json"
+    if not out_csv.exists():
+        logger.error(f"Cached CSV not found: {out_csv}")
+        return 2
+
+    logger.info(f"Loading cached normal-point table: {out_csv}")
+    df = pd.read_csv(out_csv)
+    ep = pd.to_datetime(df["epoch_utc"], format="mixed", utc=True)
+    t_unix = ep.to_numpy(dtype="datetime64[us]").astype("int64") / 1e6
+    years = ep.dt.year.to_numpy()
+    stations_int = df["station"].to_numpy(dtype=np.int64)
+    sats_arr = df["satellite"].astype(str).str.lower().to_numpy()
+
+    resource_dir = DATA_ROOT / "products" / "resource"
+    sp3_root = DATA_ROOT / "products" / "orbits" / "sp3"
+    sta_ecef, tide_radial = _vectorized_station_ecef(t_unix, stations_int, resource_dir)
+
+    OMEGA_E = 7.2921151467e-5
+    GM_EARTH = 3.986004418e14
+
+    def _rot_z(xyz: np.ndarray, ang: np.ndarray) -> np.ndarray:
+        c, s = np.cos(ang), np.sin(ang)
+        return np.column_stack((c * xyz[:, 0] - s * xyz[:, 1], s * xyz[:, 0] + c * xyz[:, 1], xyz[:, 2]))
+
+    sp3_id_map = {"lageos1": "L51", "lageos2": "L52", "etalon1": "L53", "etalon2": "L54", "lares": "L60", "lares2": "L67"}
+
+    new_model = df["model_range_m"].to_numpy(dtype=np.float64).copy()
+    sat_pos_all = np.full((len(df), 3), np.nan, dtype=np.float64)
+    updated_mask = np.zeros(len(df), dtype=bool)
+
+    for sat_name in sorted(np.unique(sats_arr)):
+        sat_dir = sp3_root / sat_name
+        if not sat_dir.exists():
+            continue
+        for yr in sorted(np.unique(years[sats_arr == sat_name])):
+            idx = np.flatnonzero((sats_arr == sat_name) & (years == yr))
+            if len(idx) == 0:
+                continue
+            pkl_path = sat_dir / f"merged_v2_{sat_name}_{yr}0101_{yr}1231.pkl"
+            eph: Optional[SatelliteEphemeris] = None
+            if pkl_path.exists():
+                with open(pkl_path, "rb") as fh:
+                    eph = pickle.load(fh)
+            else:
+                # Merge weekly SP3s for this year (e.g. 2015) with graceful corrupt-file fallback
+                s_dt = datetime(int(yr), 1, 1, tzinfo=timezone.utc)
+                e_dt = datetime(int(yr), 12, 31, 23, 59, 59, tzinfo=timezone.utc)
+                chosen_path = select_sp3_file_for_satellite(requests.Session(), sat_name, s_dt, e_dt, sp3_root)
+                if chosen_path is not None:
+                    if chosen_path.suffix == ".pkl":
+                        with open(chosen_path, "rb") as fh:
+                            eph = pickle.load(fh)
+                    else:
+                        eph = parse_sp3_positions(chosen_path, sat_id=sp3_id_map.get(sat_name))
+            if eph is None:
+                logger.warning(f"No cached SP3 ephemeris for {sat_name} {yr} ({len(idx)} rows kept as-is)")
+                continue
+
+            up = df["obs_range_m"].to_numpy(dtype=np.float64)[idx] / C_M_S
+            dn = up.copy()
+            ok = np.ones(len(idx), dtype=bool)
+            sat_i = np.zeros((len(idx), 3), dtype=np.float64)
+            for _ in range(3):
+                sat_i, ok_i = interp_lagrange12_many(eph, t_unix[idx] + up)
+                ok &= ok_i
+                sat_safe = np.where(np.isfinite(sat_i), sat_i, 0.0)
+                tx = _rot_z(sta_ecef[idx], -OMEGA_E * up)
+                rx = _rot_z(sta_ecef[idx], +OMEGA_E * dn)
+                up = np.linalg.norm(sat_safe - tx, axis=1) / C_M_S
+                dn = np.linalg.norm(sat_safe - rx, axis=1) / C_M_S
+            tx = _rot_z(sta_ecef[idx], -OMEGA_E * up)
+            rx = _rot_z(sta_ecef[idx], +OMEGA_E * dn)
+            sat_i, ok_i = interp_lagrange12_many(eph, t_unix[idx] + up)
+            ok &= ok_i
+            mod_r = 0.5 * (np.linalg.norm(sat_i - tx, axis=1) + np.linalg.norm(sat_i - rx, axis=1))
+            good_rows = idx[ok]
+            new_model[good_rows] = mod_r[ok]
+            sat_pos_all[good_rows] = sat_i[ok]
+            updated_mask[good_rows] = True
+            logger.info(f"Lagrange-12 recomputed {sat_name} {yr}: {int(ok.sum()):,}/{len(idx):,} valid")
+
+    # Drop any rows where 12-point stencil hit an ephemeris gap so downstream geometry matches 100%
+    if not np.all(updated_mask):
+        n_before = len(df)
+        keep = updated_mask
+        df = df.loc[keep].reset_index(drop=True)
+        ep = ep.loc[keep].reset_index(drop=True)
+        t_unix = t_unix[keep]
+        stations_int = stations_int[keep]
+        sats_arr = sats_arr[keep]
+        sta_ecef = sta_ecef[keep]
+        tide_radial = tide_radial[keep]
+        new_model = new_model[keep]
+        sat_pos_all = sat_pos_all[keep]
+        logger.info(f"Retained {len(df):,}/{n_before:,} rows with complete 12-point SP3 stencil")
+
+    # Vectorized station LLA, elevation, standard Mendes-Pavlis/Marini-Murray tropo + NCEP anomaly
+    p_xy = np.hypot(sta_ecef[:, 0], sta_ecef[:, 1])
+    lon_rad = np.arctan2(sta_ecef[:, 1], sta_ecef[:, 0])
+    a_wgs, f_wgs = 6378137.0, 1.0 / 298.257223563
+    e2_wgs = 2.0 * f_wgs - f_wgs**2
+    lat_rad = np.arctan2(sta_ecef[:, 2], p_xy * (1.0 - e2_wgs))
+    for _ in range(5):
+        slat = np.sin(lat_rad)
+        N_curv = a_wgs / np.sqrt(1.0 - e2_wgs * slat**2)
+        h_m = p_xy / np.cos(lat_rad) - N_curv
+        lat_rad = np.arctan2(sta_ecef[:, 2], p_xy * (1.0 - e2_wgs * N_curv / (N_curv + h_m)))
+    slat, clat = np.sin(lat_rad), np.cos(lat_rad)
+    slon, clon = np.sin(lon_rad), np.cos(lon_rad)
+    N_curv = a_wgs / np.sqrt(1.0 - e2_wgs * slat**2)
+    h_m = p_xy / clat - N_curv
+
+    los = sat_pos_all - sta_ecef
+    e_comp = -slon * los[:, 0] + clon * los[:, 1]
+    n_comp = -slat * clon * los[:, 0] - slat * slon * los[:, 1] + clat * los[:, 2]
+    u_comp = clat * clon * los[:, 0] + clat * slon * los[:, 1] + slat * los[:, 2]
+    elev_deg = np.degrees(np.arctan2(u_comp, np.hypot(e_comp, n_comp)))
+
+    elev_clamped = np.maximum(elev_deg, 2.0)
+    el_r = np.radians(elev_clamped)
+    h_km = h_m / 1000.0
+    P_std = 1013.25 * np.exp(-h_km / 8.5)
+    f_lat = 1.0 - 0.00266 * np.cos(2.0 * lat_rad) - 0.00028 * h_km
+    z_delay = 0.002416579 * P_std / f_lat
+    tan_e = np.where(elev_clamped < 89.9, np.tan(el_r), 1e10)
+    mapping = 1.0 / (np.sin(el_r) + 0.00143 / (tan_e + 0.0455))
+    tropo_1way = z_delay * mapping  # one-way standard delay (m)
+
+    ncep_map = load_ncep_pressure_interpolators()
+    ncep_applied = 0
+    for sta in np.unique(stations_int):
+        entry = ncep_map.get(str(int(sta)))
+        if entry is None:
+            continue
+        m_sta = stations_int == sta
+        t_sta = t_unix[m_sta]
+        in_rng = (t_sta >= entry[0][0] - 21600.0) & (t_sta <= entry[0][-1] + 21600.0)
+        if np.any(in_rng):
+            idx_sta = np.flatnonzero(m_sta)[in_rng]
+            p_inst = np.interp(t_unix[idx_sta], entry[0], entry[1])
+            tropo_1way[idx_sta] *= (p_inst / entry[2])
+            ncep_applied += len(idx_sta)
+    logger.info(f"Applied orography-free NCEP pressure anomaly to {ncep_applied:,}/{len(df):,} normal points")
+
+    # One-way Shapiro delay and exact CoM offset
+    r_sta = np.linalg.norm(sta_ecef, axis=1)
+    r_sat = np.linalg.norm(sat_pos_all, axis=1)
+    rho_inst = np.linalg.norm(los, axis=1)
+    shapiro_1way = (2.0 * GM_EARTH / (C_M_S**2)) * np.log(
+        (r_sta + r_sat + rho_inst) / np.maximum(r_sta + r_sat - rho_inst, 1.0)
+    )
+    com_arr = np.array([LAGEOS_COM_CORRECTION_M.get(s, 0.0) for s in sats_arr], dtype=np.float64)
+    sagnac_arr = new_model - rho_inst
+
+    obs_raw = df["obs_range_m"].to_numpy(dtype=np.float64)
+    obs_corr = obs_raw - tropo_1way - shapiro_1way + com_arr
+    resid_m = obs_corr - new_model
+
+    df["obs_range_corrected_m"] = obs_corr
+    df["model_range_m"] = new_model
+    df["tropo_delay_m"] = tropo_1way
+    df["com_correction_m"] = com_arr
+    df["tide_radial_m"] = tide_radial
+    df["ocean_radial_m"] = 0.0
+    df["shapiro_delay_m"] = shapiro_1way
+    df["sagnac_delay_m"] = sagnac_arr
+    df["residual_m"] = resid_m
+    df["residual_mm"] = resid_m * 1000.0
+    df["elevation_deg"] = elev_deg
+
+    df.to_csv(out_csv, index=False)
+    df_valid = df[df["residual_mm"].abs() < 500.0]
+
+    total_obs = int(len(df))
+    valid_obs = int(len(df_valid))
+    outliers = total_obs - valid_obs
+    summary = {
+        "spec": {
+            "start": ep.min().isoformat(),
+            "end": ep.max().isoformat(),
+            "total_years": int(ep.dt.year.nunique()),
+            "min_elevation_deg": 10.0,
+            "station_source": "SLRF2020",
+            "orbit_source": "SP3 (ILRS/ASI/GFZ) - 12-point IERS Lagrange",
+            "troposphere_model": "Mendes-Pavlis / Marini-Murray + NCEP synoptic pressure anomaly",
+            "com_offsets_m": LAGEOS_COM_CORRECTION_M,
+        },
+        "counts": {
+            "total_observations": total_obs,
+            "valid_observations": valid_obs,
+            "outliers_excluded": outliers,
+            "outlier_percentage": round(100.0 * outliers / max(total_obs, 1), 2),
+            "input_obs": total_obs,
+            "output_residuals": total_obs,
+            "valid_residuals_5m": valid_obs,
+            "stations": int(df["station"].nunique()),
+            "satellites": int(df["satellite"].nunique()),
+            "ncep_pressure_corrected_obs": int(ncep_applied),
+        },
+        "residual_mm": {
+            "mean": float(df_valid["residual_mm"].mean()),
+            "std": float(df_valid["residual_mm"].std(ddof=1)),
+            "p05": float(df_valid["residual_mm"].quantile(0.05)),
+            "p50": float(df_valid["residual_mm"].quantile(0.50)),
+            "p95": float(df_valid["residual_mm"].quantile(0.95)),
+        },
+        "by_station_rms_mm": (
+            df_valid.groupby("station")["residual_mm"]
+            .apply(lambda s: float(np.sqrt(np.mean(np.square(s.values)))))
+            .sort_values(ascending=False)
+            .head(25)
+            .to_dict()
+        ),
+        "by_satellite_rms_mm": (
+            df_valid.groupby("satellite")["residual_mm"]
+            .apply(lambda s: float(np.sqrt(np.mean(np.square(s.values)))))
+            .sort_values(ascending=False)
+            .head(25)
+            .to_dict()
+        ),
+    }
+    atomic_write_json(summary, out_json)
+    logger.success(
+        f"Offline Lagrange-12 + ILRS CoM + NCEP recompute complete: "
+        f"{valid_obs:,}/{total_obs:,} valid (<500 mm, {100.0*valid_obs/total_obs:.2f}%), "
+        f"mean={summary['residual_mm']['mean']:.2f} mm, std={summary['residual_mm']['std']:.2f} mm"
+    )
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="TEP-SLR Step 2.1: Compute SLR range residuals using SP3 precise orbits and SLRF2020 station coordinates")
     parser.add_argument("--start", default="2024-01-01")
@@ -1526,7 +1926,12 @@ def main() -> int:
     parser.add_argument("--min-elevation-deg", type=float, default=10.0)
     parser.add_argument("--satellites", default="lageos1,lageos2,etalon1,etalon2,lares",
                         help="Comma-separated list of satellites to process (default: lageos1,lageos2,etalon1,etalon2,lares). Use 'all' to try all satellites with known SP3 availability.")
+    parser.add_argument("--offline-recompute", action="store_true",
+                        help="Recompute 12-point Lagrange SP3 model ranges, full 5-satellite ILRS CoM offsets, Earth-rotation signs, and NCEP barometric pressure anomalies locally on cached observations and SP3 pickles.")
     args = parser.parse_args()
+
+    if args.offline_recompute:
+        return offline_recompute_cached_residuals()
 
     start = parse_yyyy_mm_dd(args.start)
     end = parse_yyyy_mm_dd(args.end)
@@ -1595,6 +2000,17 @@ def main() -> int:
     stations = load_slrf2020_station_states(slrf2020_local)
     logger.info(f"Stations loaded from SLRF2020: {len(stations)}")
 
+    # Download ILRS station eccentricities (monument -> telescope SRP, XYZ)
+    ecc_url = "https://cddis.nasa.gov/archive/slr/slrecc/ecc_xyz.snx"
+    ecc_local = resource_dir / "ecc_xyz.snx"
+    try:
+        download_file(session, ecc_url, ecc_local)
+        station_eccs = load_ilrs_eccentricities(ecc_local)
+        logger.info(f"Station eccentricities loaded from ecc_xyz.snx: {len(station_eccs)} stations")
+    except Exception as e:
+        logger.warning(f"Failed to download ILRS ecc_xyz.snx: {type(e).__name__}: {e}")
+        station_eccs = {}
+
     # Download ILRS Data Handling File for station code mapping
     ilrs_dhf_name = "ILRS_Data_Handling_File_20250513.snx.gz"
     ilrs_dhf_url = resource_url.rstrip("/") + "/" + ilrs_dhf_name
@@ -1634,10 +2050,13 @@ def main() -> int:
         ]
     )
 
-    # Safety clamp: enforce the requested [start, end] window.
-    # Some archives can contain occasional out-of-range epochs; if not clamped,
-    # orbit fetching can expand far beyond the intended window.
+    # Safety clamp: enforce the requested [start, end] window and deduplicate
+    # overlapping CRD v1/v2 records on (epoch_utc, station, satellite).
     df_obs = df_obs[(df_obs["epoch_utc"] >= start_dt) & (df_obs["epoch_utc"] <= end_dt)].copy()
+    before_dedup = len(df_obs)
+    df_obs = df_obs.drop_duplicates(subset=["epoch_utc", "station", "satellite"], keep="first").copy()
+    if len(df_obs) < before_dedup:
+        logger.info(f"Deduplicated CRD observations: {before_dedup} -> {len(df_obs)} unique records")
     if df_obs.empty:
         logger.error("No observations remain after clamping to requested [start, end] window")
         return 2
@@ -1692,13 +2111,14 @@ def main() -> int:
                 continue
                 
             try:
-                # Map satellite names to SP3 IDs
+                # Official ILRS/IAG SP3-c satellite IDs (#94)
                 sp3_id_map = {
                     'lageos1': 'L51',
                     'lageos2': 'L52',
-                    'lares': 'L53',
-                    'lares2': 'L54',
-                    # Etalon SP3 IDs vary by provider; omit here and allow auto-detect.
+                    'etalon1': 'L53',
+                    'etalon2': 'L54',
+                    'lares': 'L60',
+                    'lares2': 'L67',
                 }
                 sp3_id = sp3_id_map.get(sat.lower())
                 
@@ -1746,7 +2166,7 @@ def main() -> int:
             missing_ephem += 1
             continue
 
-        sta_ecef_nominal = propagate_station(st_state, epoch)
+        sta_ecef_nominal = propagate_station(st_state, epoch) + lookup_station_eccentricity(station_eccs, sta_sinex, epoch)
         
         # Apply solid Earth tide displacement to station position
         tide_displacement = compute_solid_earth_tide_displacement(sta_ecef_nominal, epoch)
@@ -1759,20 +2179,49 @@ def main() -> int:
         tide_radial_m = float(np.dot(tide_displacement, sta_ecef_nominal / np.linalg.norm(sta_ecef_nominal)))
         ocean_radial_m = float(np.dot(ocean_displacement, sta_ecef_nominal / np.linalg.norm(sta_ecef_nominal)))
         
-        # Light-time iteration for satellite position
-        # CRD epoch_event=2 means epoch is TRANSMIT time (when laser left station).
-        # Bounce time = transmit_time + one_way_light_time
-        # Use observed range for initial estimate, then iterate.
+        # Two-way light-time iteration in the bounce-time ECEF frame (#93).
+        # CRD epoch_event=2 means epoch is TRANSMIT time t_tx.
+        # Since r_GCRS(t) = R_z(+omega_e t) r_ECEF, transforming into ECEF(t_b) gives
+        # r_in_ECEF(t_b) = R_z(omega_e * (t - t_b)) r_ECEF(t):
+        #   - at transmit t_tx = t_b - tau_up:   R_z(-omega_e * tau_up) * sta_ecef
+        #   - at receive  t_rx = t_b + tau_down: R_z(+omega_e * tau_down) * sta_ecef
+        OMEGA_E = 7.2921151467e-5
         obs_range_m = float(r.obs_range_m)
-        one_way_light_time = obs_range_m / C_M_S  # Initial estimate
-        
-        # Iterate to refine bounce time (usually converges in 2-3 iterations)
+        tau_up = obs_range_m / C_M_S
+        tau_down = tau_up
+        sat_ecef = None
+        model_range_m = 0.0
+
         for _ in range(3):
-            bounce_time = epoch.timestamp() + one_way_light_time  # ADD for transmit epoch
+            bounce_time = epoch.timestamp() + tau_up
             sat_ecef = interp_sat_pos(eph, bounce_time)
-            model_range_m = float(np.linalg.norm(sat_ecef - sta_ecef))
-            one_way_light_time = model_range_m / C_M_S
-        
+            if sat_ecef is None:
+                break
+            ang_up = -OMEGA_E * tau_up
+            c_up, s_up = math.cos(ang_up), math.sin(ang_up)
+            sta_tx_in_tb = np.array([
+                c_up * sta_ecef[0] - s_up * sta_ecef[1],
+                s_up * sta_ecef[0] + c_up * sta_ecef[1],
+                sta_ecef[2],
+            ], dtype=float)
+            d_up = float(np.linalg.norm(sat_ecef - sta_tx_in_tb))
+            tau_up = d_up / C_M_S
+
+            ang_dn = +OMEGA_E * tau_down
+            c_dn, s_dn = math.cos(ang_dn), math.sin(ang_dn)
+            sta_rx_in_tb = np.array([
+                c_dn * sta_ecef[0] - s_dn * sta_ecef[1],
+                s_dn * sta_ecef[0] + c_dn * sta_ecef[1],
+                sta_ecef[2],
+            ], dtype=float)
+            d_down = float(np.linalg.norm(sat_ecef - sta_rx_in_tb))
+            tau_down = d_down / C_M_S
+            model_range_m = 0.5 * (d_up + d_down)
+
+        if sat_ecef is None:
+            missing_ephem += 1
+            continue
+
         elev_deg = compute_elevation_deg(sta_ecef, sat_ecef)
         if elev_deg < float(args.min_elevation_deg):
             dropped_low_elev += 1
@@ -1780,27 +2229,36 @@ def main() -> int:
 
         # Get station geodetic coordinates for tropospheric correction
         sta_lat, sta_lon, sta_h = ecef_to_lla(float(sta_ecef[0]), float(sta_ecef[1]), float(sta_ecef[2]))
-        
-        # Compute tropospheric delay (two-way returned, need one-way)
+
+        # Compute tropospheric delay (two-way returned, need one-way), scaled by NCEP pressure anomaly if available
         tropo_delay_2way_m = compute_tropospheric_delay_m(elev_deg, sta_lat, sta_h)
         tropo_delay_1way_m = tropo_delay_2way_m / 2.0
-        
+        if 'ncep_map' not in locals():
+            ncep_map = load_ncep_pressure_interpolators()
+        ncep_entry = ncep_map.get(str(sta_sinex))
+        if ncep_entry is not None:
+            t_ep = epoch.timestamp()
+            if ncep_entry[0][0] - 21600.0 <= t_ep <= ncep_entry[0][-1] + 21600.0:
+                p_inst = float(np.interp(t_ep, ncep_entry[0], ncep_entry[1]))
+                tropo_delay_1way_m *= (p_inst / ncep_entry[2])
+
         # Get center-of-mass correction for this satellite
         com_correction_m = LAGEOS_COM_CORRECTION_M.get(sat.lower(), 0.0)
-        
+
         # Compute Shapiro relativistic delay (one-way)
         shapiro_delay_1way_m = compute_shapiro_delay_m(sta_ecef, sat_ecef)
-        
-        # Sagnac effect: Corrects for Earth rotation during signal flight time
-        # Range in ECEF is smaller than inertial path. We must subtract Sagnac from obs (or add to model).
-        # Here we subtract from obs to match geometric ECEF model.
-        sagnac_delay_m = compute_sagnac_effect_m(sta_ecef, sat_ecef)
-        
-        # Corrected observed range: subtract tropo delay, subtract Shapiro, add CoM offset, subtract Sagnac
-        # (CoM is added because obs range is to retroreflector, model is to CoM)
-        # (Shapiro/Sagnac are subtracted because they are extra delays in the observed TOF)
-        obs_range_corrected_m = float(r.obs_range_m) - tropo_delay_1way_m - shapiro_delay_1way_m - sagnac_delay_m + com_correction_m
-        
+
+        # Two-way Earth rotation (Sagnac) is already included exactly in model_range_m
+        # via the uplink/downlink station rotation R_z(+-omega_e * tau). Record the
+        # residual two-way rotating-frame correction relative to instantaneous separation
+        # for diagnostic transparency (#93).
+        inst_range_m = float(np.linalg.norm(sat_ecef - sta_ecef))
+        sagnac_delay_m = model_range_m - inst_range_m
+
+        # Corrected observed range: subtract tropo delay, subtract Shapiro, add CoM offset.
+        # Do NOT subtract the one-way GNSS Sagnac formula from a two-way SLR observable (#93).
+        obs_range_corrected_m = float(r.obs_range_m) - tropo_delay_1way_m - shapiro_delay_1way_m + com_correction_m
+
         # Residual with corrections applied
         resid_m = obs_range_corrected_m - model_range_m
 

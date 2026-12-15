@@ -1,0 +1,290 @@
+[14:55:16] [INFO] Loaded 1497862 residual observations from step_2_1_slr_residuals.csv
+[14:55:16] [INFO] Loaded station coordinates: 186 stations from SLRF2020_POS+VEL_2026.02.05.snx.gz
+[14:55:16] [INFO] Filtered 277271 outliers (|residual| > 0.5 m). Remaining: 1220591
+[14:55:16] [INFO] Stations: [np.int64(1824), np.int64(1868), np.int64(1873), np.int64(1874), np.int64(1879), np.int64(1884), np.int64(1886), np.int64(1887), np.int64(1888), np.int64(1889), np.int64(1890), np.int64(1891), np.int64(1893), np.int64(7080), np.int64(7090), np.int64(7105), np.int64(7110), np.int64(7119), np.int64(7124), np.int64(7237), np.int64(7249), np.int64(7306), np.int64(7329), np.int64(7358), np.int64(7394), np.int64(7396), np.int64(7403), np.int64(7407), np.int64(7501), np.int64(7503), np.int64(7701), np.int64(7810), np.int64(7811), np.int64(7817), np.int64(7819), np.int64(7821), np.int64(7824), np.int64(7825), np.int64(7827), np.int64(7838), np.int64(7839), np.int64(7840), np.int64(7841), np.int64(7845), np.int64(7941), np.int64(8834)]
+[14:55:16] [INFO] Satellites: ['etalon1', 'etalon2', 'lageos1', 'lageos2', 'lares']
+[14:55:16] [INFO] Stations with coords: 46/46
+[14:55:16] [INFO] Analyzing pass-based correlations...
+[14:57:03] [INFO]   Found 0 pass-pair observations
+[14:57:03] [INFO]   Computed correlations for 1010 station pairs
+[14:57:03] [INFO] Computing inter-station irregular-sampling phase coherence (exploratory)...
+[14:57:04] [INFO] Computing inter-station irregular-sampling phase coherence (exploratory)...
+[14:57:05] [INFO] Computing inter-station irregular-sampling phase coherence (exploratory)...
+[15:01:48] [INFO] Computing inter-station irregular-sampling phase coherence (exploratory)...
+[15:05:36] [INFO] Computing inter-station irregular-sampling phase coherence (exploratory)...
+[15:05:48] [INFO] Computing inter-station MWPC...
+[15:05:49] [INFO]   Station 7090: 4128 resampled points
+[15:05:49] [INFO]   Station 7237: 1126 resampled points
+[15:05:49] [INFO]   Station 8834: 2485 resampled points
+[15:05:49] [INFO]   Station 7839: 840 resampled points
+[15:05:49] [INFO]   Station 7840: 1825 resampled points
+[15:05:49] [INFO]   Station 7501: 149 resampled points
+[15:05:49] [INFO]   Station 7825: 149 resampled points
+[15:05:50] [INFO]   Station 1873: 52 resampled points
+[15:05:50] [INFO]   Station 7827: 812 resampled points
+[15:05:50] [INFO]   Station 7124: 70 resampled points
+[15:05:50] [INFO]   Station 1879: 113 resampled points
+[15:05:50] [INFO]   Station 7105: 391 resampled points
+[15:05:50] [INFO]   Station 1893: 29 resampled points
+[15:05:50] [INFO]   Station 1891: 47 resampled points
+[15:05:50] [INFO]   Station 7941: 1878 resampled points
+[15:05:50] [INFO]   Station 7845: 807 resampled points
+[15:05:51] [INFO]   Station 7821: 514 resampled points
+[15:05:51] [INFO]   Station 1886: 60 resampled points
+[15:05:51] [INFO]   Station 1868: 85 resampled points
+[15:05:51] [INFO]   Station 7110: 181 resampled points
+[15:05:51] [INFO]   Station 7841: 214 resampled points
+[15:05:51] [INFO]   Station 1874: 109 resampled points
+[15:05:51] [INFO]   Station 1887: 80 resampled points
+[15:05:51] [INFO]   Station 7810: 586 resampled points
+[15:05:51] [INFO]   Station 7249: 133 resampled points
+[15:05:52] [INFO]   Station 1884: 105 resampled points
+[15:05:52] [INFO]   Station 7819: 368 resampled points
+[15:05:52] [INFO]   Station 7811: 26 resampled points
+[15:05:52] [INFO]   Station 7396: 153 resampled points
+[15:05:52] [INFO]   Station 7838: 31 resampled points
+[15:05:52] [INFO]   Station 1890: 35 resampled points
+[15:05:52] [INFO]   Station 1889: 33 resampled points
+[15:05:52] [INFO]   Station 7701: 118 resampled points
+[15:05:52] [INFO]   Station 7306: 58 resampled points
+[15:05:52] [INFO]   Station 7817: 43 resampled points
+[15:06:27] [INFO]   Computed MWPC for 0 station pairs
+[15:06:28] [INFO] Computing inter-station MWPC...
+[15:06:28] [INFO]   Station 7237: 1107 resampled points
+[15:06:28] [INFO]   Station 7090: 3650 resampled points
+[15:06:28] [INFO]   Station 1873: 74 resampled points
+[15:06:28] [INFO]   Station 7839: 904 resampled points
+[15:06:28] [INFO]   Station 7840: 1622 resampled points
+[15:06:28] [INFO]   Station 1868: 86 resampled points
+[15:06:29] [INFO]   Station 1874: 71 resampled points
+[15:06:29] [INFO]   Station 7110: 141 resampled points
+[15:06:29] [INFO]   Station 7105: 438 resampled points
+[15:06:29] [INFO]   Station 1879: 114 resampled points
+[15:06:29] [INFO]   Station 7825: 98 resampled points
+[15:06:29] [INFO]   Station 7827: 791 resampled points
+[15:06:29] [INFO]   Station 8834: 2403 resampled points
+[15:06:29] [INFO]   Station 7821: 429 resampled points
+[15:06:30] [INFO]   Station 1889: 28 resampled points
+[15:06:30] [INFO]   Station 1893: 34 resampled points
+[15:06:30] [INFO]   Station 7501: 168 resampled points
+[15:06:30] [INFO]   Station 7249: 147 resampled points
+[15:06:30] [INFO]   Station 1884: 129 resampled points
+[15:06:30] [INFO]   Station 7941: 1434 resampled points
+[15:06:30] [INFO]   Station 7810: 470 resampled points
+[15:06:30] [INFO]   Station 7124: 40 resampled points
+[15:06:30] [INFO]   Station 7841: 154 resampled points
+[15:06:31] [INFO]   Station 1887: 62 resampled points
+[15:06:31] [INFO]   Station 1886: 29 resampled points
+[15:06:31] [INFO]   Station 7819: 377 resampled points
+[15:06:31] [INFO]   Station 7838: 34 resampled points
+[15:06:31] [INFO]   Station 7845: 780 resampled points
+[15:06:31] [INFO]   Station 7396: 197 resampled points
+[15:06:31] [INFO]   Station 1890: 57 resampled points
+[15:06:31] [INFO]   Station 7701: 80 resampled points
+[15:06:31] [INFO]   Station 7306: 82 resampled points
+[15:06:31] [INFO]   Station 7817: 51 resampled points
+[15:07:02] [INFO]   Computed MWPC for 0 station pairs
+[15:07:02] [INFO] Computing inter-station MWPC...
+[15:07:03] [INFO]   Station 7090: 71814 resampled points
+[15:07:03] [INFO]   Station 7237: 28943 resampled points
+[15:07:03] [INFO]   Station 1888: 6653 resampled points
+[15:07:03] [INFO]   Station 1890: 8381 resampled points
+[15:07:03] [INFO]   Station 7080: 277 resampled points
+[15:07:03] [INFO]   Station 7105: 23191 resampled points
+[15:07:04] [INFO]   Station 7825: 29513 resampled points
+[15:07:04] [INFO]   Station 7838: 9338 resampled points
+[15:07:04] [INFO]   Station 7839: 22240 resampled points
+[15:07:04] [INFO]   Station 7249: 6478 resampled points
+[15:07:04] [INFO]   Station 7840: 36160 resampled points
+[15:07:05] [INFO]   Station 1824: 2159 resampled points
+[15:07:05] [INFO]   Station 7110: 13902 resampled points
+[15:07:05] [INFO]   Station 7501: 10156 resampled points
+[15:07:05] [INFO]   Station 7821: 17091 resampled points
+[15:07:05] [INFO]   Station 7841: 17246 resampled points
+[15:07:06] [INFO]   Station 7941: 33809 resampled points
+[15:07:06] [INFO]   Station 7124: 3181 resampled points
+[15:07:06] [INFO]   Station 1893: 6241 resampled points
+[15:07:06] [INFO]   Station 1873: 5397 resampled points
+[15:07:06] [INFO]   Station 1886: 3495 resampled points
+[15:07:06] [INFO]   Station 8834: 20845 resampled points
+[15:07:06] [INFO]   Station 1879: 3290 resampled points
+[15:07:07] [INFO]   Station 1887: 4549 resampled points
+[15:07:07] [INFO]   Station 1889: 6798 resampled points
+[15:07:07] [INFO]   Station 7824: 1057 resampled points
+[15:07:07] [INFO]   Station 1868: 1788 resampled points
+[15:07:07] [INFO]   Station 7119: 10892 resampled points
+[15:07:07] [INFO]   Station 7845: 18554 resampled points
+[15:07:07] [INFO]   Station 1874: 3705 resampled points
+[15:07:08] [INFO]   Station 7827: 13284 resampled points
+[15:07:08] [INFO]   Station 7403: 2098 resampled points
+[15:07:08] [INFO]   Station 7407: 2782 resampled points
+[15:07:08] [INFO]   Station 1891: 6306 resampled points
+[15:07:08] [INFO]   Station 1884: 2768 resampled points
+[15:07:08] [INFO]   Station 7811: 5121 resampled points
+[15:07:08] [INFO]   Station 7810: 34908 resampled points
+[15:07:09] [INFO]   Station 7394: 1173 resampled points
+[15:07:09] [INFO]   Station 7819: 8722 resampled points
+[15:07:09] [INFO]   Station 7503: 3334 resampled points
+[15:07:09] [INFO]   Station 7358: 343 resampled points
+[15:07:09] [INFO]   Station 7396: 8163 resampled points
+[15:07:09] [INFO]   Station 7701: 2183 resampled points
+[15:07:09] [INFO]   Station 7306: 1353 resampled points
+[15:07:09] [INFO]   Station 7817: 1970 resampled points
+[15:07:09] [INFO]   Station 7329: 777 resampled points
+[15:10:37] [INFO]   Computed MWPC for 0 station pairs
+[15:10:37] [INFO] Computing inter-station MWPC...
+[15:10:37] [INFO]   Station 7090: 69805 resampled points
+[15:10:38] [INFO]   Station 7237: 23480 resampled points
+[15:10:38] [INFO]   Station 1868: 1594 resampled points
+[15:10:38] [INFO]   Station 7825: 30919 resampled points
+[15:10:38] [INFO]   Station 7840: 27505 resampled points
+[15:10:38] [INFO]   Station 7838: 9818 resampled points
+[15:10:38] [INFO]   Station 7110: 9566 resampled points
+[15:10:39] [INFO]   Station 1879: 2283 resampled points
+[15:10:39] [INFO]   Station 1891: 3620 resampled points
+[15:10:39] [INFO]   Station 1889: 4531 resampled points
+[15:10:39] [INFO]   Station 1886: 2735 resampled points
+[15:10:39] [INFO]   Station 1873: 4158 resampled points
+[15:10:39] [INFO]   Station 7119: 12074 resampled points
+[15:10:39] [INFO]   Station 7827: 10490 resampled points
+[15:10:40] [INFO]   Station 1824: 1900 resampled points
+[15:10:40] [INFO]   Station 7105: 19639 resampled points
+[15:10:40] [INFO]   Station 7407: 2771 resampled points
+[15:10:40] [INFO]   Station 7821: 15932 resampled points
+[15:10:40] [INFO]   Station 7941: 31902 resampled points
+[15:10:40] [INFO]   Station 7845: 15990 resampled points
+[15:10:40] [INFO]   Station 7839: 17376 resampled points
+[15:10:41] [INFO]   Station 8834: 18448 resampled points
+[15:10:41] [INFO]   Station 1893: 4204 resampled points
+[15:10:41] [INFO]   Station 1874: 2278 resampled points
+[15:10:41] [INFO]   Station 1888: 2884 resampled points
+[15:10:41] [INFO]   Station 7124: 3090 resampled points
+[15:10:41] [INFO]   Station 7501: 10898 resampled points
+[15:10:42] [INFO]   Station 1890: 4435 resampled points
+[15:10:42] [INFO]   Station 7249: 4743 resampled points
+[15:10:42] [INFO]   Station 7403: 1572 resampled points
+[15:10:42] [INFO]   Station 1884: 2194 resampled points
+[15:10:42] [INFO]   Station 7841: 11451 resampled points
+[15:10:42] [INFO]   Station 7811: 3182 resampled points
+[15:10:42] [INFO]   Station 7810: 26203 resampled points
+[15:10:42] [INFO]   Station 7080: 178 resampled points
+[15:10:43] [INFO]   Station 7394: 1213 resampled points
+[15:10:43] [INFO]   Station 1887: 3349 resampled points
+[15:10:43] [INFO]   Station 7819: 7539 resampled points
+[15:10:43] [INFO]   Station 7503: 2799 resampled points
+[15:10:43] [INFO]   Station 7358: 256 resampled points
+[15:10:43] [INFO]   Station 7824: 688 resampled points
+[15:10:43] [INFO]   Station 7396: 6712 resampled points
+[15:10:43] [INFO]   Station 7701: 1902 resampled points
+[15:10:43] [INFO]   Station 7306: 1056 resampled points
+[15:10:43] [INFO]   Station 7817: 1769 resampled points
+[15:10:43] [INFO]   Station 7329: 467 resampled points
+[15:13:25] [INFO]   Computed MWPC for 0 station pairs
+[15:13:25] [INFO] Computing inter-station MWPC...
+[15:13:25] [INFO]   Station 8834: 2264 resampled points
+[15:13:25] [INFO]   Station 1886: 69 resampled points
+[15:13:25] [INFO]   Station 1873: 289 resampled points
+[15:13:25] [INFO]   Station 7090: 4099 resampled points
+[15:13:25] [INFO]   Station 7821: 546 resampled points
+[15:13:25] [INFO]   Station 1890: 570 resampled points
+[15:13:25] [INFO]   Station 7237: 1128 resampled points
+[15:13:25] [INFO]   Station 7810: 709 resampled points
+[15:13:25] [INFO]   Station 1891: 299 resampled points
+[15:13:25] [INFO]   Station 7819: 652 resampled points
+[15:13:25] [INFO]   Station 1889: 237 resampled points
+[15:13:25] [INFO]   Station 7825: 875 resampled points
+[15:13:25] [INFO]   Station 7839: 1214 resampled points
+[15:13:25] [INFO]   Station 7105: 1629 resampled points
+[15:13:26] [INFO]   Station 7396: 314 resampled points
+[15:13:26] [INFO]   Station 7110: 1343 resampled points
+[15:13:26] [INFO]   Station 7124: 373 resampled points
+[15:13:26] [INFO]   Station 7845: 650 resampled points
+[15:13:26] [INFO]   Station 7811: 321 resampled points
+[15:13:26] [INFO]   Station 7840: 1077 resampled points
+[15:13:26] [INFO]   Station 1888: 459 resampled points
+[15:13:26] [INFO]   Station 7501: 365 resampled points
+[15:13:26] [INFO]   Station 7838: 723 resampled points
+[15:13:26] [INFO]   Station 7119: 520 resampled points
+[15:13:26] [INFO]   Station 7941: 868 resampled points
+[15:13:26] [INFO]   Station 7841: 990 resampled points
+[15:13:26] [INFO]   Station 1874: 54 resampled points
+[15:13:26] [INFO]   Station 1893: 286 resampled points
+[15:13:26] [INFO]   Station 7503: 57 resampled points
+[15:13:26] [INFO]   Station 7249: 416 resampled points
+[15:13:26] [INFO]   Station 7824: 78 resampled points
+[15:13:27] [INFO]   Station 7394: 24 resampled points
+[15:13:27] [INFO]   Station 7701: 203 resampled points
+[15:13:27] [INFO]   Station 7403: 140 resampled points
+[15:13:27] [INFO]   Station 7827: 922 resampled points
+[15:13:27] [INFO]   Station 1884: 242 resampled points
+[15:13:27] [INFO]   Station 1824: 391 resampled points
+[15:13:27] [INFO]   Station 7306: 147 resampled points
+[15:13:27] [INFO]   Station 7817: 352 resampled points
+[15:13:56] [INFO]   Computed MWPC for 0 station pairs
+[15:13:56] [INFO] Analyzing range-dependent coherence...
+[15:13:57] [INFO] Analyzing temporal coherence...
+[15:14:13] [INFO] Running AR(1) red-noise null test for spectral concentration...
+[15:15:36] [INFO] Analyzing daily-aggregation inter-station correlations...
+[15:15:37] [INFO]   Using top 20 stations by observation count
+[15:15:37] [INFO]     Station 7090: 3342 days with ≥3 obs/day
+[15:15:37] [INFO]     Station 7840: 2139 days with ≥3 obs/day
+[15:15:37] [INFO]     Station 7941: 2427 days with ≥3 obs/day
+[15:15:37] [INFO]     Station 7810: 1524 days with ≥3 obs/day
+[15:15:37] [INFO]     Station 7825: 2548 days with ≥3 obs/day
+[15:15:37] [INFO]     Station 7105: 1693 days with ≥3 obs/day
+[15:15:37] [INFO]     Station 7845: 1591 days with ≥3 obs/day
+[15:15:37] [INFO]     Station 7237: 2137 days with ≥3 obs/day
+[15:15:37] [INFO]     Station 8834: 1921 days with ≥3 obs/day
+[15:15:37] [INFO]     Station 7821: 1364 days with ≥3 obs/day
+[15:15:37] [INFO]     Station 7841: 1843 days with ≥3 obs/day
+[15:15:37] [INFO]     Station 7839: 1751 days with ≥3 obs/day
+[15:15:37] [INFO]     Station 7110: 1690 days with ≥3 obs/day
+[15:15:37] [INFO]     Station 7119: 1656 days with ≥3 obs/day
+[15:15:37] [INFO]     Station 7838: 1094 days with ≥3 obs/day
+[15:15:37] [INFO]     Station 7501: 1249 days with ≥3 obs/day
+[15:15:37] [INFO]     Station 7827: 1191 days with ≥3 obs/day
+[15:15:37] [INFO]     Station 7819: 1401 days with ≥3 obs/day
+[15:15:37] [INFO]     Station 7396: 694 days with ≥3 obs/day
+[15:15:37] [INFO]     Station 1889: 817 days with ≥3 obs/day
+[15:16:25] [INFO]   Computed correlations for 190 station pairs
+[15:16:34] [INFO]   Fitted λ = 2263 km (GNSS prediction: 4200.0 km)
+[15:16:34] [INFO] Analyzing lagged cross-correlations...
+[15:16:36] [INFO]   Analyzed lagged correlations for 190 pairs
+[15:16:36] [INFO] Analyzing range-dependent coherence...
+[15:16:37] [INFO] Analyzing temporal coherence...
+[15:16:52] [INFO] Analyzing range-dependent coherence...
+[15:16:53] [INFO] Analyzing temporal coherence...
+[15:17:08] [INFO] Analyzing range-dependent coherence...
+[15:17:09] [INFO] Analyzing temporal coherence...
+[15:17:24] [INFO] Analyzing range-dependent coherence...
+[15:17:24] [INFO] Analyzing temporal coherence...
+[15:17:25] [INFO] Analyzing range-dependent coherence...
+[15:17:25] [INFO] Analyzing temporal coherence...
+[15:17:27] [INFO] Analyzing range-dependent coherence...
+[15:17:27] [INFO] Analyzing temporal coherence...
+[15:17:29] [INFO] Analyzing range-dependent coherence...
+[15:17:29] [INFO] Analyzing temporal coherence...
+[15:17:31] [INFO] Analyzing range-dependent coherence...
+[15:17:31] [INFO] Analyzing temporal coherence...
+[15:17:33] [INFO] Analyzing range-dependent coherence...
+[15:17:33] [INFO] Analyzing temporal coherence...
+[15:17:35] [INFO] Analyzing range-dependent coherence...
+[15:17:35] [INFO] Analyzing temporal coherence...
+[15:17:37] [INFO] Analyzing range-dependent coherence...
+[15:17:37] [INFO] Analyzing temporal coherence...
+[15:17:39] [INFO] Analyzing range-dependent coherence...
+[15:17:39] [INFO] Analyzing temporal coherence...
+[15:17:41] [INFO] Analyzing range-dependent coherence...
+[15:17:41] [INFO] Analyzing temporal coherence...
+[15:17:43] [INFO] Analyzing range-dependent coherence...
+[15:17:43] [INFO] Analyzing temporal coherence...
+[15:17:44] [INFO] 
+======================================================================
+[15:17:44] [INFO] MAGNITUDE-WEIGHTED PHASE CORRELATION ANALYSIS
+[15:17:44] [INFO] ======================================================================
+[15:17:44] [INFO] 
+Methodology: Magnitude-Weighted Phase Correlation (TEP-GNSS-RINEX)
+[15:17:44] [INFO] TEP coherence length (GNSS): 4200.0 km
+[15:17:44] [INFO] TEP frequency band: 10-500 µHz
+[15:17:44] [INFO] 
+[SUCCESS] Results saved to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/results/outputs/step_2_3_mwpc_analysis.json

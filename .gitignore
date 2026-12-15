@@ -79,3 +79,8 @@ manuscripts/
 
 # Editor workspace state
 *.code-workspace
+
+# Cleanup / hygiene rules
+.pytest_cache/
+.venv*/
+results/outputs/*archive*/

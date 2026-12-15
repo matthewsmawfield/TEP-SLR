@@ -1,72 +1,58 @@
 <section id="mechanism">
-    <h2>4. Future Experimental Directions</h2>
+    <h2>4. Physical Range-Transfer Audit and Future Experimental Directions</h2>
 
-    <p>The estimator-mediated "Anti-Echo" signature of the conformal common-mode field is developed below, followed by the experimental requirements for confirming it at higher statistical power and for the genuinely disformal closed-loop holonomy tests that remain beyond the reach of current geodetic datasets.</p>
+    <p>The derived canonical $\sigma=1$ optical-plus-clock range-transfer mechanism and its dynamic-orbit estimator filtering are presented below, followed by the experimental requirements for higher-cadence optical ranging and for genuinely disformal closed-loop synchronization holonomy tests.</p>
 
-    <h3>4.1 Conformal vs. Disformal: Two Distinct Predictions</h3>
-    <p>The TEP bi-metric geometry $\tilde{g}_{\mu\nu} = A^2(\phi) g_{\mu\nu} + B(\phi) \nabla_\mu\phi \nabla_\nu\phi$ contains two physically distinct coupling mechanisms:</p>
+    <h3>4.1 Conformal vs. Disformal: Two Distinct Physical Sectors</h3>
+    <p>Paper 0's canonical two-metric relation, $\tilde{g}_{\mu\nu} = -A_{\rm loc}^2(u_{\rm grav})U_\mu U_\nu + A_{\rm loc}^{-2}(u_{\rm grav})A_{\rm sp}^2(u_{\rm drift})\Pi_{\mu\nu} + B_{\rm eff}(\phi,\xi_{\rm grav})\bigl[\nabla_\mu\phi\nabla_\nu\phi-(U\cdot\nabla\phi)^2U_\mu U_\nu\bigr]$, separates into two physically distinct sectors:</p>
 
     <ul>
-        <li><strong>Conformal Coupling $A(\phi)$:</strong> Modulates clock rates universally. Creates spatial correlations in timing residuals with the TEP saturation radius $R_T = (3M/4\pi\rho_T)^{1/3} \approx 4{,}150$ km for Earth. <em>This is the sector probed in GNSS and SLR analyses.</em></li>
+        <li><em>Conformal Reciprocal Sector ($A_{\rm loc}$, $\sigma=1$):</em> Modulates proper clock rates ($\mathrm{d}\tilde{\tau}/\mathrm{d}t \propto A_{\rm loc}$) and reciprocal spatial rulers ($\tilde{\gamma}_{ij} = A_{\rm loc}^{-2}\gamma_{ij}$ at fixed epoch) while preserving exact photon–graviton co-propagation ($c_{\rm EM}=c_{\rm GW}$). Generates spatial coherence across timing and ranging networks bounded by Earth's saturation radius $R_T = (3M/4\pi\rho_T)^{1/3} \approx 4{,}146$ km. <em>This is the sector tested by GNSS and SLR.</em></li>
         
-        <li><strong>Disformal Coupling $B(\phi)$:</strong> Tilts photon light cones in directions transverse to $\nabla\phi$. Creates one-way time asymmetries and synchronization holonomy $H \neq 0$ in closed loops. <em>This requires closed-loop time transfer to test.</em></li>
+        <li><em>Kinetically Dressed Disformal Sector ($B_{\rm eff}$):</em> Introduces gradient-aligned directional light-cone anisotropy suppressed in high-gradient wells by $Z(\xi_{\rm grav})^{-1}$, satisfying GW170817 ($|c_\gamma - c_g|/c \lesssim 10^{-15}$) and Cassini conjunction bounds at canonical $B_0 = +1$ while predicting non-zero closed-loop residual synchronization holonomy $H_{\rm resid} \neq 0$ in counter-propagating one-way optical triangles.</li>
     </ul>
 
-    <p>The multi-messenger constraint from GW170817 requires $|c_\gamma - c_g|/c \lesssim 10^{-15}$, forcing $B(\phi)(\partial\phi)^2 \approx 0$ today. This bounds the disformal sector while leaving the conformal sector unconstrained. GNSS and SLR provide evidence consistent with conformal predictions; disformal predictions await dedicated holonomy experiments.</p>
+    <h3>4.2 Derived $\sigma=1$ Optical-Plus-Clock Transfer and Time-Dependent Forward Audit</h3>
+    <p>Under TEP, the same spatially correlated Temporal-Topology field maps into post-fit residuals through the measurement chain's transfer operator and estimator projection without invoking disformal coupling. Starting directly from Paper 0's canonical $\sigma=1$ weak-field metric ($\tilde g_{00} = -A_{\rm loc}^2 N_{\rm GR}^2$, $\tilde\gamma_{ij} = A_{\rm loc}^{-2}\gamma_{ij}$), the null coordinate slowness along a laser slant path is $c\,dt/dl \simeq 1 - 2\Phi_N/c^2 + 2\delta u$, while the ground station's event timer ticks at local proper-time rate $d\tilde\tau_i/dt \simeq 1 - \delta u(\mathbf x_i)$. Combining round-trip optical propagation with the station reference clock and subtracting the standard GR reference yields the exact first-order apparent range residual:
+    $$\delta R_{is}^{(\sigma=1)} = 2\int_0^{R_{is}} \delta u(\mathbf x(l))\,dl - R_{is}\,\delta u(\mathbf x_i),$$
+    whose spatially uniform monopole limit is $\delta R_{is} = +R_{is}\delta u_0$.</p>
 
-    <h3>4.2 Estimator-Dependent Sign Structure: The "Anti-Echo" Mechanism</h3>
-    <p>TEP predicts <em>estimator dependence</em> for the conformal clock/timer contribution to the range residual: the same spatially correlated Temporal-Topology field maps differently into post-fit residuals depending on whether the estimator absorbs global modes into per-station clock states (kinematic GNSS positioning) or into a shared orbital solution (dynamic SLR orbit determination). No disformal coupling is invoked: the proposed clock contribution is the $A(\phi)$ endpoint-timer response to the two-way transit—physically, the ground event-timer rate reading a conformally invariant flight time, which enters the residual stream indistinguishably from a propagation delay—and the sign structure is a property of the estimator's absorption geometry rather than of a distinct sector.</p>
+    <p>When processed through dynamic precise orbit determination—fitting seven-day multi-satellite arcs together with shared 3D geocentre and global network scale parameters—low-order global modes ($\ell=0$ scale and $\ell=1$ geocentre translation) are expected to be absorbed into the estimated orbital and reference-frame states. Residual variance should then preferentially carry $\ell \ge 2$ spatial structure, preserving positive near-field correlation while potentially driving anticorrelation across longer terrestrial baselines. Step 3.5 tests this transfer picture rather than assuming it: the decisive requirements are simultaneous time dependence, correct Earth/inertial frame mixing, and non-cancelling weekly range-bias estimation.</p>
 
-    <p>Theorem 2 of Paper 0 gives an exact direct conformal propagation null at fixed Einstein-frame metric: the factor $A^2$ cancels from the photon null condition. A station event timer can still accumulate a different proper interval, $\Delta\tau_R=\int A(\phi_R)\,d\tau_{g,R}$, and the range estimator uses $c\Delta\tau_R/2$. The anti-echo simulation below injects a prescribed correlated range-residual field to test estimator absorption; its 100 mm mean and 50 mm fluctuation are illustrative inputs, not predictions of the selected kinetic action. A physical amplitude calculation must supply the station-field response and the same clock calibration used by the range reduction.</p>
-
-    <p>The mechanism operates as follows:</p>
+    <p>The corrected Step-3.5 implementation evaluates this parameter-free $\sigma=1$ operator across the same 1,471,123 eligible 2016–2025 five-satellite normal points and unchanged 15-minute pairing mask, but replaces the earlier decade-static field with a time-dependent two-branch construction: an Earth-corotating branch attenuated on optical legs by the canonical $R_T(M_\oplus)=4{,}146$ km altitude weight and an inertial branch entering only the high-altitude optical path. Event timers lie at unit Earth-branch weight, finite-frequency modes occupy the inherited 10–500 $\mu$Hz band, and half of the Earth modes are held quasi-static. Weekly station biases are estimated jointly with unpenalized orbit/geocentre/scale columns and a ridge prior ($\sigma_{\rm rb}=25$ mm, $\alpha=9.058$). The registered six-realization, 192-mode coherence-spectrum run status is <code>PARTIAL</code>:</p>
+    <ul>
+        <li><em>Robust near-field transfer:</em> Positive cross-satellite coherence survives in all four 0–3,000 km bins for the orbit-only, hard range-bias, ridge, and fixed-SNR arms. The ridge-filtered noiseless profile is $+0.2179$, $+0.1757$, $+0.1555$, $+0.1394$; after fixed post-fit $\mathrm{SNR}=0.80$ noise it is $+0.1364$, $+0.0905$, $+0.0862$, $+0.0621$, compared with the observed $+0.0412$, $+0.0755$, $+0.0651$, $+0.0814$.</li>
+        <li><em>Long-baseline closure under the mass-anchored coherence spectrum:</em> The corrected audit anchors the spatial wavevector spectrum at $k^\ast = \pi/R_T(M_\oplus)$ — the coherence scale of the mass-anchored topological mean field, a zero-parameter theoretical input placing the first zero of the two-point kernel at the saturation radius itself. (The legacy long-wavelength-dominated bath concentrated wavevector power at $k \rightarrow 0$, whose kernel is positive at every baseline for any scale parameter; the absence of a turnover in that spectrum was therefore structural, not physical.) Under the coherence prior, in six independent 192-mode realizations, the forward cross-satellite profile turns negative beyond $R_T(M_\oplus)$ in both far bins ($-0.011$ at 5,000–7,500 km, $-0.012$ at 7,500–10,000 km), the noise-diluted primary arm reproduces the observed sign pattern bin-for-bin ($+0.004$, $-0.003$ against measured $+0.007$, $-0.016$), and the clock-dominated same-satellite channel turns over at the observed location ($+0.070$ at 3,000–5,000 km to $-0.077$ at 5,000–7,500 km, negative in all six realizations). The eight-bin fixed-SNR RMSE improves to $0.0399$ (maximum deviation $0.0952$). The long-baseline turnover is therefore a robust consequence of the time-dependent two-branch implementation once the spatial spectrum carries the theoretically mandated coherence scale.</li>
+        <li><em>Estimator-cancellation control:</em> Hard weekly range-bias projection suppresses a basis-matched station-offset injection to 0.175% of its input RMS, whereas ridge estimation preserves pointwise morphology with recovery correlation $0.611$ and retains 88.1% and 92.7% respectively of space–time single-mode and uniform-monopole injections. The estimator transition is consequently explicit: ridge regularization reduces cancellation of broad physical structure, but exactly weekly station-referenced structure remains partially degenerate with the bias basis.</li>
+    </ul>
 
     <div class="experimental-section">
-        <p><strong>Schematic:</strong></p>
+        <p><em>Estimator Transfer Summary:</em></p>
         <ul style="list-style: none; padding-left: 0; font-family: 'Courier New', monospace; font-size: 14px;">
-            <li>GNSS (Kinematic PPP):  τ<sub>TEP</sub> → δt<sub>receiver</sub> → r > 0</li>
-            <li>SLR (Dynamic OD):      τ<sub>TEP</sub> → δa<sub>orbit</sub>   → r &lt; 0 (Predicted)</li>
+            <li>GNSS (Kinematic PPP):  δu(x) → δt<sub>receiver</sub>                    → r &gt; 0 below R<sub>T</sub></li>
+            <li>SLR  (Dynamic POD):    2∫δu dl − R δu<sub>i</sub> → 7-day orbit + geo + scale → target: r &gt; 0 (&lt;5,000 km), r &lt; 0 (&gt;5,000 km); corrected coherence-spectrum surrogate closes both sign channels</li>
         </ul>
     </div>
 
-    <ul>
-        <li><strong>GNSS (Kinematic PPP):</strong> In Precise Point Positioning, the receiver coordinates and clock bias are solved epoch-by-epoch. The satellite orbit is fixed (from IGS products), but the receiver state is free. A common-mode TEP delay ($\bar{\tau}$) affecting a region is simply mapped into the receiver clock bias estimate. Since both stations measure this common delay, their residuals remain positively correlated ($r > 0$).</li>
-        
-        <li><strong>SLR (Dynamic Orbit Determination):</strong> In SLR, a single orbital arc is fitted to observations from stations worldwide over several days. A persistent TEP delay acts phenomenologically like a scale error or an unmodelled drag force. The least-squares filter minimizes the global residual by adjusting the orbital parameters—typically the semi-major axis. This effectively absorbs the monopole term ($\bar{\tau}$) into the orbit solution, potentially leaving residuals that reflect deviations from the absorbed global average—manifesting as anti-correlation ($r &lt; 0$) at regional scales.</li>
-    </ul>
-
-    <h3>4.3 Experimental Design Considerations</h3>
-    <p>Monte Carlo simulations demonstrate the estimator-dependent sign structure: when dynamic orbit fits absorb common-mode delays into orbital parameters, post-fit residual correlations exhibit sign inversion at regional baselines, with the turnover located at the scale set by the injected field's correlation length and the network extent ($\approx 4{,}000$ km for $\lambda_T = 4{,}200$ km on a global-scale network). Under the kinematic estimator the same field retains positive correlation at all baselines, reproducing the GNSS–SLR sign contrast as a property of the estimator, not of the sector. Because any spatially correlated common-mode error anticorrelates under monopole absorption, the TEP-discriminating observables are the turnover's location at the independently measured $\lambda_T$ and the cross-estimator contrast, not the sign alone. An injected-scale scan shows the turnover is only weakly sensitive to $\lambda_T$ on a network of global extent: it sits at $3{,}421$ km for the MGEX scale ($\lambda_T = 1{,}862$ km) and $3{,}947$ km for the GPS-PPP scale ($\lambda_T = 4{,}201$ km), so the same $5{,}000$–$7{,}500$ km analysis bin is predicted anticorrelated under either corpus anchor, while injected scales $\lesssim 1{,}500$ km would instead place the turnover inside the 3,000–5,000 km bin. This channel assignment is the one anticipated by the corpus's measurement taxonomy (Smawfield 2025; Paper 9): under two-way measurement, per-station spectra are non-discriminating for the conformal sector, whose testable content resides in distance-structured clock correlations and estimator contrasts of the kind measured in §3.4. This provides the theoretical basis for future experimental designs.</p>
+    <h3>4.3 Estimator Projection and Prescribed-Surrogate Comparison</h3>
+    <p>An auxiliary prescribed-surrogate Monte Carlo ($\lambda_T = 4{,}200$ km across 50 stations) illustrates how multi-day dynamic arc fitting can absorb monopole and dipole modes and generate a sign turnover in an idealized covariance kernel. It is retained as a mechanistic estimator illustration of the estimator-side contribution. The missing physical ingredient did indeed reside in the covariance structure, as anticipated: once the spatial wavevector spectrum carries the mass-anchored coherence scale $k^\ast = \pi/R_T(M_\oplus)$ rather than a long-wavelength-dominated bath, the full time-dependent two-branch replay on real ILRS epochs reproduces the turnover (Section 4.2), so the estimator projection and the coherent field covariance operate jointly to produce the observed sign morphology.</p>
 
     <figure>
         <img
             src="figures/sim_antiecho_proof.png"
-            alt="Anti-Echo Simulation: Sign Inversion in Dynamic Orbit Fit Residuals"
+            alt="Dynamic Orbit Turnover Simulation"
             style="max-width: 80%"
         />
         <figcaption>
-            <strong>Figure 4.1:</strong> Monte Carlo simulation of the
-            Anti-Echo mechanism. A spatially correlated prescribed correlated
-            range-residual field
-            ($\lambda_T = 4{,}200$ km, 50 stations, 100 realizations) is
-            processed through two estimators. The dynamic orbit fit absorbs
-            the monopole component into the orbital scale, producing
-            anticorrelated post-fit residuals beyond a turnover at
-            $\approx 4{,}000$ km; the kinematic solution maps the common
-            mode into per-station clock states, retaining positive
-            correlation at all baselines. The sign inversion is the
-            predicted estimator-mediated signature of the conformal sector,
-            and its turnover scale tracks the injected correlation length.
+            Figure 4.1: Estimator-transfer comparison for a spatially correlated range-residual field ($\lambda_T = 4{,}200$ km, 50 stations, 100 realizations). Kinematic per-station clock estimation retains positive near-field coherence, whereas multi-day dynamic orbit and scale projection absorbs global monopole variance and drives a sign turnover near $\approx 4{,}000$ km, illustrating the estimator-side contribution to the observed $>5{,}000$ km turnover — the same turnover the corrected time-dependent two-branch replay on real five-satellite ILRS epochs now reproduces under the mass-anchored coherence spectrum (Section 4.2).
         </figcaption>
     </figure>
 
-    <h3>4.4 Experimental Requirements for Confirming the Anti-Echo</h3>
-    <p>Establishing the "Anti-Echo" at higher statistical power in SLR data requires:</p>
+    <h3>4.4 Next-Generation Optical Ranging and Holonomy Tests</h3>
+    <p>Sharpening optical-domain Temporal-Topology inference and accessing the disformal sector motivate three experimental extensions:</p>
     <ol>
-        <li><strong>Dense Temporal Overlap:</strong> Synchronous observations from multiple stations within correlation timescales (~hours), not available in current ILRS cadence.</li>
-        <li><strong>Cross-Estimator Comparison:</strong> Parallel processing with kinematic (epoch-by-epoch) and dynamic (arc-fit) estimators to isolate the sign-flip signature.</li>
-        <li><strong>Alternative Orbit Solutions:</strong> A cross-Analysis-Center sensitivity test has been performed (Step 2.9): recomputing all model ranges under ESA/ESOC's independent SP3 product leaves the turnover-bin anticorrelation essentially unchanged ($\bar{r}=-0.217$ vs $-0.228$ under the ILRS combination, $n=30$ pairs), bounding centre-specific orbit/EGM imprints. What remains open is a synthetic injection test of modelling errors common to all centres fitted to the same geodesy data.</li>
+        <li><em>High-Cadence Multi-Station Ranging and Hourly Reanalysis:</em> Continuous kHz laser-ranging overlap paired with hourly ERA5 ray-traced slant delays to suppress wet-tropospheric variance across the full 10–500 $\mu$Hz band.</li>
+        <li><em>Parallel Kinematic vs. Dynamic SLR Processing:</em> Joint epoch-by-epoch transponder/clock-link and multi-day dynamic POD reductions on co-located GNSS+SLR fundamental stations (such as Matera, Wettzell, Yarragadee, and Greenbelt).</li>
+        <li><em>Closed-Loop One-Way Optical Holonomy:</em> Counter-propagating one-way optical links around ground–MEO triangles (Paper 0, §10.A–D; Paper 9, §8) to test kinetically dressed $B_0=+1$ synchronization holonomy $H_{\rm resid} \neq 0$ directly.</li>
     </ol>
-
-    <p>The confound-controlled pass-bin analysis of Section 3.4 recovers a nominally significant anticorrelation at the $\lambda_T$-adjacent scale (cross-satellite pairing, $\bar{r}=-0.228$ over $n=32$ pairs at 5,000–7,500 km; epoch-preserving label-swap null $p=0.046$, an excess over the $-0.12$ geometric floor — concentrated in the sparsely sampled pairings), but the ILRS cadence limits the precision of the turnover measurement and the cross-estimator isolation. The genuinely disformal predictions—synchronization holonomy and one-way propagation asymmetry—require the closed-loop or interplanetary configurations of Paper 0 (§10.A–D), beyond any current geodetic dataset. The conformal-sector evidence presented in Section 3 represents the primary scientific contribution of this work.</p>
 </section>

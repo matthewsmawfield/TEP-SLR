@@ -1,8 +1,8 @@
-[11:51:55] [INFO] Starting Step 2.5: Enhanced Manuscript Figures
-[11:51:55] [INFO] Generating enhanced phase alignment figure (Figure 3.1)
-[11:51:55] [INFO] Loaded 297 station pairs
-[11:51:56] [SUCCESS] Saved /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/results/figures/slr_phase_alignment_decay.png
-[11:51:56] [INFO] Generating elevation coherence figure (Figure 3.2)
-[11:51:56] [INFO] Loaded 2 range bins from MWPC analysis
-[11:51:56] [SUCCESS] Saved /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/results/figures/slr_residual_vs_elevation_full.png
-[11:51:56] [SUCCESS] All enhanced figures generated successfully
+[15:17:46] [INFO] Starting Step 2.5: Enhanced Manuscript Figures
+[15:17:46] [INFO] Generating enhanced phase alignment figure (Figure 3.1)
+[15:17:46] [INFO] Loaded 1070 station pairs
+[15:17:46] [SUCCESS] Saved /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/results/figures/slr_phase_alignment_decay.png
+[15:17:46] [INFO] Generating elevation coherence figure (Figure 3.2)
+[15:17:46] [INFO] Loaded 5 range bins from MWPC analysis
+[15:17:46] [SUCCESS] Saved /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-SLR/results/figures/slr_residual_vs_elevation_full.png
+[15:17:46] [SUCCESS] All enhanced figures generated successfully
