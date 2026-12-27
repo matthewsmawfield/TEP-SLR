@@ -1,5 +1,4 @@
-v0.8 (Mombasa) — 15 December 2026 — Cross-satellite common-mode control, weekly station range-bias diagnostic, and optical-propagation verification
+v0.9 (Mombasa) — 27 December 2026 — Unified screening terminology and equation formatting
 
-- Added the cross-satellite differential common-mode control across LAGEOS-1 and LAGEOS-2, showing that inter-satellite subtraction preserves the distance-structured anti-echo correlation rather than collapsing it
-- Added the Earth-centered Earth-fixed and weekly per-station range-bias orbit diagnostic across the 0 to 5,000 km baseline span, bounding geodetic reference-frame and station-bias leakage
-- Completed the real-epoch optical-propagation forward evaluation with matched pilot and quadrature verification controls, and aligned theoretical terminology with the standalone chronometric formulation
+- Aligned scalar-sector mechanism discussion and cross-paper references with Paper 0 (Jakarta), Paper 17 (Lucknow), and Paper 33 (Pune).
+- Streamlined manuscript prose and standardized equation boxing and sequential numbering.

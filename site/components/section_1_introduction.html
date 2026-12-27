@@ -1,127 +1,127 @@
 <section id="introduction">
-    <h2>1. Introduction</h2>
+ <h2>1. Introduction</h2>
 
-    <h3>1.1 The Necessity of Independent Testing</h3>
-    <p>
-        The Temporal Equivalence Principle (TEP) posits that proper time is a
-        dynamical field governed, in its conformal sector, by
-        $A(\phi) = \exp(\beta_A\phi/M_{\text{Pl}})$,
-        producing distance-structured clock-network covariance and
-        optical-domain correlation structure. Closed-loop synchronization
-        holonomy belongs to the disformal or otherwise non-exact transport
-        sector, not to the pure conformal covariance tested here.
-        Previous analyses of the GNSS network
-        (Smawfield 2025b, 2025c, 2025d; Papers 1-3) identified a persistent
-        correlation structure with Temporal Topology correlation length $\lambda_T \approx 4,000$ km,
-        providing evidence consistent with TEP's conformal-sector phenomenology.
-        While robust across processing centers (CODE, IGS, ESA; $R^2 =
-        0.92-0.97$), temporally stable over 25 years, and present in raw RINEX
-        observations, these findings relied on a single geodetic technique:
-        one-way microwave transmission to active ground clocks.
-    </p>
+ <h3>1.1 The Necessity of Independent Testing</h3>
+ <p>
+ The Temporal Equivalence Principle (TEP) posits that proper time is a
+ dynamical field governed, in its conformal sector, by
+ $A(\phi) = \exp(\beta_A\phi/M_{\text{Pl}})$,
+ producing distance-structured clock-network covariance and
+ optical-domain correlation structure. Closed-loop synchronization
+ holonomy belongs to the disformal or otherwise non-exact transport
+ sector, not to the pure conformal covariance tested here.
+ Previous analyses of the GNSS network
+ (Smawfield 2025b, 2025c, 2025d; Papers 1-3) identified a persistent
+ correlation structure with Temporal Topology correlation length $\lambda_T \approx 4,000$ km,
+ providing evidence consistent with TEP's conformal-sector phenomenology.
+ While robust across processing centers (CODE, IGS, ESA; $R^2 =
+ 0.92-0.97$), temporally stable over 25 years, and present in raw RINEX
+ observations, these findings relied on a single geodetic technique:
+ one-way microwave transmission to active ground clocks.
+ </p>
 
 <!-- include: screening_projection_notice.html -->
 
 
-    <p>
-        This reliance leaves open a critical counter-hypothesis: that the signal
-        arises from subtle couplings in receiver electronics (e.g., thermal
-        responses), clock steering algorithms, ionospheric modeling errors
-        specific to the microwave L-band, or pervasive "colored noise" (flicker
-        noise) often treated as irreducible station systematics. To
-        independently test this "clock artifact" hypothesis, the conformal
-        sector predictions must be sought in a system whose space segment
-        carries no onboard clocks and no microwave propagation. This study addresses this challenge by
-        analyzing 11 years (2015–2025) of Satellite Laser Ranging (SLR) data
-        from the LAGEOS-1 and LAGEOS-2 missions. Unlike GNSS, SLR relies on
-        two-way optical pulses reflected off passive retroreflectors. The
-        "clock" is a ground-based event timer, and the observable is the pure
-        round-trip time of flight. If the TEP signal represents a fundamental
-        Temporal-Topology response, it is
-        expected to manifest in these optical residuals—potentially offering a
-        physical origin for the persistent "flicker noise" floor and scale
-        drifts observed in geodetic time series.
-    </p>
+ <p>
+ This reliance leaves open a critical counter-hypothesis: that the signal
+ arises from subtle couplings in receiver electronics (e.g., thermal
+ responses), clock steering algorithms, ionospheric modeling errors
+ specific to the microwave L-band, or pervasive "colored noise" (flicker
+ noise) often treated as irreducible station systematics. To
+ independently test this "clock artifact" hypothesis, the conformal
+ sector predictions must be sought in a system whose space segment
+ carries no onboard clocks and no microwave propagation. This study addresses this challenge by
+ analyzing 11 years (2015–2025) of Satellite Laser Ranging (SLR) data
+ from the LAGEOS-1 and LAGEOS-2 missions. Unlike GNSS, SLR relies on
+ two-way optical pulses reflected off passive retroreflectors. The
+ "clock" is a ground-based event timer, and the observable is the pure
+ round-trip time of flight. If the TEP signal represents a fundamental
+ Temporal-Topology response, it is
+ expected to manifest in these optical residuals—potentially offering a
+ physical origin for the persistent "flicker noise" floor and scale
+ drifts observed in geodetic time series.
+ </p>
 
-    <p>The distance-structured phase correlation analyzed in the SLR network is governed by the same common environment-dependent Temporal-Topology response as the microwave GNSS networks. By probing the geometric saturation scale through two-way optical ranging, this analysis directly tests the continuous macroscopic flattening of the Temporal Topology in Earth's local potential well.</p>
+ <p>The distance-structured phase correlation analyzed in the SLR network is governed by the same common environment-dependent Temporal-Topology response as the microwave GNSS networks. By probing the geometric saturation scale through two-way optical ranging, this analysis directly tests the continuous macroscopic flattening of the Temporal Topology in Earth's local potential well.</p>
 
-    <h3>1.2 TEP's Two Sectors: Conformal vs. Disformal</h3>
-    <p>
-        The TEP framework (Smawfield 2025a; Paper 0) distinguishes two
-        physically distinct sectors with different observational signatures:
-    </p>
+ <h3>1.2 TEP's Two Sectors: Conformal vs. Disformal</h3>
+ <p>
+ The TEP framework (Smawfield 2025a; Paper 0) distinguishes two
+ physically distinct sectors with different observational signatures:
+ </p>
 
-    <div class="experimental-section">
-        <h4>Conformal Sector (Clock-Rate and Reciprocal Optical Modulation)</h4>
-        <p>
-            <em>Coupling:</em> Under Causal Area Reciprocity ($\sigma=1$), the local conformal factor $A_{\rm loc}(u_{\rm grav}) = \exp(\beta_A u_{\rm grav})$ modulates proper time rates ($\mathrm{d}\tilde{\tau}/\mathrm{d}t \propto A_{\rm loc}$) and reciprocal spatial rulers ($\tilde{\gamma}_{ij} = A_{\rm loc}^{-2}\gamma_{ij}$ at fixed epoch), yielding the first-order two-way optical-plus-clock range response $\delta R_{is}^{(\sigma=1)} = 2\int_0^{R_{is}}\delta u\,dl - R_{is}\delta u_i$.
-        </p>
-        <p>
-            <em>Observable:</em> Spatial correlations in clock frequencies and two-way laser-ranging residuals with characteristic saturation radius $R_T = (3M/4\pi\rho_T)^{1/3} \approx 4{,}150$ km for Earth, set by the continuous macroscopic profile of the Temporal Topology.
-        </p>
-        <p>
-            <em>Constraint Status:</em>
-            <em>Identically satisfies photon–graviton co-propagation ($c_{\rm EM}=c_{\rm GW}$) via the shared foliated wave operator; static radial gradients are kinetically screened at $y_{\rm tb}(g_\oplus)\sim 10^{-7}$ across terrestrial and Solar-System scales.</em>
-        </p>
-        <p>
-            <em>GNSS Evidence (Smawfield 2025b,c,d; Papers 1–3):</em>
-            Supported by distance-structured correlations ($\lambda_T = 4{,}201 \pm 1{,}967$ km), orbital velocity coupling ($r = -0.888$, $5.1\sigma$), and an annual-phase direction near Earth's aphelion velocity tangent; the directed CMB-apex template is anti-phase rather than a detected rest frame.
-        </p>
-    </div>
+ <div class="experimental-section">
+ <h4>Conformal Sector (Clock-Rate and Reciprocal Optical Modulation)</h4>
+ <p>
+ <em>Coupling:</em> Under Causal Area Reciprocity ($\sigma=1$), the local conformal factor $A_{\rm loc}(u_{\rm grav}) = \exp(\beta_A u_{\rm grav})$ modulates proper time rates ($\mathrm{d}\tilde{\tau}/\mathrm{d}t \propto A_{\rm loc}$) and reciprocal spatial rulers ($\tilde{\gamma}_{ij} = A_{\rm loc}^{-2}\gamma_{ij}$ at fixed epoch), yielding the first-order two-way optical-plus-clock range response $\delta R_{is}^{(\sigma=1)} = 2\int_0^{R_{is}}\delta u\,dl - R_{is}\delta u_i$.
+ </p>
+ <p>
+ <em>Observable:</em> Spatial correlations in clock frequencies and two-way laser-ranging residuals with characteristic saturation radius $R_T = (3M/4\pi\rho_T)^{1/3} \approx 4{,}150$ km for Earth, set by the continuous macroscopic profile of the Temporal Topology.
+ </p>
+ <p>
+ <em>Constraint Status:</em>
+ <em>Identically satisfies photon–graviton co-propagation ($c_{\rm EM}=c_{\rm GW}$) via the shared foliated wave operator; static radial gradients are kinetically screened at $y_{\rm tb}(g_\oplus)\sim 10^{-7}$ across terrestrial and Solar-System scales.</em>
+ </p>
+ <p>
+ <em>GNSS Evidence (Smawfield 2025b,c,d; Papers 1–3):</em>
+ Supported by distance-structured correlations ($\lambda_T = 4{,}201 \pm 1{,}967$ km), orbital velocity coupling ($r = -0.888$, $5.1\sigma$), and an annual-phase direction near Earth's aphelion velocity tangent; the directed CMB-apex template is anti-phase rather than a detected rest frame.
+ </p>
+ </div>
 
-    <div class="experimental-section">
-        <h4>Disformal Sector (Synchronization Holonomy)</h4>
-        <p>
-            <em>Coupling:</em> The kinetically dressed disformal term $B_{\rm eff}(\phi,\xi_{\rm grav})\bigl[\nabla_\mu\phi\nabla_\nu\phi-(U\cdot\nabla\phi)^2U_\mu U_\nu\bigr]$ introduces directional light-cone anisotropy along spatial field gradients, creating path-dependent one-way time asymmetries.
-        </p>
-        <p>
-            <em>Observable:</em> Residual synchronization holonomy $H_{\rm resid} = \oint_C (\tilde{\sigma} - \sigma_{\rm GR}) \neq 0$ in counter-propagating closed-loop one-way time transfer after GR subtraction.
-        </p>
-        <p>
-            <em>Constraint Status:</em>
-            <em>Kinetically dressed by $Z(\xi_{\rm grav})^{-1}$:</em> multi-messenger speed bounds from GW170817 ($|c_\gamma - c_g|/c \lesssim 10^{-15}$) and Cassini conjunction timing are automatically satisfied at canonical $B_0 = +1$ while preserving exact $\sigma=1$ conformal co-propagation.
-        </p>
-        <p>
-            <em>GNSS Evidence:</em> <em>Untested</em> (requires dedicated closed-loop one-way holonomy links).
-        </p>
-    </div>
+ <div class="experimental-section">
+ <h4>Disformal Sector (Synchronization Holonomy)</h4>
+ <p>
+ <em>Coupling:</em> The kinetically dressed disformal term $B_{\rm eff}(\phi,\xi_{\rm grav})\bigl[\nabla_\mu\phi\nabla_\nu\phi-(U\cdot\nabla\phi)^2U_\mu U_\nu\bigr]$ introduces directional light-cone anisotropy along spatial field gradients, creating path-dependent one-way time asymmetries.
+ </p>
+ <p>
+ <em>Observable:</em> Residual synchronization holonomy $H_{\rm resid} = \oint_C (\tilde{\sigma} - \sigma_{\rm GR}) \neq 0$ in counter-propagating closed-loop one-way time transfer after GR subtraction.
+ </p>
+ <p>
+ <em>Constraint Status:</em>
+ <em>Kinetically dressed by $Z(\xi_{\rm grav})^{-1}$:</em> multi-messenger speed bounds from GW170817 ($|c_\gamma - c_g|/c \lesssim 10^{-15}$) and Cassini conjunction timing are automatically satisfied at canonical $B_0 = +1$ while preserving exact $\sigma=1$ conformal co-propagation.
+ </p>
+ <p>
+ <em>GNSS Evidence:</em> <em>Untested</em> (requires dedicated closed-loop one-way holonomy links).
+ </p>
+ </div>
 
-    <h3>1.3 SLR Predictions: Conformal Sector Only</h3>
+ <h3>1.3 SLR Predictions: Conformal Sector Only</h3>
 
-    <div
-        class="scope-statement"
-        style="
-            background: #f5f5f5;
-            padding: 1em;
-            margin: 1em 0;
-            border-left: 4px solid #5e35b1;
-        "
-    >
-        <p>
-            <em>Scope of This Analysis:</em> This paper tests TEP's conformal-sector predictions in two-way optical ranging. The sparse ILRS network (46 stations) and round-trip measurement geometry do not provide the counter-propagating closed-loop one-way topology required to measure disformal synchronization holonomy. Instead, two-way laser ranging tests the canonical $\sigma=1$ optical-plus-clock transfer operator and its estimator-filtered spatial correlation profile across Earth's saturation radius $R_T(M_\oplus)\approx 4{,}146$ km.
-        </p>
-    </div>
+ <div
+ class="scope-statement"
+ style="
+ background: #f5f5f5;
+ padding: 1em;
+ margin: 1em 0;
+ border-left: 4px solid #5e35b1;
+ "
+ >
+ <p>
+ <em>Scope of This Analysis:</em> This paper tests TEP's conformal-sector predictions in two-way optical ranging. The sparse ILRS network (46 stations) and round-trip measurement geometry do not provide the counter-propagating closed-loop one-way topology required to measure disformal synchronization holonomy. Instead, two-way laser ranging tests the canonical $\sigma=1$ optical-plus-clock transfer operator and its estimator-filtered spatial correlation profile across Earth's saturation radius $R_T(M_\oplus)\approx 4{,}146$ km.
+ </p>
+ </div>
 
-    <p>The Temporal Topology response makes four testable predictions for SLR:</p>
-    <ol>
-        <li>
-            <em>Path Dependence:</em> Because Earth's static radial scalar gradient is kinetically screened at $y_{\rm tb}(g_\oplus)\sim 10^{-7}$ across LAGEOS altitudes, elevation-dependent lag-1 decoherence monitors airmass-correlated tropospheric variance rather than an unscreened static radial scalar halo.
-            <em>Observed: long-minus-short lag-1 contrast $\Delta = -0.088$ (95% CI: $-0.175$ to $-0.004$, §3.2), matching airmass-scaled synoptic tropospheric variance confirmed by native 6-hourly NCEP pressure coherence (§3.3.2).</em>
-        </li>
-        <li>
-            <em>Spectral Structure:</em> Single-station residuals sample low-frequency variations in the inherited TEP band ($10\text{--}500\,\mu\text{Hz}$) alongside coloured geodetic and meteorological noise.
-            <em>Observed: a $10.12\times$ band/broadband ratio on resampled station series (§3.3) and $3.03\times$ on real-epoch Lomb–Scargle (exceeding white noise at $4.35$ and $1.05$), sitting inside conventional red-noise surrogates (AR(1) $5.04$, flicker $10.21$, matched power law $9.55$, random walk $15.71$) and bounding monopole excursions to $|\delta u_0| &lt; 1.82\times 10^{-8}$ under $\delta R = +R\,\delta u_0$ (§3.3.1).</em>
-        </li>
-        <li>
-            <em>Frequency Independence:</em> Conformal metric coupling is achromatic; optical (SLR, $\sim 564$ THz) and microwave (GNSS, $\sim 1.2\text{--}1.6$ GHz) networks probe the same terrestrial saturation scale $R_T(M_\oplus)\approx 4{,}146$ km without $1/f^2$ plasma dispersion (§5.1).
-        </li>
-        <li>
-            <em>Spatial Coherence and Saturation Turnover:</em> Contemporaneous inter-station residuals across independent satellite arcs should exhibit positive near-field spatial coherence below $R_T(M_\oplus)\approx 4{,}146$ km followed by estimator-filtered turnover into long-baseline anticorrelation once seven-day orbit, geocentre, and global scale parameters absorb low-order global modes.
-            <em>Observed: same-satellite 15-minute pairings ($N=593$) decay smoothly from $+0.413$ (0–500 km) to $-0.069$ (7,500–10,000 km), while confound-controlled cross-satellite pairings ($N=830$) remain positive across all five bins below 5,000 km ($+0.041$ to $+0.082$, circular-shift $p=5.0\times 10^{-4}$ to $1.5\times 10^{-3}$ across 500–5,000 km) and turn over beyond $R_T(M_\oplus)$ to $+0.007$ (5,000–7,500 km, label-swap $z=-2.40$), $-0.016$ (7,500–10,000 km, $z=-4.87$), and $-0.019$ (10,000–15,000 km, $z=-2.77$; combined $>5{,}000$ km turnover $z=-5.80$), the corrected Step-3.5 time-dependent two-branch audit — its spatial spectrum anchored at the mass-anchored coherence scale $k^\ast = \pi/R_T(M_\oplus)$ — reproduces both the positive near-field channel and the negative long-baseline turnover under the real observing mask (§§3.4 and 4.2).</em>
-        </li>
-    </ol>
+ <p>The Temporal Topology response makes four testable predictions for SLR:</p>
+ <ol>
+ <li>
+ <em>Path Dependence:</em> Because Earth's static radial scalar gradient is kinetically screened at $y_{\rm tb}(g_\oplus)\sim 10^{-7}$ across LAGEOS altitudes, elevation-dependent lag-1 decoherence monitors airmass-correlated tropospheric variance rather than an unscreened static radial scalar halo.
+ <em>Observed: long-minus-short lag-1 contrast $\Delta = -0.088$ (95% CI: $-0.175$ to $-0.004$, §3.2), matching airmass-scaled synoptic tropospheric variance confirmed by native 6-hourly NCEP pressure coherence (§3.3.2).</em>
+ </li>
+ <li>
+ <em>Spectral Structure:</em> Single-station residuals sample low-frequency variations in the inherited TEP band ($10\text{--}500\,\mu\text{Hz}$) alongside coloured geodetic and meteorological noise.
+ <em>Observed: a $10.12\times$ band/broadband ratio on resampled station series (§3.3) and $3.03\times$ on real-epoch Lomb–Scargle (exceeding white noise at $4.35$ and $1.05$), sitting inside conventional red-noise surrogates (AR(1) $5.04$, flicker $10.21$, matched power law $9.55$, random walk $15.71$) and bounding monopole excursions to $|\delta u_0| &lt; 1.82\times 10^{-8}$ under $\delta R = +R\,\delta u_0$ (§3.3.1).</em>
+ </li>
+ <li>
+ <em>Frequency Independence:</em> Conformal metric coupling is achromatic; optical (SLR, $\sim 564$ THz) and microwave (GNSS, $\sim 1.2\text{--}1.6$ GHz) networks probe the same terrestrial saturation scale $R_T(M_\oplus)\approx 4{,}146$ km without $1/f^2$ plasma dispersion (§5.1).
+ </li>
+ <li>
+ <em>Spatial Coherence and Saturation Turnover:</em> Contemporaneous inter-station residuals across independent satellite arcs should exhibit positive near-field spatial coherence below $R_T(M_\oplus)\approx 4{,}146$ km followed by estimator-filtered turnover into long-baseline anticorrelation once seven-day orbit, geocentre, and global scale parameters absorb low-order global modes.
+ <em>Observed: same-satellite 15-minute pairings ($N=593$) decay smoothly from $+0.413$ (0–500 km) to $-0.069$ (7,500–10,000 km), while confound-controlled cross-satellite pairings ($N=830$) remain positive across all five bins below 5,000 km ($+0.041$ to $+0.082$, circular-shift $p=5.0\times 10^{-4}$ to $1.5\times 10^{-3}$ across 500–5,000 km) and turn over beyond $R_T(M_\oplus)$ to $+0.007$ (5,000–7,500 km, label-swap $z=-2.40$), $-0.016$ (7,500–10,000 km, $z=-4.87$), and $-0.019$ (10,000–15,000 km, $z=-2.77$; combined $>5{,}000$ km turnover $z=-5.80$), the Step-3.5 time-dependent two-branch audit — its spatial spectrum anchored at the mass-anchored coherence scale $k^\ast = \pi/R_T(M_\oplus)$ — reproduces both the positive near-field channel and the negative long-baseline turnover under the real observing mask (§§3.4 and 4.2).</em>
+ </li>
+ </ol>
 
-    <p>
-        <em>What This Paper Does Not Test:</em> The disformal sector's defining observables—closed-loop synchronization holonomy $H_{\rm resid}$ and one-way propagation asymmetry—require counter-propagating one-way links as formulated in Smawfield (2025a; Paper 0, §10.A–D). The positive-to-negative spatial turnover analyzed here arises strictly from the conformal $\sigma=1$ optical-plus-clock range operator filtered through seven-day dynamic orbit, geocentre, and scale estimation and invokes no disformal coupling.
-    </p>
+ <p>
+ <em>What This Paper Does Not Test:</em> The disformal sector's defining observables—closed-loop synchronization holonomy $H_{\rm resid}$ and one-way propagation asymmetry—require counter-propagating one-way links as formulated in Smawfield (2025a; Paper 0, §10.A–D). The positive-to-negative spatial turnover analyzed here arises strictly from the conformal $\sigma=1$ optical-plus-clock range operator filtered through seven-day dynamic orbit, geocentre, and scale estimation and invokes no disformal coupling.
+ </p>
 </section>

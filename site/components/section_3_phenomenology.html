@@ -1,98 +1,98 @@
 <section id="phenomenology">
-    <h2>3. Conformal Sector Assessment</h2>
+ <h2>3. Conformal Sector Assessment</h2>
 
-    <p>
-        Four conformal-sector diagnostics are evaluated across the 11-year LAGEOS
-        dataset below: characterizing the residual noise floor (§3.1), monitoring
-        path-length-dependent tropospheric decoherence as a propagation systematic
-        control (§3.2), establishing a sampling-matched spectral bound on in-band
-        ground-timer excursions (§3.3), and testing confound-controlled
-        cross-satellite inter-station correlations (§3.4).
-    </p>
+ <p>
+ Four conformal-sector diagnostics are evaluated across the 11-year LAGEOS
+ dataset below: characterizing the residual noise floor (§3.1), monitoring
+ path-length-dependent tropospheric decoherence as a propagation systematic
+ control (§3.2), establishing a sampling-matched spectral bound on in-band
+ ground-timer excursions (§3.3), and testing confound-controlled
+ cross-satellite inter-station correlations (§3.4).
+ </p>
 
-    <h3>3.1 Data Characterization: The Noise Floor</h3>
-    <p>
-        The five-satellite SLR residuals exhibit a tightly bounded distribution once 12-point IERS Lagrange SP3 orbit interpolation, spacecraft center-of-mass offsets, two-way rotating-frame light-time, ILRS monument-to-SRP eccentricities, and NCEP-augmented 532 nm optical tropospheric delay are applied. Within the primary coherence subset ($N=1{,}473{,}119$, $|\Delta\rho|&lt;0.5$ m, representing 98.62% of all 1,493,694 observations across 46 stations), the overall residual standard deviation is $75.2$ mm, with satellite-level RMS values of $61.5$ mm (LAGEOS-1), $59.6$ mm (LAGEOS-2), $66.4$ mm (Etalon-1), $71.9$ mm (Etalon-2), and $153.0$ mm (LARES). In conventional geodetic processing, residual variance at this level is modeled as empirical flicker ($1/f$) or common-mode noise (Williams et al., 2004); TEP predicts spatially structured coherence within this floor at Earth's saturation scale $R_T(M_\oplus)\approx 4{,}146$ km.
-    </p>
+ <h3>3.1 Data Characterization: The Noise Floor</h3>
+ <p>
+ The five-satellite SLR residuals exhibit a tightly bounded distribution once 12-point IERS Lagrange SP3 orbit interpolation, spacecraft center-of-mass offsets, two-way rotating-frame light-time, ILRS monument-to-SRP eccentricities, and NCEP-augmented 532 nm optical tropospheric delay are applied. Within the primary coherence subset ($N=1{,}473{,}119$, $|\Delta\rho|&lt;0.5$ m, representing 98.62% of all 1,493,694 observations across 46 stations), the overall residual standard deviation is $75.2$ mm, with satellite-level RMS values of $61.5$ mm (LAGEOS-1), $59.6$ mm (LAGEOS-2), $66.4$ mm (Etalon-1), $71.9$ mm (Etalon-2), and $153.0$ mm (LARES). In conventional geodetic processing, residual variance at this level is modeled as empirical flicker ($1/f$) or common-mode noise (Williams et al., 2004); TEP predicts spatially structured coherence within this floor at Earth's saturation scale $R_T(M_\oplus)\approx 4{,}146$ km.
+ </p>
 
-    <h3>3.2 Range-Dependent Coherence: Propagation Systematics Monitor</h3>
-    <p>
-        To separate elevation-dependent atmospheric variance from Temporal-Topology spatial coherence, a gap-aware lag-1 autocorrelation statistic was evaluated between successive 5-minute station-debiased residual means (excluding gaps exceeding 450 s) across slant-range regimes:
-    </p>
+ <h3>3.2 Range-Dependent Coherence: Propagation Systematics Monitor</h3>
+ <p>
+ To separate elevation-dependent atmospheric variance from Temporal-Topology spatial coherence, a gap-aware lag-1 autocorrelation statistic was evaluated between successive 5-minute station-debiased residual means (excluding gaps exceeding 450 s) across slant-range regimes:
+ </p>
 
-    <ul>
-        <li>
-            <em>Shorter slant path ($\lesssim 6{,}500$ km):</em> mean lag-1 $\approx +0.433$ (95% CI: $0.396$ to $0.472$; $N=44$ shared stations).
-        </li>
-        <li>
-            <em>Longer slant path ($\gtrsim 8{,}000$ km):</em> mean lag-1 $\approx +0.346$ (95% CI: $0.272$ to $0.420$; $N=44$ shared stations).
-        </li>
-    </ul>
+ <ul>
+ <li>
+ <em>Shorter slant path ($\lesssim 6{,}500$ km):</em> mean lag-1 $\approx +0.433$ (95% CI: $0.396$ to $0.472$; $N=44$ shared stations).
+ </li>
+ <li>
+ <em>Longer slant path ($\gtrsim 8{,}000$ km):</em> mean lag-1 $\approx +0.346$ (95% CI: $0.272$ to $0.420$; $N=44$ shared stations).
+ </li>
+ </ul>
 
-    <p>
-        Under the primary $|\Delta\rho|&lt;0.5$ m cut, the long-minus-short contrast is $\Delta(\mathrm{low}-\mathrm{high})=-0.088$ (95% bootstrap CI: $-0.175$ to $-0.004$; low/high ratio $0.797$, 95% CI: $0.603$ to $0.989$). Under Paper 0's canonical $\sigma=1$ reciprocal metric, Earth's static radial scalar gradient across geodetic satellite altitudes is kinetically screened by $y_{\rm tb}(g_\oplus)\sim 10^{-7}$, so static radial propagation contributes negligibly to elevation-dependent decorrelation. Instead, lower-elevation (longer-path) observations traverse larger atmospheric airmass and accumulate higher wet-tropospheric and sub-6-hourly pressure variance. This path-length contrast therefore serves as a validated monitor for airmass-correlated meteorological noise.
-    </p>
+ <p>
+ Under the primary $|\Delta\rho|&lt;0.5$ m cut, the long-minus-short contrast is $\Delta(\mathrm{low}-\mathrm{high})=-0.088$ (95% bootstrap CI: $-0.175$ to $-0.004$; low/high ratio $0.797$, 95% CI: $0.603$ to $0.989$). Under Paper 0's canonical $\sigma=1$ reciprocal metric, Earth's static radial scalar gradient across geodetic satellite altitudes is kinetically screened by $y_{\rm tb}(g_\oplus)\sim 10^{-7}$, so static radial propagation contributes negligibly to elevation-dependent decorrelation. Instead, lower-elevation (longer-path) observations traverse larger atmospheric airmass and accumulate higher wet-tropospheric and sub-6-hourly pressure variance. This path-length contrast therefore serves as a validated monitor for airmass-correlated meteorological noise.
+ </p>
 
-    <h3>3.3 Spectral Concentration on the Resampled Grid</h3>
-    <p>
-        Frequency-domain analysis of 5-minute resampled station series shows power concentration within the inherited TEP frequency band (10–500 $\mu$Hz; periods ~30 minutes to ~28 hours), where the station-averaged in-band mean PSD exceeds the $f &gt; 1$ mHz broadband floor by $10.12\times$ (95% CI: $9.58$–$10.70$; $N=46$ stations). For a station co-rotating within Earth's temporal well, accessible in-band frequencies span diurnal rotation-cadence sampling of anisotropic exterior potentials and orbital traversal of ambient landscape structure on $6\times 10^{4}$–$3\times 10^{6}$ km scales ($v_{\rm orb}/f \approx 30\,{\rm km\,s^{-1}}/f$).
-    </p>
+ <h3>3.3 Spectral Concentration on the Resampled Grid</h3>
+ <p>
+ Frequency-domain analysis of 5-minute resampled station series shows power concentration within the inherited TEP frequency band (10–500 $\mu$Hz; periods ~30 minutes to ~28 hours), where the station-averaged in-band mean PSD exceeds the $f &gt; 1$ mHz broadband floor by $10.12\times$ (95% CI: $9.58$–$10.70$; $N=46$ stations). For a station co-rotating within Earth's temporal well, accessible in-band frequencies span diurnal rotation-cadence sampling of anisotropic exterior potentials and orbital traversal of ambient landscape structure on $6\times 10^{4}$–$3\times 10^{6}$ km scales ($v_{\rm orb}/f \approx 30\,{\rm km\,s^{-1}}/f$).
+ </p>
 
-    <h3>3.3.1 Sampling-Matched Coloured-Noise Nulls</h3>
-    <p>
-        Because ILRS stations populate less than one percent of 5-minute bins over an 11-year baseline, Welch periodograms on interpolated segments convolve intrinsic residual spectra with the sparse observing window. Continuous surrogate processes (white noise, station-matched AR(1) at $\bar\phi = 0.66$, canonical flicker $1/f$, power-law grid $\alpha = 0.5$–$1.5$, station-matched power law, and random walk; 60 realizations per family per station) were therefore sampled on each station's exact observation epochs and passed through the identical resample–interpolate–concatenate–Welch chain, alongside an unbinned real-epoch Lomb–Scargle evaluation.
-    </p>
-    <p>
-        The observed stitched ratio ($10.12\times$, 95% CI: $9.58$–$10.70$) and real-epoch Lomb–Scargle ratio ($3.03$) both exceed white-noise nulls ($4.35$, 46/46 stations at $p&lt;0.01$; and $1.05$, 44/46 stations at $p&lt;0.05$), confirming genuine low-frequency variance, while sitting inside conventional red-noise envelopes (Lomb–Scargle masked AR(1): $5.04$; flicker $1/f$: $10.21$; station-matched power law: $9.55$; random walk: $15.71$). Consequently, no single-station spectral excess above coloured geodetic noise is claimed.
-    </p>
-    <p>
-        This single-station spectral bound follows directly from relational measurement and the canonical $\sigma=1$ range operator. Under $\delta R_{is}^{(\sigma=1)} = 2\int_0^{R_{is}}\delta u\,dl - R_{is}\delta u_i$, a spatially uniform monopole excursion $\delta u_0$ produces an apparent range shift $\delta R = +R\,\delta u_0$. At mean slant range $\bar R \approx 6{,}937$ km, the cleaned residual variance bounds coherent in-band excursions to $|\delta u_0| &lt; 1.82\times 10^{-8}$ ($\approx 26\,u_\oplus$, where $u_\oplus = GM_\oplus/c^2 R_\oplus \approx 6.96\times 10^{-10}$), whereas a natural excursion of order $u_\oplus$ produces $\sim 5$ mm coherent wander—well below the $75.2$ mm residual standard deviation. Single-station spectra are therefore amplitude-blind to $u_\oplus$-scale fluctuations at ILRS cadence, concentrating discriminating power in the contemporaneous inter-station spatial correlation channel (§3.4).
-    </p>
+ <h3>3.3.1 Sampling-Matched Coloured-Noise Nulls</h3>
+ <p>
+ Because ILRS stations populate less than one percent of 5-minute bins over an 11-year baseline, Welch periodograms on interpolated segments convolve intrinsic residual spectra with the sparse observing window. Continuous surrogate processes (white noise, station-matched AR(1) at $\bar\phi = 0.66$, canonical flicker $1/f$, power-law grid $\alpha = 0.5$–$1.5$, station-matched power law, and random walk; 60 realizations per family per station) were therefore sampled on each station's exact observation epochs and passed through the identical resample–interpolate–concatenate–Welch chain, alongside an unbinned real-epoch Lomb–Scargle evaluation.
+ </p>
+ <p>
+ The observed stitched ratio ($10.12\times$, 95% CI: $9.58$–$10.70$) and real-epoch Lomb–Scargle ratio ($3.03$) both exceed white-noise nulls ($4.35$, 46/46 stations at $p&lt;0.01$; and $1.05$, 44/46 stations at $p&lt;0.05$), confirming genuine low-frequency variance, while sitting inside conventional red-noise envelopes (Lomb–Scargle masked AR(1): $5.04$; flicker $1/f$: $10.21$; station-matched power law: $9.55$; random walk: $15.71$). Consequently, no single-station spectral excess above coloured geodetic noise is claimed.
+ </p>
+ <p>
+ This single-station spectral bound follows directly from relational measurement and the canonical $\sigma=1$ range operator. Under $\delta R_{is}^{(\sigma=1)} = 2\int_0^{R_{is}}\delta u\,dl - R_{is}\delta u_i$, a spatially uniform monopole excursion $\delta u_0$ produces an apparent range shift $\delta R = +R\,\delta u_0$. At mean slant range $\bar R \approx 6{,}937$ km, the cleaned residual variance bounds coherent in-band excursions to $|\delta u_0| &lt; 1.82\times 10^{-8}$ ($\approx 26\,u_\oplus$, where $u_\oplus = GM_\oplus/c^2 R_\oplus \approx 6.96\times 10^{-10}$), whereas a natural excursion of order $u_\oplus$ produces $\sim 5$ mm coherent wander—well below the $75.2$ mm residual standard deviation. Single-station spectra are therefore amplitude-blind to $u_\oplus$-scale fluctuations at ILRS cadence, concentrating discriminating power in the contemporaneous inter-station spatial correlation channel (§3.4).
+ </p>
 
-    <h3>3.3.2 NWM Spectral Control: Surface Pressure Coherence</h3>
-    <p>
-        At native 6-hourly NCEP/NCAR Reanalysis resolution (Nyquist $23.15\,\mu$Hz, resolving 10–23 $\mu$Hz without interpolation inflation), the mean magnitude-squared coherence between station surface pressure and SLR residuals across 43 stations with sufficient overlap is $0.078$ (95% CI: $0.060$–$0.103$), with 17/43 stations individually exceeding the 200-permutation threshold at $p&lt;0.05$ against $2.15$ expected by chance (binomial $p=9.2\times 10^{-12}$), resolving the synoptic tropospheric budget ($29.1$ mm prior to synoptic pressure removal) directly on shared epochs. Incorporating hydrostatic height-reduced NCEP pressure anomalies into the primary reduction removes orographic grid-elevation offsets while motivating future hourly ERA5 ray-tracing across the upper 23–500 $\mu$Hz band.
-    </p>
+ <h3>3.3.2 NWM Spectral Control: Surface Pressure Coherence</h3>
+ <p>
+ At native 6-hourly NCEP/NCAR Reanalysis resolution (Nyquist $23.15\,\mu$Hz, resolving 10–23 $\mu$Hz without interpolation inflation), the mean magnitude-squared coherence between station surface pressure and SLR residuals across 43 stations with sufficient overlap is $0.078$ (95% CI: $0.060$–$0.103$), with 17/43 stations individually exceeding the 200-permutation threshold at $p&lt;0.05$ against $2.15$ expected by chance (binomial $p=9.2\times 10^{-12}$), resolving the synoptic tropospheric budget ($29.1$ mm prior to synoptic pressure removal) directly on shared epochs. Incorporating hydrostatic height-reduced NCEP pressure anomalies into the primary reduction removes orographic grid-elevation offsets while motivating future hourly ERA5 ray-tracing across the upper 23–500 $\mu$Hz band.
+ </p>
 
-    <h3>3.4 Inter-Station Spatial Coherence and Saturation Turnover</h3>
-    <p>
-        Contemporaneous 15-minute pass-bin correlations extract coherent network structure directly without long-gap temporal interpolation. For each satellite and 15-minute window, station-debiased pass-mean residual anomalies are correlated across all station pairs sharing at least three windows.
-    </p>
+ <h3>3.4 Inter-Station Spatial Coherence and Saturation Turnover</h3>
+ <p>
+ Contemporaneous 15-minute pass-bin correlations extract coherent network structure directly without long-gap temporal interpolation. For each satellite and 15-minute window, station-debiased pass-mean residual anomalies are correlated across all station pairs sharing at least three windows.
+ </p>
 
-    <div class="key-finding">
-        <h4>
-            Confound-Controlled Cross-Satellite Coherence and $\sigma=1$ Forward-Model Audit
-        </h4>
-        <p>
-            Across the 11-year five-satellite primary subset ($1{,}473{,}119$ observations below $0.5$ m; $415{,}053$ active 15-minute station–satellite cells), same-satellite pairings ($N=593$ pairs across 0–10,000 km; $203{,}636$ pair records) exhibit a smooth monotonic decay from $\bar{r}=+0.413$ ($0$–$500$ km, $n=16$) and $+0.377$ ($500$–$1{,}000$ km, $n=43$) through $+0.229$ ($1{,}000$–$2{,}000$ km, $n=100$), $+0.107$ ($2{,}000$–$3{,}000$ km, $n=79$), and $+0.074$ ($3{,}000$–$5{,}000$ km, $n=87$), turning negative beyond Earth's saturation radius $R_T(M_\oplus)\approx 4{,}146$ km to $-0.044$ ($5{,}000$–$7{,}500$ km, $n=114$) and $-0.069$ ($7{,}500$–$10{,}000$ km, $n=154$; FWER circular-shift minimum-bin $p=3.5\times 10^{-3}$).
-        </p>
+ <div class="key-finding">
+ <h4>
+ Confound-Controlled Cross-Satellite Coherence and $\sigma=1$ Forward-Model Audit
+ </h4>
+ <p>
+ Across the 11-year five-satellite primary subset ($1{,}473{,}119$ observations below $0.5$ m; $415{,}053$ active 15-minute station–satellite cells), same-satellite pairings ($N=593$ pairs across 0–10,000 km; $203{,}636$ pair records) exhibit a smooth monotonic decay from $\bar{r}=+0.413$ ($0$–$500$ km, $n=16$) and $+0.377$ ($500$–$1{,}000$ km, $n=43$) through $+0.229$ ($1{,}000$–$2{,}000$ km, $n=100$), $+0.107$ ($2{,}000$–$3{,}000$ km, $n=79$), and $+0.074$ ($3{,}000$–$5{,}000$ km, $n=87$), turning negative beyond Earth's saturation radius $R_T(M_\oplus)\approx 4{,}146$ km to $-0.044$ ($5{,}000$–$7{,}500$ km, $n=114$) and $-0.069$ ($7{,}500$–$10{,}000$ km, $n=154$; FWER circular-shift minimum-bin $p=3.5\times 10^{-3}$).
+ </p>
 
-        <p>
-            The decisive confound control pairs stations ranging different satellites within the same 15-minute window ($N=830$ pairs across the eight distance bins from 0 to 15,000 km; $166{,}058$ pair records), eliminating shared-orbit-arc errors by construction while preserving contemporaneous baseline geometry across all ten cross-constellation combinations (LAGEOS-1/2, Etalon-1/2, and LARES). Observed cross-satellite correlations remain positive across every bin below $5{,}000$ km: $\bar{r}=+0.0412$ ($0$–$500$ km, $n=16$, circular-shift upper-tail $p=0.051$), $+0.0749$ ($500$–$1{,}000$ km, $n=42$, $p=1.5\times 10^{-3}$), $+0.0651$ ($1{,}000$–$2{,}000$ km, $n=97$, $p=5.0\times 10^{-4}$), $+0.0814$ ($2{,}000$–$3{,}000$ km, $n=76$, $p=5.0\times 10^{-4}$), and $+0.0823$ ($3{,}000$–$5{,}000$ km, $n=82$, $p=1.5\times 10^{-3}$). Immediately beyond Earth's saturation radius $R_T(M_\oplus)=4{,}146$ km, the profile turns over sharply to $+0.0073$ at $5{,}000$–$7{,}500$ km ($n=118$; record-weighted $-0.0046$, median $-0.0104$; epoch-preserving label-swap $z=-2.40$, one-sided $p=8.1\times 10^{-3}$), $-0.0156$ at $7{,}500$–$10{,}000$ km ($n=238$, median $-0.0145$; label-swap $z=-4.87$, $p=5.5\times 10^{-7}$), and $-0.0190$ at $10{,}000$–$15{,}000$ km ($n=161$, median $-0.0170$; label-swap $z=-2.77$, $p=2.8\times 10^{-3}$), yielding a combined long-baseline turnover significance of $z=-5.80$ across $5{,}000$–$15{,}000$ km. Daily aggregation across the top-20 stations ($N=190$ pairs) independently exhibits the same sign transition: positive mean correlations across $0$–$5{,}000$ km ($+0.069$, $+0.088$, $+0.048$, $+0.101$, $+0.121$) dropping to near-zero/negative above $5{,}000$ km ($-0.008$, $+0.009$, $-0.013$, or $-0.064$, $-0.034$ after daily network common-mode removal), while independent ESA/ESOC orbit-product substitution confirms invariance against analysis-center orbit solutions.
-        </p>
+ <p>
+ The decisive confound control pairs stations ranging different satellites within the same 15-minute window ($N=830$ pairs across the eight distance bins from 0 to 15,000 km; $166{,}058$ pair records), eliminating shared-orbit-arc errors by construction while preserving contemporaneous baseline geometry across all ten cross-constellation combinations (LAGEOS-1/2, Etalon-1/2, and LARES). Observed cross-satellite correlations remain positive across every bin below $5{,}000$ km: $\bar{r}=+0.0412$ ($0$–$500$ km, $n=16$, circular-shift upper-tail $p=0.051$), $+0.0749$ ($500$–$1{,}000$ km, $n=42$, $p=1.5\times 10^{-3}$), $+0.0651$ ($1{,}000$–$2{,}000$ km, $n=97$, $p=5.0\times 10^{-4}$), $+0.0814$ ($2{,}000$–$3{,}000$ km, $n=76$, $p=5.0\times 10^{-4}$), and $+0.0823$ ($3{,}000$–$5{,}000$ km, $n=82$, $p=1.5\times 10^{-3}$). Immediately beyond Earth's saturation radius $R_T(M_\oplus)=4{,}146$ km, the profile turns over sharply to $+0.0073$ at $5{,}000$–$7{,}500$ km ($n=118$; record-weighted $-0.0046$, median $-0.0104$; epoch-preserving label-swap $z=-2.40$, one-sided $p=8.1\times 10^{-3}$), $-0.0156$ at $7{,}500$–$10{,}000$ km ($n=238$, median $-0.0145$; label-swap $z=-4.87$, $p=5.5\times 10^{-7}$), and $-0.0190$ at $10{,}000$–$15{,}000$ km ($n=161$, median $-0.0170$; label-swap $z=-2.77$, $p=2.8\times 10^{-3}$), yielding a combined long-baseline turnover significance of $z=-5.80$ across $5{,}000$–$15{,}000$ km. Daily aggregation across the top-20 stations ($N=190$ pairs) independently exhibits the same sign transition: positive mean correlations across $0$–$5{,}000$ km ($+0.069$, $+0.088$, $+0.048$, $+0.101$, $+0.121$) dropping to near-zero/negative above $5{,}000$ km ($-0.008$, $+0.009$, $-0.013$, or $-0.064$, $-0.034$ after daily network common-mode removal), while independent ESA/ESOC orbit-product substitution confirms invariance against analysis-center orbit solutions.
+ </p>
 
-        <p>
-            The first real-epoch replay of Paper 0's parameter-free canonical $\sigma=1$ optical-plus-clock range operator $\delta R_{is}^{(\sigma=1)} = 2\int_0^{R_{is}}\delta u\,dl - R_{is}\delta u_i$ used a decade-static inertial random-phase field and produced an apparent positive-to-negative morphology match (fixed-SNR eight-bin RMSE $0.0419$). That replay is now superseded as a mechanism test because its field was static over the full decade, its inertial-frame evaluation did not represent the mass-anchored Earth branch, and it did not estimate weekly ILRS station range biases. Step 3.5 therefore repeats the calculation on the identical $1{,}471{,}123$-epoch five-satellite mask with a time-dependent two-branch field, light-travel-time phase evolution, exact hard range-bias projection as a cancellation diagnostic, and joint unpenalized orbit/geocentre/scale plus ridge-penalized station-week range-bias estimation.
-        </p>
-        <ul>
-            <li><em>Near-field robustness:</em> In the corrected six-realization, 192-mode coherence-spectrum run, all four primary 0–3,000 km cross-satellite bins remain positive in every arm. The ridge-filtered noiseless profile is $+0.2179$, $+0.1757$, $+0.1555$, and $+0.1394$; under the inherited fixed post-fit $\mathrm{SNR}=0.80$ diagnostic it is $+0.1364$, $+0.0905$, $+0.0862$, and $+0.0621$. Thus the positive near-field channel survives the time-dependent, frame-mixed, range-bias-controlled implementation.</li>
-            <li><em>Long-baseline closure under the coherence spectrum:</em> With the spatial wavevector spectrum anchored at the mass-anchored coherence scale $k^\ast = \pi/R_T(M_\oplus)$ — placing the first zero of the field two-point kernel at the saturation radius — the corrected surrogate reproduces the observed negative turnover. The forward ridge-filtered cross-satellite profile falls from $+0.0414$ at 3,000–5,000 km to $-0.0115$ at 5,000–7,500 km and $-0.0122$ at 7,500–10,000 km (negative in both far bins), and the fixed-SNR primary arm reproduces the observed sign pattern bin-for-bin ($+0.0336$, $+0.0044$, $-0.0034$ against measured $+0.0822$, $+0.0073$, $-0.0157$), giving eight-bin RMSE $0.0399$ and maximum bin deviation $0.0952$ relative to the observed profile. The clock-dominated same-satellite channel turns negative at 5,000–7,500 km in all six realizations. (The legacy long-wavelength-dominated wavevector bath, preserved as a comparison arm, is positive at every baseline for any scale parameter; its earlier non-closure was a structural property of that spectrum, not a physical result.) The registered Step-3.5 status remains <code>PARTIAL</code> solely because the strictest frozen gate demands two-of-two negative far bins in the noise-diluted arm, whereas the observed cross-satellite sign pattern in those bins is itself positive-then-negative.</li>
-            <li><em>Range-bias injection control:</em> Exact weekly range-bias orthogonal projection removes 99.825% of a basis-matched weekly station-offset injection (recovered RMS $0.000133$ mm from an injected $0.0759$ mm field), demonstrating that hard subtraction can erase precisely the station-referenced component being sought. The joint ridge estimator retains only 10.8% of the RMS amplitude of that exactly basis-matched component but preserves its pointwise morphology with recovery correlation $0.611$; for physical signals not confined to the weekly bias basis it retains 88.1% of a space–time single-mode injection and 92.7% of a uniform time-dependent monopole injection. Ridge estimation therefore mitigates, but does not eliminate, estimator-induced cancellation.</li>
-        </ul>
+ <p>
+ The first real-epoch replay of Paper 0's parameter-free canonical $\sigma=1$ optical-plus-clock range operator $\delta R_{is}^{(\sigma=1)} = 2\int_0^{R_{is}}\delta u\,dl - R_{is}\delta u_i$ used a decade-static inertial random-phase field and produced an apparent positive-to-negative morphology match (fixed-SNR eight-bin RMSE $0.0419$). That replay is now superseded as a mechanism test because its field was static over the full decade, its inertial-frame evaluation did not represent the mass-anchored Earth branch, and it did not estimate weekly ILRS station range biases. Step 3.5 therefore repeats the calculation on the identical $1{,}471{,}123$-epoch five-satellite mask with a time-dependent two-branch field, light-travel-time phase evolution, exact hard range-bias projection as a cancellation diagnostic, and joint unpenalized orbit/geocentre/scale plus ridge-penalized station-week range-bias estimation.
+ </p>
+ <ul>
+ <li><em>Near-field robustness:</em> In the six-realization, 192-mode coherence-spectrum run, all four primary 0–3,000 km cross-satellite bins remain positive in every arm. The ridge-filtered noiseless profile is $+0.2179$, $+0.1757$, $+0.1555$, and $+0.1394$; under the inherited fixed post-fit $\mathrm{SNR}=0.80$ diagnostic it is $+0.1364$, $+0.0905$, $+0.0862$, and $+0.0621$. Thus the positive near-field channel survives the time-dependent, frame-mixed, range-bias-controlled implementation.</li>
+ <li><em>Long-baseline closure under the coherence spectrum:</em> With the spatial wavevector spectrum anchored at the mass-anchored coherence scale $k^\ast = \pi/R_T(M_\oplus)$ — placing the first zero of the field two-point kernel at the saturation radius — the coherence-spectrum forward ensemble reproduces the observed negative turnover. The forward ridge-filtered cross-satellite profile falls from $+0.0414$ at 3,000–5,000 km to $-0.0115$ at 5,000–7,500 km and $-0.0122$ at 7,500–10,000 km (negative in both far bins), and the fixed-SNR primary arm reproduces the observed sign pattern bin-for-bin ($+0.0336$, $+0.0044$, $-0.0034$ against measured $+0.0822$, $+0.0073$, $-0.0157$), giving eight-bin RMSE $0.0399$ and maximum bin deviation $0.0952$ relative to the observed profile. The clock-dominated same-satellite channel turns negative at 5,000–7,500 km in all six realizations. (The legacy long-wavelength-dominated wavevector bath, preserved as a comparison arm, is positive at every baseline for any scale parameter; its earlier non-closure was a structural property of that spectrum, not a physical result.) The registered Step-3.5 status remains <code>PARTIAL</code> solely because the strictest frozen gate demands two-of-two negative far bins in the noise-diluted arm, whereas the observed cross-satellite sign pattern in those bins is itself positive-then-negative.</li>
+ <li><em>Range-bias injection control:</em> Exact weekly range-bias orthogonal projection removes 99.825% of a basis-matched weekly station-offset injection (recovered RMS $0.133$ mm from an injected $75.9$ mm field), demonstrating that hard subtraction can erase precisely the station-referenced component being sought. The joint ridge estimator retains only 10.8% of the RMS amplitude of that exactly basis-matched component but preserves its pointwise morphology with recovery correlation $0.611$; for physical signals not confined to the weekly bias basis it retains 88.1% of a space–time single-mode injection and 92.7% of a uniform time-dependent monopole injection. Ridge estimation therefore mitigates, but does not eliminate, estimator-induced cancellation.</li>
+ </ul>
 
-        <figure>
-            <img
-                src="figures/slr_pass_correlation_decay.png"
-                alt="SLR Pass-Correlation vs Distance"
-                style="max-width: 80%"
-            />
-            <figcaption>
-                Figure 3.1: Pass-based inter-station correlation of SLR residual anomalies as a function of baseline distance across the 11-year five-satellite primary reduction ($1{,}473{,}119$ residuals below $0.5$ m). Same-satellite 15-minute pairings ($N=593$) decay smoothly from $\bar{r}=+0.413$ (0–500 km) to $-0.069$ (7,500–10,000 km), while confound-controlled cross-satellite pairings ($N=830$) exhibit positive near-field coherence across 0–5,000 km ($\bar{r}=+0.041$ to $+0.082$) followed by a sharp turnover beyond $R_T(M_\oplus)=4{,}146$ km to $+0.007$ (5,000–7,500 km, label-swap $z=-2.40$), $-0.016$ (7,500–10,000 km, $z=-4.87$), and $-0.019$ (10,000–15,000 km, $z=-2.77$; combined $>5{,}000$ km turnover $z=-5.80$), an empirical morphology whose positive near-field component and negative long-baseline turnover are both reproduced at the sign level by the corrected time-dependent canonical $\sigma=1$ forward audit under the mass-anchored coherence spectrum.
-            </figcaption>
-        </figure>
-    </div>
+ <figure>
+ <img
+ src="figures/slr_pass_correlation_decay.png"
+ alt="SLR Pass-Correlation vs Distance"
+ style="max-width: 80%"
+ />
+ <figcaption>
+ Figure 3.1: Pass-based inter-station correlation of SLR residual anomalies as a function of baseline distance across the 11-year five-satellite primary reduction ($1{,}473{,}119$ residuals below $0.5$ m). Same-satellite 15-minute pairings ($N=593$) decay smoothly from $\bar{r}=+0.413$ (0–500 km) to $-0.069$ (7,500–10,000 km), while confound-controlled cross-satellite pairings ($N=830$) exhibit positive near-field coherence across 0–5,000 km ($\bar{r}=+0.041$ to $+0.082$) followed by a sharp turnover beyond $R_T(M_\oplus)=4{,}146$ km to $+0.007$ (5,000–7,500 km, label-swap $z=-2.40$), $-0.016$ (7,500–10,000 km, $z=-4.87$), and $-0.019$ (10,000–15,000 km, $z=-2.77$; combined $>5{,}000$ km turnover $z=-5.80$), an empirical morphology whose positive near-field component and negative long-baseline turnover are both reproduced at the sign level by the time-dependent canonical $\sigma=1$ forward audit under the mass-anchored coherence spectrum.
+ </figcaption>
+ </figure>
+ </div>
 
-    <p>
-        The spectral bound and cross-satellite spatial turnover together establish an instrumentally independent optical-domain detection of distance-structured coherence without onboard satellite clocks or microwave propagation. The corrected forward audit closes the canonical transfer test at the morphology level: under the mass-anchored coherence spectrum it reproduces both the positive near-field coherence channel and the negative long-baseline turnover while treating time dependence, Earth/inertial frame mixing, and weekly range-bias estimation consistently. The residual PARTIAL gate status is a frozen noise-diluted-bin criterion rather than a failure of the observed sign-morphology closure.
-    </p>
+ <p>
+ The spectral bound and cross-satellite spatial turnover together establish an instrumentally independent optical-domain detection of distance-structured coherence without onboard satellite clocks or microwave propagation. The time-dependent two-branch forward audit closes the canonical transfer test at the morphology level: under the mass-anchored coherence spectrum it reproduces both the positive near-field coherence channel and the negative long-baseline turnover while treating time dependence, Earth/inertial frame mixing, and weekly range-bias estimation consistently. The residual PARTIAL gate status is a frozen noise-diluted-bin criterion rather than a failure of the observed sign-morphology closure.
+ </p>
 </section>

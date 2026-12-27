@@ -1,11 +1,11 @@
 {
   "step": "step_3_5_unit_verification",
-  "timestamp_utc": "2026-12-13T02:33:31.355569+00:00",
+  "timestamp_utc": "2026-12-27T09:33:33.181571+00:00",
   "status": "PASS",
   "ridge_algebra": {
     "max_residual_projection_on_unpenalized_nuisance": 4.0657581468206416e-20,
-    "unpenalized_fitted_component_rms_mm": 0.019193676465533632,
-    "ridge_fitted_component_rms_mm": 0.014641387095318528,
+    "unpenalized_fitted_component_rms_mm": 19.19367646553363,
+    "ridge_fitted_component_rms_mm": 14.641387095318528,
     "nuisance_orthogonal_pass": true,
     "ridge_shrinks_bias_fit_pass": true,
     "filter_metadata": {
@@ -38,7 +38,7 @@
     "within_light_time_phase_below_0p001_rad": true
   },
   "provenance": {
-    "script_sha256": "3de2d88864d4c6080643d11155c7da01fa1844c6aa138c4217c1e8e98263a2ac",
-    "step_3_5_script_sha256": "5ed7b8e3cd012e7bbe5a33431220022f527ffb34e6f29988d0ea8504868f59d9"
+    "script_sha256": "0c7a505c01e2a10f74cc5d12d3ed42fc091e589b99af0075aead00249b429707",
+    "step_3_5_script_sha256": "8f3e3e505d30801ce2deca0d4cdd16e6a48f1b65f14113eff3cb6875b1650fb5"
   }
 }

@@ -587,8 +587,8 @@ def injection_metrics(injected: np.ndarray, recovered: np.ndarray) -> dict:
     rrms = float(np.sqrt(np.mean(recovered ** 2)))
     corr = float(np.corrcoef(injected, recovered)[0, 1]) if irms > 0 and rrms > 0 else float("nan")
     return {
-        "input_rms_mm": 1000.0 * irms,
-        "recovered_rms_mm": 1000.0 * rrms,
+        "input_rms_mm": 1.0e6 * irms,
+        "recovered_rms_mm": 1.0e6 * rrms,
         "rms_retention_fraction": rrms / irms if irms > 0 else float("nan"),
         "pointwise_pearson_recovery": corr,
     }
@@ -793,7 +793,7 @@ def main() -> int:
                 "hard": "exact orthogonal projection of station-week indicators joint with orbit/geocentre/scale",
                 "ridge": "joint unpenalized orbit/geocentre/scale plus penalized physical station-week biases",
                 "sigma_rb_mm": SIGMA_RB_MM,
-                "sigma_normal_point_mm": 1000.0 * sigma_obs_km,
+                "sigma_normal_point_mm": 1.0e6 * sigma_obs_km,
                 "alpha_sigma_noise_sq_over_sigma_rb_sq": alpha,
             },
             "amplitude_normalization": "pre-filter forward RMS fixed to the observed same-mask residual standard deviation solely to make the dimensional ridge prior meaningful",

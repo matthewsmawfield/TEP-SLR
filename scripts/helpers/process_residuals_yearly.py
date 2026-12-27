@@ -13,7 +13,7 @@ from datetime import datetime
 # Project paths
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 OUTPUTS_DIR = PROJECT_ROOT / "results" / "outputs"
-YEARLY_DIR = OUTPUTS_DIR / "residuals_yearly"
+YEARLY_DIR = PROJECT_ROOT / "data" / "interim" / "residuals_yearly"
 LOGS_DIR = PROJECT_ROOT / "logs"
 
 # Setup imports

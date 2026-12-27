@@ -71,8 +71,8 @@ def verify_ridge():
     rms9 = float(np.sqrt(np.mean((y - out) ** 2)))
     return {
         "max_residual_projection_on_unpenalized_nuisance": max_nuisance,
-        "unpenalized_fitted_component_rms_mm": 1000 * rms0,
-        "ridge_fitted_component_rms_mm": 1000 * rms9,
+        "unpenalized_fitted_component_rms_mm": 1.0e6 * rms0,
+        "ridge_fitted_component_rms_mm": 1.0e6 * rms9,
         "nuisance_orthogonal_pass": bool(max_nuisance < 1e-9),
         "ridge_shrinks_bias_fit_pass": bool(rms9 < rms0),
         "filter_metadata": flt.shrinkage_summary,
